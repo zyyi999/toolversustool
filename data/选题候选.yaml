@@ -1,0 +1,57 @@
+# 选题候选 (自动生成于 2026-11-29, 不要手工编辑此文件)
+# 人工/AI 审核后才写进 data\topics.yaml
+
+candidates:
+  - keyword: "free ai video maker no watermark"
+    intent: "no watermark,free"
+    source: bing-suggest
+  - keyword: "free video creator ai no watermark"
+    intent: "no watermark,free"
+    source: bing-suggest
+  - keyword: "ai video editor free no watermark"
+    intent: "no watermark,free"
+    source: bing-suggest
+  - keyword: "ai video no watermark"
+    intent: "no watermark"
+    source: bing-suggest
+  - keyword: "ai video maker no watermark"
+    intent: "no watermark"
+    source: bing-suggest
+  - keyword: "ai video editor no watermark"
+    intent: "no watermark"
+    source: bing-suggest
+  - keyword: "ai video editor online no watermark"
+    intent: "no watermark"
+    source: bing-suggest
+  - keyword: "ai video generator free"
+    intent: "free"
+    source: bing-suggest
+  - keyword: "ai video generator free online"
+    intent: "free"
+    source: bing-suggest
+  - keyword: "ai video generator free no login"
+    intent: "free"
+    source: bing-suggest
+  - keyword: "ai video generator from text free"
+    intent: "free"
+    source: bing-suggest
+  - keyword: "ai video generator free no sign up"
+    intent: "free"
+    source: bing-suggest
+  - keyword: "capcut ai video generator free"
+    intent: "free"
+    source: bing-suggest
+  - keyword: "video watermark remover free"
+    intent: "free"
+    source: bing-suggest
+  - keyword: "short drama apps free"
+    intent: "free"
+    source: bing-suggest
+  - keyword: "short drama app free"
+    intent: "free"
+    source: bing-suggest
+
+recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
+  - "Magi-2: A 480B Frontier Video Generation Model"
+  - "Show HN: CircuitMill – web-based tool for PCB milling"
+  - "Show HN: Lanes, computer-use agents that find your first users"

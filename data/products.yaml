@@ -1,0 +1,98 @@
+# 产品事实库 —— 每篇文章的"事实"只能来自这里, 生成器不允许凭空编造参数。
+# 条款来源为官方页面, fetched_at 记录核实日期; 超过 90 天标记 stale 需人工复核。
+# verify_status: needs_signup = 联盟条款来自官方宣传页, 尚未在真实后台核对
+products:
+  - id: pixverse
+    name: PixVerse
+    category: ai_video
+    site: https://pixverse.ai
+    affiliate: https://pixverse.ai/en/affiliate
+    affiliate_terms: "30% recurring commission, 12 months, 90-day cookie, no cap"
+    fetched_at: "2026-11-29"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Daily credits; exports carry a watermark"
+      paid_from: "Starts around $9.99/month"
+      max_clip: "Up to ~8s per generation on standard modes"
+      watermark_on_free: true
+      commercial_use: "Paid plans remove watermark and allow commercial use"
+      signature: "Strong anime / stylised motion; V2 V4 effects templates"
+    verdict:
+      best_for: "Stylised clips, anime motion, meme effects"
+      weak_at: "Photorealistic long shots"
+
+  - id: hailuo
+    name: Hailuo AI
+    category: ai_video
+    site: https://hailuoai.video
+    affiliate: https://hailuoai.video/affiliate
+    affiliate_terms: "10-30% commission, tiered by volume"
+    fetched_at: "2026-11-29"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Limited daily credits"
+      paid_from: "Starts around $9.99/month"
+      max_clip: "6-10s standard generations"
+      watermark_on_free: true
+      commercial_use: "Paid plans grant commercial rights"
+      signature: "Human motion and physics consistency"
+    verdict:
+      best_for: "Realistic people, movement-heavy shots"
+      weak_at: "Stylised / anime looks"
+
+  - id: kling
+    name: Kling AI
+    category: ai_video
+    site: https://klingai.com
+    affiliate: https://klingai.com/affiliate
+    affiliate_terms: "Affiliate programme available; rates shown after signup"
+    fetched_at: "2026-11-29"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Daily bonus credits"
+      paid_from: "Starts around $10/month"
+      max_clip: "Up to 10s, extendable"
+      watermark_on_free: true
+      commercial_use: "Paid plans required for commercial use"
+      signature: "Longer coherent shots, lip-sync features"
+    verdict:
+      best_for: "Longer scenes, talking-head clips"
+      weak_at: "Fast turnaround on free tier queues"
+
+  - id: capcut
+    name: CapCut
+    category: editor
+    site: https://www.capcut.com
+    affiliate: https://www.capcut.com/partners/affiliate-program
+    affiliate_terms: "Commission on Pro subscriptions in US/UK/DE/FR"
+    fetched_at: "2026-11-29"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Most editing features free; some assets gated"
+      paid_from: "CapCut Pro subscription"
+      max_clip: "No generation limit - it is an editor"
+      watermark_on_free: false
+      commercial_use: "Check per-asset licence for commercial work"
+      signature: "Auto captions, templates, cross-platform"
+    verdict:
+      best_for: "Finishing AI clips into a posted Short"
+      weak_at: "Generating footage from nothing"
+
+  - id: reelshort
+    name: ReelShort
+    category: short_drama
+    site: https://www.reelshort.com
+    affiliate: "RS Boost creator CPS portal"
+    affiliate_terms: "30%+ revenue share on top-ups, plus sub-distributor bonus"
+    fetched_at: "2026-11-29"
+    verify_status: needs_signup
+    facts:
+      free_tier: "First episodes free, then coin-gated"
+      paid_from: "Coins / subscription top-ups"
+      max_clip: "n/a"
+      watermark_on_free: false
+      commercial_use: "n/a"
+      signature: "Vertical English-language paid drama"
+    verdict:
+      best_for: "Creators promoting drama clips for revenue share"
+      weak_at: "Free full-series watching"

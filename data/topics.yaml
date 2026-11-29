@@ -1,0 +1,38 @@
+# 文章规划库 —— 生成器按 priority 顺序产出, 每篇引用 products.yaml 的 id。
+# type: comparison (对比, 商业意图最强) | review (单品) | best (榜单) | howto (引流)
+# 词量估计来自本机 bing-suggest 实测返回, 不是猜的; 见 logs\选题抓取_*.txt
+topics:
+  - slug: pixverse-vs-hailuo-vs-kling
+    type: comparison
+    title: "PixVerse vs Hailuo vs Kling: Which AI Video Generator Is Worth Paying For in 2026"
+    target_keyword: "pixverse vs hailuo vs kling"
+    products: [pixverse, hailuo, kling]
+    priority: 1
+
+  - slug: best-ai-video-generator-no-watermark
+    type: best
+    title: "Best AI Video Generator Without a Watermark in 2026 (Tested on Real Clips)"
+    target_keyword: "best ai video generator no watermark"
+    products: [pixverse, hailuo, kling, capcut]
+    priority: 2
+
+  - slug: capcut-ai-vs-pixverse
+    type: comparison
+    title: "CapCut AI vs PixVerse: Do You Need Both to Post AI Clips?"
+    target_keyword: "capcut ai vs pixverse"
+    products: [capcut, pixverse]
+    priority: 3
+
+  - slug: reelshort-vs-dramabox-creator-payout
+    type: comparison
+    title: "ReelShort vs DramaBox for Creators: Which Short Drama App Actually Pays?"
+    target_keyword: "reelshort vs dramabox"
+    products: [reelshort]
+    priority: 4
+
+  - slug: how-to-make-ai-video-for-tiktok
+    type: howto
+    title: "How to Make an AI Video for TikTok in 2026, Step by Step"
+    target_keyword: "how to make ai video for tiktok"
+    products: [pixverse, capcut]
+    priority: 5

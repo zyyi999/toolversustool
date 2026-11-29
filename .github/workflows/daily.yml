@@ -1,0 +1,51 @@
+name: daily
+
+# 为什么放在云端: 本机每天 22:30 断电, 且宿舍网络访问不了 Google。
+# GitHub Actions 的 runner 在海外节点 -> 既能 24 点定时跑, 又能抓到本机抓不到的 Google 数据。
+# 这个 workflow 只依赖 pyyaml/jinja2, 装在 CI 自己的环境里, 不碰本地 C:\Anaconda3。
+
+on:
+  schedule:
+    - cron: "30 1 * * *"      # UTC 01:30 = 北京 09:30, 每天
+  workflow_dispatch: {}        # 允许手动触发一次
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 装依赖(仅 CI 环境)
+        run: pip install --quiet pyyaml jinja2
+
+      - name: 探测选题源可达性
+        run: python 检查选题源.py || true
+
+      - name: 抓选题候选(只产出候选, 不改 topics.yaml)
+        run: python 抓取选题.py
+
+      - name: 生成静态站
+        run: python 生成站点.py
+
+      - name: 回写产物
+        run: |
+          git config user.name "codex-bot"
+          git config user.email "codex-bot@users.noreply.github.com"
+          git add -A site data/选题候选.yaml logs/生成日志.txt
+          if git diff --cached --quiet; then
+            echo "无变化, 跳过提交"
+          else
+            git commit -m "build: $(date -u +%F) 自动生成"
+            git push
+          fi
+
+      # Cloudflare Pages 直接在后台连接本仓库即可:
+      #   构建命令留空(产物已由上面的 push 生成), 输出目录填 site
+      # 这样 Pages 不需要 API token, 也不需要跑 Python。
