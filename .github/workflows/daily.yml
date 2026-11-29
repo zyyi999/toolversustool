@@ -1,6 +1,6 @@
 name: daily
 
-# 为什么放在云端: 本机每天 22:30 断电, 且宿舍网络访问不了 Google。
+# 为什么放在云端: 本机每天 22:30 断电; 且本机 Google 系数据源不通(直连被墙, 当前代理节点也不放行)。
 # GitHub Actions 的 runner 在海外节点 -> 既能 24 点定时跑, 又能抓到本机抓不到的 Google 数据。
 # 这个 workflow 只依赖 pyyaml/jinja2, 装在 CI 自己的环境里, 不碰本地 C:\Anaconda3。
 
