@@ -32,6 +32,16 @@ def bing_suggest(q):
     return d[1] if isinstance(d, list) and len(d) > 1 else []
 
 
+def google_suggest(q):
+    """本机不可达(直连被墙+当前节点不放行), 但 GitHub Actions 海外 runner 可达。
+    所以它排在 bing 前面: CI 里用它, 本机自动降级到 bing。"""
+    d = get("https://suggestqueries.google.com/complete/search?client=firefox&q=" + urllib.parse.quote(q))
+    return d[1] if isinstance(d, list) and len(d) > 1 else []
+
+
+SUGGEST_SOURCES = [("google-suggest", google_suggest), ("bing-suggest", bing_suggest)]
+
+
 def hn_recent(q, hours=24 * 30):
     out = []
     try:
@@ -46,21 +56,55 @@ def hn_recent(q, hours=24 * 30):
     return out
 
 
-def main():
-    rows, seen = [], set()
-    for s in SEEDS:
+def pick_live_sources(sample):
+    """本次运行只探测一次。google 在本机不可达, 逐词重试会白等 9 次超时(实测 42 秒)。
+    CI 海外 runner 里 google 可用, 于是自动选它。"""
+    live = []
+    for name, fn in SUGGEST_SOURCES:
         try:
-            for kw in bing_suggest(s):
+            words = fn(sample)
+            if words:
+                print("  选题源 %-14s 可用 (%d 个联想词)" % (name, len(words)))
+                live.append((name, fn))
+            else:
+                print("  选题源 %-14s 返回空, 本次跳过" % name)
+        except Exception as e:
+            print("  选题源 %-14s 不可用(%s), 本次跳过" % (name, type(e).__name__))
+    return live
+
+
+def main():
+    print("探测选题源可用性...")
+    active = pick_live_sources(SEEDS[0])
+    if not active:
+        print("[!!] 没有任何选题源可用, 本次只更新近期信号")
+
+    rows, seen = [], set()
+    stats = {n: {"ok": 0, "fail": 0, "words": 0} for n, _ in SUGGEST_SOURCES}
+    used = {}
+    for seed in SEEDS:
+        for sname, fn in (active or []):
+            try:
+                words = fn(seed)
+            except Exception as e:
+                stats[sname]["fail"] += 1
+                continue
+            if not words:
+                stats[sname]["fail"] += 1
+                continue
+            stats[sname]["ok"] += 1
+            stats[sname]["words"] += len(words)
+            used[seed] = sname          # 记录这个种子词最终由哪个源供给
+            for kw in words:
                 k = (kw or "").strip().lower()
                 if not k or k in seen:
                     continue
                 seen.add(k)
                 hit = [b for b in BUY_SIGNALS if b in k]
                 if hit:
-                    rows.append({"keyword": k, "source": "bing-suggest",
-                                 "intent": ",".join(hit), "seed": s})
-        except Exception as e:
-            print("  [!] bing 失败 %s: %s" % (s, type(e).__name__))
+                    rows.append({"keyword": k, "source": sname,
+                                 "intent": ",".join(hit), "seed": seed})
+            break                        # 有一个源成功就够了, 不重复抓
         time.sleep(0.4)
 
     news = []
@@ -81,7 +125,24 @@ def main():
             lines.append('  - "%s"' % t.replace('"', "'"))
     (ROOT / "data" / "选题候选.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    src_line = ", ".join("%s 成功%d/失败%d 词%d" % (n, v["ok"], v["fail"], v["words"])
+                         for n, v in stats.items())
+    status = ("candidates=%d signals=%d | %s | 实际供源=%s"
+              % (len(rows), len(news), src_line,
+                 ",".join(sorted(set(used.values()))) or "无"))
+    try:
+        (ROOT / "logs" / "选题状态.txt").write_text(
+            "%s\n%s\n" % (dt.datetime.now().isoformat(timespec="seconds"), status),
+            encoding="utf-8")
+    except Exception:
+        pass
+
     print("抓取完成: %d 个含商业意图的候选词, %d 条近期信号" % (len(rows), len(news)))
+    print("  供源统计:", src_line)
+    print("  实际供源:", ",".join(sorted(set(used.values()))) or "无")
+    if len(rows) == 0:
+        print("\n[!!] 候选词为 0 -> 所有选题源在本次运行环境都不可用。")
+        print("     站点仍会正常部署, 但选题不会更新。检查 workflow 里这一步的日志。")
     print("已写入 data\\选题候选.yaml  (未自动改动 topics.yaml)")
     for r in sorted(rows, key=lambda x: -len(x["intent"]))[:12]:
         print("   %-46s [%s]" % (r["keyword"], r["intent"]))
