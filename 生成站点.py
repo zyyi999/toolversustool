@@ -189,7 +189,48 @@ def build_howto(topic, products, cfg, seed):
     return "\n".join(parts)
 
 
-BUILDERS = {"comparison": build_comparison, "best": build_best, "howto": build_howto}
+REVIEW_OPENERS = [
+    "One tool, one question: is it worth money in 2026? The short version, with the receipts.",
+    "Most reviews of this tool pad out with feature lists. This one sticks to three things: what is free, what it costs, what it is genuinely good at.",
+    "If you are short on time: every number below was read off the vendor's own plan pages this month, not copied from a two-year-old blog post.",
+]
+
+REVIEW_TRANSITIONS = [
+    "That is the whole pitch, in plain terms.",
+    "Everything else on the vendor's site is decoration around those numbers.",
+]
+
+
+def build_review(topic, products, cfg, seed):
+    p = products[0]
+    parts = []
+    parts.append("<p>%s</p>" % pick(REVIEW_OPENERS, seed + 1))
+    parts.append("<p>Single-tool review: what %s gives you before you pay, what it costs once you do, "
+                 "and the one job it is genuinely good at. Numbers below were read off the vendor's own plan "
+                 "pages, not from a press kit.</p>" % p["name"])
+    parts.append("<h2>At a glance</h2><table><tbody>")
+    for key, label in [("free_tier", "Free tier"), ("paid_from", "Paid from"),
+                       ("max_clip", "Generation limits"), ("watermark_on_free", "Watermark on free exports"),
+                       ("commercial_use", "Commercial use"), ("signature", "Known strength")]:
+        v = p["facts"].get(key, "not verified")
+        if isinstance(v, bool):
+            v = "Yes" if v else "No"
+        parts.append("<tr><td class=\"rowlab\">%s</td><td>%s</td></tr>" % (label, v))
+    parts.append("</tbody></table>")
+    parts.append("<h2>Who it is for</h2>")
+    parts.append("<p><b>%s</b> %s. <b>It is weaker at</b> %s.</p>" %
+                 (pick(VERDICT_LEADS, seed + 20 + sum(ord(ch) for ch in p["id"]) % 7),
+                  lc(p["verdict"]["best_for"]), lc(p["verdict"]["weak_at"])))
+    parts.append("<p>%s</p>" % pick(REVIEW_TRANSITIONS, seed + 2))
+    parts.append("<p>Prices move, especially around promotional windows - this page marks its own review date, "
+                 "so re-check the vendor's plan page before committing to a year.</p>")
+    parts.append(affiliate_block(p, cfg))
+    parts.append("<p>%s</p>" % pick(CLOSERS, seed + 3))
+    return "\n".join(parts)
+
+
+
+BUILDERS = {"comparison": build_comparison, "best": build_best, "howto": build_howto, "review": build_review}
 
 
 def affiliate_block(p, cfg):
@@ -215,8 +256,8 @@ def build_faq(topic, products, seed):
     first = products[0]["name"]
     faq = [
         ("Is %s free to use?" % first,
-         "There is a free tier on %s, but it is credit-limited and the exports are not licence-free for commercial work. "
-         "Treat free as a trial, not a plan." % first),
+         "There is a free tier on %s, but it is credit-limited. Check the licence terms before publishing commercial work; "
+         "treat free as a trial, not a plan." % first),
         ("Can I use these clips commercially?",
          "Not on a free account in most cases. Watermark and licence terms both bite. "
          "Check the current plan page before you sell anything made with it - these terms move."),

@@ -96,3 +96,60 @@ products:
     verdict:
       best_for: "Creators promoting drama clips for revenue share"
       weak_at: "Free full-series watching"
+
+  - id: murf
+    name: Murf
+    category: ai_voice
+    site: https://murf.ai
+    affiliate: https://murf.ai/affiliate-program
+    affiliate_terms: "20% recurring commission for up to 24 months; 90-day cookie; dashboard and payouts via PartnerStack (PayPal or Stripe)"
+    fetched_at: "2026-11-30"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Free plan: $0, 10 minutes of voice generation"
+      paid_from: "Basic $29/mo monthly ($19/mo yearly); Pro $39/mo ($26/mo yearly); Enterprise $147.76/mo"
+      max_clip: "Voice time per user per month: Basic 2 h, Pro 4 h, Enterprise unlimited"
+      watermark_on_free: "not verified"
+      commercial_use: "not verified - check the plan page before publishing commercial work"
+      signature: "Voiceover studio plus voice APIs, AI dubbing and voice-agent products (all listed in its own nav)"
+    verdict:
+      best_for: "polished explainer and marketing voiceovers without running a TTS stack"
+      weak_at: "bulk long-form audio - the monthly voice-hour caps fill up fast"
+
+  - id: elevenlabs
+    name: ElevenLabs
+    category: ai_voice
+    site: https://elevenlabs.io
+    affiliate: https://elevenlabs.io/affiliates
+    affiliate_terms: "Up to 22% of all payments for the first 12 months, no limits, managed via PartnerStack"
+    fetched_at: "2026-11-30"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Free plan: $0 with 10,000 credits"
+      paid_from: "Starter $6/mo (30k credits); Creator $22/mo (121k); Pro $99/mo (600k); Scale $299/mo; Business $990/mo (yearly billing discounts each)"
+      max_clip: "One generation up to 10,000 characters on Eleven v4, 5,000 on other models"
+      watermark_on_free: "not verified"
+      commercial_use: "Commercial licence included from Starter ($6/mo) upward; free tier is not licensed for commercial use"
+      signature: "Voice cloning from the cheapest paid tier and 90+ language coverage"
+    verdict:
+      best_for: "natural narration at volume, and one cloned voice reused across a whole channel"
+      weak_at: "long uninterrupted scripts - the per-generation character cap forces chunking"
+
+  - id: synthesia
+    name: Synthesia
+    category: ai_avatar_video
+    site: https://synthesia.io
+    affiliate: https://www.synthesia.io/affiliates
+    affiliate_terms: "Rate shown after signup; Synthesia's page only says earn commission by referring. Third-party directories report around 25% recurring via Rewardful - not verified on official pages"
+    fetched_at: "2026-11-30"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Basic plan: $0, 500 credits per month"
+      paid_from: "Starter $19/mo monthly ($14/mo at $168/yr); Pro $89/mo monthly ($59/mo at $708/yr); Team $99/mo per member"
+      max_clip: "Credit-metered, not clip-length-metered: Starter 1,250 credits/mo (15,000/yr), Pro 6,000 credits/mo (72,000/yr)"
+      watermark_on_free: "not verified"
+      commercial_use: "not verified - check the current plan page for licence terms"
+      signature: "Presenter-style avatar video for training and onboarding; Syren voice models on every plan, seat-based workspaces above the individual tiers"
+    verdict:
+      best_for: "recurring internal-comms and training videos where filming a human is impractical"
+      weak_at: "cinematic or social-first clips - it is a presentation tool, not a generative-video toy"

@@ -36,3 +36,17 @@ topics:
     target_keyword: "how to make ai video for tiktok"
     products: [pixverse, capcut]
     priority: 5
+
+  - slug: murf-vs-elevenlabs
+    type: comparison
+    title: "Murf vs ElevenLabs: Which AI Voice Tool Is Worth Paying For in 2026"
+    target_keyword: "murf vs elevenlabs"
+    products: [murf, elevenlabs]
+    priority: 6
+
+  - slug: synthesia-review-2026
+    type: review
+    title: "Synthesia Review 2026: What the AI Avatar Platform Actually Costs"
+    target_keyword: "synthesia review"
+    products: [synthesia]
+    priority: 7
