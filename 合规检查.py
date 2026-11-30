@@ -114,6 +114,17 @@ def main():
         if idx.exists() and not re.search(r"commission|affiliate", idx.read_text(encoding="utf-8"), re.I):
             fails.append("已填联盟 tag %s 但首页无披露" % ", ".join(live))
 
+    # F. 联系方式: 域名邮箱填了就必须真出现在 about.html; 联盟通电后必须有联系方式
+    contact = (cfg.get("contact_email") or "").strip()
+    about = (SITE / "about.html")
+    about_text = about.read_text(encoding="utf-8") if about.exists() else ""
+    if contact and ("mailto:" + contact) not in about_text:
+        fails.append("config 有 contact_email=%s 但 about.html 没渲染出来(空头配置)" % contact)
+    if live and "mailto:" not in about_text:
+        fails.append("已有联盟 tag %s 对外赚钱, 但站点无任何联系方式" % ", ".join(live))
+    if not contact:
+        warns.append("contact_email 为空: 站点无对外联系方式, 部分联盟申请会被卡(域名邮箱生效后填上)")
+
 
 main()
 

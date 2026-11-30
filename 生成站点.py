@@ -317,6 +317,8 @@ def main():
         limit = int(sys.argv[sys.argv.index("--limit") + 1])
 
     cfg = load_cfg()
+    # 域名邮箱: 留空则 about.html 不展示联系方式(合规检查会告警提醒)
+    contact_email = (cfg.get("contact_email") or "").strip()
     prods = {p["id"]: p for p in load("products.yaml").get("products", [])}
     topics = load("topics.yaml").get("topics", [])
     topics = sorted(topics, key=lambda t: t.get("priority", 99))
@@ -329,14 +331,21 @@ def main():
     idx = env.get_template("index.html")
 
     SITE.mkdir(exist_ok=True)
-    (SITE / "about.html").write_text(
+    about_head = (
         "<!doctype html><meta charset='utf-8'><title>About</title>"
         "<div style='max-width:700px;margin:60px auto;font:17px/1.7 system-ui;padding:0 20px'>"
         "<h1>About %s</h1><p>%s</p>"
         "<p>Every page is assembled from the vendor's official pages and published pricing, and each page carries the date its facts were last checked. We do not claim hands-on testing unless a page says so explicitly. Some outbound buttons may become "
         "tracked affiliate links once partner accounts are live; if they are, the link is marked sponsored and the "
-        "ranking does not change because of it.</p><p><a href='./'>Back to all reviews</a></p></div>"
-        % (cfg["site_name"], cfg["site_tagline"]), encoding="utf-8")
+        "ranking does not change because of it.</p>"
+        % (cfg["site_name"], cfg["site_tagline"])
+    )
+    # 联系方式只在域名邮箱真填上时出现; 用 dict 格式化, 避免邮箱里的 % 引发格式错误
+    about_contact = ("<p>Contact: <a href=\'mailto:%(e)s\'>%(e)s</a></p>" % {"e": contact_email}
+                     if contact_email else "")
+    (SITE / "about.html").write_text(
+        about_head + about_contact + "<p><a href='./'>Back to all reviews</a></p></div>",
+        encoding="utf-8")
 
     today = dt.date.today()
     made, entries = [], []
