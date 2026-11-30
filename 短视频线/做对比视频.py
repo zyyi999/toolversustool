@@ -31,7 +31,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 WORK = HERE / "工作区"
-SITE_URL = "toolversustool.pages.dev"
+SITE_URL = "toolversustool.com"
 
 
 def load_words():
