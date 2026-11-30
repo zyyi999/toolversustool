@@ -1,9 +1,86 @@
-# 选题候选 (自动生成于 2026-11-29, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-11-30, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
+  - keyword: "ai video no watermark free"
+    intent: "no watermark,free"
+    source: google-suggest
+  - keyword: "ai video generator no watermark free"
+    intent: "no watermark,free"
+    source: google-suggest
+  - keyword: "ai video no watermark"
+    intent: "no watermark"
+    source: google-suggest
+  - keyword: "ai video generator no watermark"
+    intent: "no watermark"
+    source: google-suggest
+  - keyword: "ai video maker no watermark"
+    intent: "no watermark"
+    source: google-suggest
+  - keyword: "ai video editor no watermark"
+    intent: "no watermark"
+    source: google-suggest
+  - keyword: "ai video clipper no watermark"
+    intent: "no watermark"
+    source: google-suggest
+  - keyword: "ai video upscaler no watermark"
+    intent: "no watermark"
+    source: google-suggest
+  - keyword: "sora ai video no watermark"
+    intent: "no watermark"
+    source: google-suggest
+  - keyword: "hailuo ai pricing"
+    intent: "pricing"
+    source: google-suggest
+  - keyword: "kling ai pricing"
+    intent: "pricing"
+    source: google-suggest
+  - keyword: "reelshort reviews"
+    intent: "review"
+    source: google-suggest
+  - keyword: "short drama app review"
+    intent: "review"
+    source: google-suggest
+  - keyword: "ai video generator free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "ai video generator free no sign up"
+    intent: "free"
+    source: google-suggest
+  - keyword: "ai video generator from image free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "ai video generator free chatgpt"
+    intent: "free"
+    source: google-suggest
+  - keyword: "kling ai free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "capcut ai video generator free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "reelshorts for free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "ai video without watermark free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "short drama apps free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "short drama apps that are actually free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "short drama apps free download"
+    intent: "free"
+    source: google-suggest
+  - keyword: "short drama app free no ads"
+    intent: "free"
+    source: google-suggest
+  - keyword: "short drama apps that are free to watch"
+    intent: "free"
+    source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Magi-2: A 480B Frontier Video Generation Model"
+  - "Show HN: Keen, the Key Evidence Engine (Open Source ISMS/GRC Tool)"
   - "Show HN: CircuitMill – web-based tool for PCB milling"
-  - "Show HN: Lanes, computer-use agents that find your first users"
