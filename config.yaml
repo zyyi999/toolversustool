@@ -1,6 +1,6 @@
 # 站点配置。留空的字段代表"等你操作", 生成器会在 待办.md 里列出来。
 site_name: "Tool Versus Tool"
-site_tagline: "Hands-on comparisons of AI video and creator tools"
+site_tagline: "Documentation-backed comparisons of AI video and creator tools"
 # 部署后替换成真实域名, 例如 https://toolversustool.pages.dev
 site_domain: "https://toolversustool.pages.dev"
 author: "Tool Versus Tool"

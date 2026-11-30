@@ -1,7 +1,8 @@
 name: daily
 
-# 为什么放在云端: 本机每天 22:30 断电; 且本机 Google 系数据源不通(直连被墙, 当前代理节点也不放行)。
-# GitHub Actions 的 runner 在海外节点 -> 既能 24 点定时跑, 又能抓到本机抓不到的 Google 数据。
+# 为什么放在云端: 本机每天 22:30 断电, 定时任务只能靠云端跑。
+# (2026-11-30 更正: 旧注释写的"本机 Google 系被墙"是 Clash direct 模式造成的假象, rule 模式下本机可达;
+#  但断电约束仍然成立, 所以生产继续放云端, 不搬回本机。)
 # 这个 workflow 只依赖 pyyaml/jinja2, 装在 CI 自己的环境里, 不碰本地 C:\Anaconda3。
 
 on:
@@ -33,6 +34,9 @@ jobs:
 
       - name: 生成静态站
         run: python 生成站点.py
+
+      - name: 合规守卫(不过就不回写, 当天不发布)
+        run: python 合规检查.py
 
       - name: 回写产物
         run: |

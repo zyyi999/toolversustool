@@ -264,9 +264,34 @@ def build_faq(topic, products, seed):
         ("Which one should a beginner start with?",
          "Whichever matches the look you keep failing to get. A tool that nails a style you do not want is still the wrong tool."),
         ("Do the authors get paid for recommending one?",
-         "This page is written from hands-on use. If affiliate tracking is switched on for a product, the button under that product is a tracked link; the ranking is not for sale either way."),
+         "Every spec on this page is taken from the vendor's own published pages, and the date at the top shows when that check last happened. We only describe hands-on use for a tool that has actually been run here. If affiliate tracking is switched on for a product, the button under that product is a tracked link; the ranking is not for sale either way."),
     ]
     return faq
+
+
+def evidence(products, cfg, today):
+    u"""页面证据类型与事实年龄。
+
+    铁律: 只有 data/products.yaml 给某产品写了 hands_on 字段, 页面才允许说实测。
+    没写就说 "built from vendor documentation" - 宁可朴素, 不虚称真人用过。
+    stale_days 取本页最旧的 fetched_at, 供模板判断是否已过 facts_stale_days 窗口。
+    """
+    limit = int(cfg.get("facts_stale_days") or 90)
+    ages = []
+    for p in products:
+        raw = str(p.get("fetched_at") or "").strip()
+        if not raw:
+            ages.append(9999)
+            continue
+        try:
+            ages.append(max(0, (today - dt.date.fromisoformat(raw)).days))
+        except ValueError:
+            ages.append(9999)
+    if products and all(p.get("hands_on") for p in products):
+        label = "hands-on verified"
+    else:
+        label = "built from vendor documentation"
+    return label, (max(ages) if ages else None), limit
 
 
 def jsonld_article(title, desc, url, published):
@@ -308,7 +333,7 @@ def main():
         "<!doctype html><meta charset='utf-8'><title>About</title>"
         "<div style='max-width:700px;margin:60px auto;font:17px/1.7 system-ui;padding:0 20px'>"
         "<h1>About %s</h1><p>%s</p>"
-        "<p>We test the tools we write about and re-check prices every quarter. Some outbound buttons may become "
+        "<p>Every page is assembled from the vendor's official pages and published pricing, and each page carries the date its facts were last checked. We do not claim hands-on testing unless a page says so explicitly. Some outbound buttons may become "
         "tracked affiliate links once partner accounts are live; if they are, the link is marked sponsored and the "
         "ranking does not change because of it.</p><p><a href='./'>Back to all reviews</a></p></div>"
         % (cfg["site_name"], cfg["site_tagline"]), encoding="utf-8")
@@ -332,11 +357,13 @@ def main():
                  "<script type=\"application/ld+json\">%s</script>" % (
                      json.dumps(ld[0], ensure_ascii=False), json.dumps(ld[1], ensure_ascii=False))
 
+        ev_label, ev_stale, ev_limit = evidence(items, cfg, today)
         html = art.render(title=t["title"], meta_desc=desc, canonical=url, base_url=cfg["site_domain"].rstrip("/"),
                          site_name=cfg["site_name"], updated=today.strftime("%B %Y"),
                          read_min=max(1, round(word_count(body) / 210)), tldr=body_tldr(t, items),
                          body=body, faq=faq, jsonld=jsonld,
-                         affiliate_live=bool((cfg.get("affiliate_tags") or {}).get(items[0]["id"])))
+                         affiliate_live=bool((cfg.get("affiliate_tags") or {}).get(items[0]["id"])),
+                         evidence_label=ev_label, stale_days=ev_stale, stale_limit=ev_limit)
         d = SITE / slug
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(html, encoding="utf-8")
