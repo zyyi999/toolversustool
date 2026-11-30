@@ -191,3 +191,21 @@ products:
     verdict:
       best_for: "your articles and PDFs read aloud while you commute"
       weak_at: "creator workflows that need exports, timing control or commercial licences"
+
+  - id: descript
+    name: Descript
+    category: editor
+    site: https://www.descript.com
+    affiliate: https://www.descript.com/affiliate
+    affiliate_terms: "$25 commission per new subscriber; self-run programme, free to join, no minimum sales, approval stated as about a week"
+    fetched_at: "2026-11-30"
+    verify_status: official_pages_read
+    facts:
+      free_tier: "Free plan: 60 media minutes per month, 720p local video export"
+      paid_from: "Four tiers (Free, Hobbyist, Creator, Business); paid prices render client-side and were not captured - check the vendor pricing page"
+      max_clip: "Media minutes per editor per month: 60 / 600 / 1800 / 2400 across the four tiers; local export 720p / 1080p / 4k / 4k"
+      commercial_use: "not verified"
+      signature: "Edits audio and video by editing the transcript, so cutting a sentence works like deleting a word"
+    verdict:
+      best_for: "podcast and talking-head editing where a transcript-first workflow saves real time"
+      weak_at: "generating video from a prompt - it is an editor, not a generator"
