@@ -153,3 +153,41 @@ products:
     verdict:
       best_for: "recurring internal-comms and training videos where filming a human is impractical"
       weak_at: "cinematic or social-first clips - it is a presentation tool, not a generative-video toy"
+
+  - id: colossyan
+    name: Colossyan
+    category: ai_avatar_video
+    site: https://www.colossyan.com
+    affiliate: https://www.colossyan.com/affiliate-program
+    affiliate_terms: "Up to 50% recurring commission (tiered), commissions run up to a year, 90-day cookie, dedicated affiliate dashboard"
+    fetched_at: "2026-11-30"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Free trial with about $27 worth of monthly credits and the 300+ stock avatar library"
+      paid_from: "Professional $59/mo; each extra editor seat +$30/mo"
+      max_clip: "Credit-metered rather than clip-length-metered"
+      watermark_on_free: "not verified"
+      commercial_use: "not verified - check the plan page before commercial publishing"
+      signature: "Business training and internal-comms videos; 300+ avatars, multilingual dubbing, brand kits"
+    verdict:
+      best_for: "recurring training-video production where filming or rebuilding decks each quarter is the cost problem"
+      weak_at: "social-first or cinematic clips - the product is built around presenters and slides"
+
+  - id: speechify
+    name: Speechify
+    category: ai_voice
+    site: https://www.speechify.com
+    affiliate: https://www.speechify.com/affiliates
+    affiliate_terms: "Affiliate programme advertised on site; exact rate not verified from a fetched page yet"
+    fetched_at: "2026-11-30"
+    verify_status: needs_signup
+    facts:
+      free_tier: "Free tier exists with limited voices (details not verified)"
+      paid_from: "Premium $29/mo monthly or $139/yr"
+      max_clip: "n/a - consumer listening app, not a generation studio"
+      watermark_on_free: "n/a"
+      commercial_use: "not verified"
+      signature: "400+ voices in 60+ languages, built for listening to articles and documents rather than producing videos"
+    verdict:
+      best_for: "your articles and PDFs read aloud while you commute"
+      weak_at: "creator workflows that need exports, timing control or commercial licences"

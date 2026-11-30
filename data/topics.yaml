@@ -50,3 +50,17 @@ topics:
     target_keyword: "synthesia review"
     products: [synthesia]
     priority: 7
+
+  - slug: colossyan-vs-synthesia
+    type: comparison
+    title: "Colossyan vs Synthesia: Which AI Avatar Platform Fits Training Videos in 2026"
+    target_keyword: "colossyan vs synthesia"
+    products: [colossyan, synthesia]
+    priority: 8
+
+  - slug: speechify-vs-elevenlabs-vs-murf
+    type: comparison
+    title: "Speechify vs ElevenLabs vs Murf: Reader App or Voiceover Studio?"
+    target_keyword: "speechify vs elevenlabs"
+    products: [speechify, elevenlabs, murf]
+    priority: 9
