@@ -26,46 +26,14 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
 DATA = ROOT / "data"
 
-# ---- 1. 未真实执行过的"实测"声明。写的是具体句式, 不是词根, 避免误伤诚实表述 ----
-FAKE_TESTING = [
-    r"tested hands-on",
-    r"written from hands-on use",
-    r"we test the tools",
-    r"we have tested",
-    r"our team tested",
-    r"in our testing",
-    r"we ran each",
-    r"personally tested",
-    r"first-hand (?:use|testing)",
-    r"after \d+ hours of testing",
-    r"hands-on comparisons",
-    r"we use(?:d)? (?:every|each) tool",
-]
-
-# ---- 2. 收益承诺(红线 4) ----
-INCOME_CLAIMS = [
-    r"guaranteed income",
-    r"earn \$\s?\d",
-    r"passive income guaranteed",
-    r"\d+x your revenue",
-    r"make \$\d+ (?:a|per) day",
-    r"no effort required",
-]
-
-# ---- 3. 禁区联盟(红线 8) ----
-FORBIDDEN_NICHES = [
-    r"casino", r"gambling", r"sportsbook", r"porn", r"adult (?:video|site)",
-    r"crypto (?:signals|picks)", r"stock tips", r"miracle cure",
-    r"weight[- ]loss pill", r"cbd oil", r"diabetes cure", r"payday loan",
-]
-
-# ---- 4. 允许出现 hands-on 的诚实句式(白名单) ----
-HONEST = [
-    r"we do not claim hands-on",
-    r"only describe hands-on use",
-    r"hands-on verified",
-]
-
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("合规词表", str(ROOT / "合规词表.py"))
+_words = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_words)
+FAKE_TESTING = _words.FAKE_TESTING
+INCOME_CLAIMS = _words.INCOME_CLAIMS
+FORBIDDEN_NICHES = _words.FORBIDDEN_NICHES
+HONEST = _words.HONEST
 fails, warns = [], []
 
 
@@ -75,20 +43,8 @@ def scan_text(label, text):
     教训: 同一页 FAQ 里有一句合法的 "We only describe hands-on use...",
     整页白名单会把别处的 "tested hands-on" 一起豁免掉(负向测试实测漏过)。
     """
-    for lineno, line in enumerate(text.splitlines(), 1):
-        low = line.lower()
-        if not low.strip():
-            continue
-        honest_here = any(re.search(h, low) for h in HONEST)
-        for pat in FAKE_TESTING:
-            if re.search(pat, low) and not honest_here:
-                fails.append("虚假实测声明 [%s] -> %s:%d" % (pat, label, lineno))
-        for pat in INCOME_CLAIMS:
-            if re.search(pat, low):
-                fails.append("收益承诺 [%s] -> %s:%d" % (pat, label, lineno))
-        for pat in FORBIDDEN_NICHES:
-            if re.search(pat, low):
-                fails.append("禁区类目 [%s] -> %s:%d" % (pat, label, lineno))
+    for kind, pat, lineno in _words.violations(text):
+        fails.append("%s [%s] -> %s:%d" % (kind, pat, label, lineno))
 
 
 def main():
