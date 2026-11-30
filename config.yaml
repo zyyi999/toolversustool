@@ -10,4 +10,4 @@ affiliate_tags: {}
 facts_stale_days: 90
 # 域名邮箱(Cloudflare Email Routing)验证通过后填, 例如 hello@toolversustool.com
 # 留空 = 站点不展示联系方式; 填上后 about.html 自动出现 mailto 链接
-contact_email: ""
+contact_email: "hello@toolversustool.com"
