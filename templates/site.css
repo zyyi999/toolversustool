@@ -282,13 +282,15 @@ html.scrub .well .clip{display:block;}
 .well .clip{display:none;width:100%;height:100%;object-fit:cover;object-position:50% 55%;}
 .strip{position:relative;}
 .strip .grab{cursor:ew-resize;-webkit-user-select:none;user-select:none;touch-action:pan-y;}
-.rail{max-width:var(--col);margin:10px auto 0;height:1px;background:var(--rule);position:relative;}
-.rail .head{position:absolute;top:-3px;left:0;width:1px;height:7px;background:var(--ink);}
-.rail .hint{position:absolute;top:-11px;left:0;transform:none;
-  font-family:var(--display);font-weight:600;font-size:11.5px;color:var(--muted);
-  background:var(--paper);padding:0 7px;white-space:nowrap;}
-.rail .hint b{color:var(--ink);font-weight:600;}
-html.scrub .rail .hint.gone{display:none;}
+.rail{max-width:var(--col);margin:14px auto 0;height:1px;background:var(--rule);position:relative;}
+.rail .head{position:absolute;top:-4px;left:0;width:1px;height:9px;background:var(--ink);}
+/* 提示条原来绝对定位压在轨道上, 纸白底盖住下方深色带 7px, 看着像被遮住的 bug。
+   改成正常流 + 预留高度: 隐藏时不塌陷, 也不会盖到任何东西。 */
+.hintwrap{max-width:var(--col);margin:0 auto;padding:12px 0 40px;}
+.hint{margin:0;font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);
+  min-height:1.3em;transition:opacity .35s;}
+.hint b{color:var(--ink);font-weight:700;}
+.hint.gone{opacity:0;}
 .strip:focus-visible{outline:2px solid var(--ink);outline-offset:4px;}
 
 /* 凭证按钮: 外观和普通红色出处文字一模一样, 只是能点 */
@@ -405,3 +407,55 @@ button.stamp[aria-expanded=true]::after{transform:rotate(225deg) translateY(-2px
   .mast-r span{display:none;}
   .mast-r span.keep{display:inline;}
 }
+
+/* ══ 大字量块: 关键数字必须跳出来 ═══════════════════
+   正文宽度锁在 68ch, 这块故意铺满栏宽 —— 数字比句子宽, 读的时候眼睛会先撞到它。 */
+.slabs{max-width:var(--col);margin:40px auto 0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
+.slab{padding:20px 0 24px;border-top:1px solid var(--ink);}
+.slab .big{font-family:var(--display);font-weight:700;font-size:104px;line-height:.8;
+  letter-spacing:-.055em;font-variant-numeric:tabular-nums;}
+.slab .big s{text-decoration:none;font-size:30px;letter-spacing:-.02em;color:var(--muted);}
+.slab .lab{margin-top:14px;font-size:17px;line-height:1.5;max-width:26ch;}
+.slab .lab b{font-weight:600;}
+.slab.hot .big{color:var(--stamp);}
+
+/* 情绪拉句: 全站字号最大的一行正文, 用来放那句"没人告诉你的话" */
+.pull{max-width:var(--col);margin:46px auto 0;padding:0;}
+.pull p{margin:0;max-width:24ch;font-family:var(--display);font-weight:700;font-size:44px;
+  line-height:1.06;letter-spacing:-.035em;}
+.pull p em{font-style:normal;color:var(--muted);}
+
+/* 积分账本: 一条自由额度能跑几条, 画出来 */
+.meter{max-width:var(--col);margin:20px auto 0;border-top:1px solid var(--ink);}
+.mrow{display:grid;grid-template-columns:150px minmax(0,1fr) 250px;gap:18px;align-items:center;
+  padding:15px 0;border-bottom:1px solid var(--rule);}
+.mname{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;}
+.track{position:relative;height:13px;border:1px solid var(--rule);background:var(--paper);}
+.track i{position:absolute;top:0;bottom:0;left:0;background:var(--ink);}
+.track u{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--stamp);}
+.mnum{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);
+  font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}
+.mnum b{color:var(--ink);font-weight:700;}
+.mnum em{font-style:normal;color:var(--stamp);}
+
+@media (max-width:860px){
+  .slabs{grid-template-columns:minmax(0,1fr);}
+  .slab{padding:16px 0 20px;}
+  .slab .big{font-size:76px;}
+  .slab .lab{max-width:none;}
+  .pull p{font-size:29px;max-width:20ch;}
+  .hintwrap{padding:12px 0 30px;}
+  .mrow{grid-template-columns:1fr auto;gap:8px 14px;}
+  .track{grid-column:1 / -1;}
+  .mnum{text-align:left;}
+}
+
+/* 结论句与短板句: 引导语用 Archivo 600 提起来, 内容仍是数据字段 */
+.prose p.lead{margin:22px 0 0;font-size:20px;line-height:1.5;}
+.prose p.lead b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;
+  display:block;margin-bottom:4px;}
+.prose p.weak{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--rule);
+  font-size:18px;line-height:1.55;color:var(--muted);}
+.prose p.weak b{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:-.01em;
+  display:block;margin-bottom:3px;color:var(--ink);}

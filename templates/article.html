@@ -48,6 +48,8 @@
     {% if heard %}<div class="heard">{% for h in heard %}<div><b>{{ h.name }}</b> {{ h.heard }}</div>{% endfor %}</div>{% endif %}
   </section>{% endif %}
 
+  {% if slabs %}{{ slabs | safe }}{% endif %}
+
   <div class="prose">
 {{ body | safe }}
   </div>

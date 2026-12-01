@@ -80,7 +80,7 @@
         if (interactive(e.target)) { return; }
         down = true;
         vids.forEach(prime);
-        if (hint) { hint.className = "gone"; }
+        if (hint) { hint.classList.add("gone"); }
         fromEvent(e);
         if (strip.setPointerCapture) { try { strip.setPointerCapture(e.pointerId); } catch (err) {} }
       });
@@ -96,7 +96,7 @@
         if (!step) { return; }
         e.preventDefault();
         vids.forEach(prime);
-        if (hint) { hint.className = "gone"; }
+        if (hint) { hint.classList.add("gone"); }
         /* 注意: parseFloat("0.0") || 2 会把 0 当假值, 按 Home 之后再按箭头会跳回中段。
            必须用 isFinite 判, 不能用 || 兜默认值。 */
         var cur = parseFloat(strip.getAttribute("aria-valuenow"));

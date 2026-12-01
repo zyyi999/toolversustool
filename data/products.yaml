@@ -32,13 +32,16 @@ products:
       clip: "/media/pixverse.mp4"
       spec: "1280x720 / 5.04 s / 24 fps / 3.6 MB"
       heard: "rain, neon, reflections - no crowd"
+      credits_start: 60
+      credits_cost: 50
       cost: "50 credits for 5 s at 720P"
       watermark: "PixVerse.ai, top-right"
       receipts:
         - "ffprobe: h264 1280x720, 24/1 fps, aac 32000 Hz stereo, 5.041667 s, 3.6 MB"
         - "Credit matrix read in-app: 720P 1s=10 / 5s=50; 540P 1s=8 / 5s=38 / 15s=113; 360P 1s=5 / 5s=25 / 15s=75"
         - "Switching 16:9 to 9:16 changed the price by nothing"
-        - "Duration slider tops out at 15 s; Watermark present in every frame"
+        - "Duration slider tops out at 15 s"
+        - "Watermark present in every frame"
     verdict:
       best_for: "Stylised clips, anime motion, meme effects"
       weak_at: "Photorealistic long shots"
@@ -73,6 +76,8 @@ products:
       clip: "/media/hailuo.mp4"
       spec: "2560x1440 / 5.17 s / 24 fps / 9.9 MB"
       heard: "crowd, umbrellas, a taxi"
+      credits_start: 150
+      credits_cost: 60
       cost: "60 credits for one 5 s clip"
       watermark: "MINIMAX | Hailuo AI, bottom-right"
       receipts:
@@ -114,6 +119,8 @@ products:
       clip: "/media/kling.mp4"
       spec: "1280x720 / 5.04 s / 24 fps / 9.4 MB"
       heard: "drone: a high aerial of the crossing"
+      credits_start: 66
+      credits_cost: 50
       cost: "50 credits for 5 s at 720p"
       watermark: "KlingAI 4.0, bottom-right"
       receipts:

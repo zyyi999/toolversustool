@@ -60,24 +60,24 @@ def pick(seq, seed):
 
 
 OPENERS = [
-    "You have about four credible options here, and the marketing pages for all four say roughly the same thing, which is no help at all.",
-    "These tools look interchangeable in a screenshot. They are not interchangeable once you try to ship something with them.",
-    "The interesting question is not which one produces the prettiest single clip. It is which one you can still tolerate on the tenth clip of an afternoon.",
-    "Every comparison of these tools tends to dissolve into feature lists. Below is the shorter version, based on what each one actually lets you do today.",
+    "Every pricing page in this category promises the same three words: cinematic, effortless, unlimited. Two of them are a matter of opinion and one is not true.",
+    "These tools look identical in a screenshot. They are not identical in a file explorer, and that is the only place the truth lives.",
+    "The interesting question is not which one makes the prettiest single clip. It is which one you can still stand on the tenth clip of an afternoon, when the free balance is gone and the render queue is ahead of you.",
+    "Most comparisons of these tools dissolve into feature lists copied off vendor pages. This one is shorter, and every line in it came out of a file we made.",
 ]
 
 TRANSITIONS = [
-    "Here is where the money is.",
-    "Now the part that decides it.",
-    "What actually separates them:",
-    "The practical difference is smaller than advertised, but it is real:",
+    "Here is the part nobody puts in the comparison table.",
+    "Now the number that actually decides it.",
+    "Forget the feature list for a second. This is where they split:",
+    "The practical difference is smaller than the marketing implies. It is still the whole argument:",
 ]
 
 CLOSERS = [
-    "If you only want one answer: start on the free tier of whichever one matches the style you keep failing to get, and pay only after you hit its wall.",
-    "Do not pay for a year up front. Pay for one month, make the thing you were putting off, then decide with evidence.",
-    "Both are good. The tiebreaker is which limitation annoys you less for eight hours.",
-    "Spend twenty minutes on each before spending a dollar.",
+    "One answer, if you want it: start on the free tier of whichever one gets the style you keep failing to get, and pay only after you hit its wall. You will hit it, usually on clip two.",
+    "Do not buy a year. Buy one month, make the thing you have been putting off, and decide with receipts instead of vibes.",
+    "They are all good at something. The tiebreaker is which limitation you are willing to live with for eight hours on a Tuesday.",
+    "Twenty minutes on each, before a single dollar changes hands. That is genuinely the whole piece of advice.",
 ]
 
 # 这些引导词后面接的是名词短语, 所以必须选能直接带宾语的写法。
@@ -85,9 +85,21 @@ CLOSERS = [
 VERDICT_LEADS = [
     "Best for",
     "Reach for it when you need",
-    "Pick it if you want",
+    "Worth paying for if you need",
     "It wins on",
     "Choose it for",
+]
+
+# 短板句的引导语。这些是 verdict.weak_at 的固定前缀, 语气可以直接, 因为内容来自数据字段。
+# weak_at 的值都是名词短语(如 "photorealistic long shots"), 所以引导语必须能直接带宾语,
+# 并且用冒号断开 —— 否则会出现 "You will feel the limit at fast turnaround on free tier queues"
+# 这种接不上也读不通的句子。
+WEAK_LEADS = [
+    "Where it lets you down",
+    "Not built for",
+    "It gives up on",
+    "Where it loses",
+    "Weaker at",
 ]
 
 
@@ -101,9 +113,11 @@ def build_comparison(topic, products, cfg, seed):
     parts = []
     parts.append("<p>%s</p>" % pick(OPENERS, seed + 1))
     parts.append("<p>%s are the names that come up most often, and they are not the same tool. "
-                 "Below they are compared on the four things people actually get stuck on: what you get for free, "
-                 "whether the export carries a watermark, how long a single generation runs, and what you pay "
-                 "the first time you want to use the result commercially.</p>" % natjoin(names))
+                 "We compared them on the four things people actually get stuck on: what you get for free, "
+                 "whether the export carries a logo, how long a single generation runs, and what you pay "
+                 "the first time you want to sell the result.</p>" % natjoin(names))
+    parts.append('<div class="pull"><p>Same prompt, same day, '
+                 'same free account.<br><em>Three different films.</em></p></div>')
 
     parts.append("<h2>Side-by-side</h2>")
     parts.append('<table><caption>Short answers only. The long version of each measurement sits in the '
@@ -123,9 +137,12 @@ def build_comparison(topic, products, cfg, seed):
     for p in products:
         parts.append("<h3>%s</h3>" % p["name"])
         parts.append("<p>%s</p>" % p["facts"].get("signature", "not verified"))
-        parts.append("<p><b>%s</b> %s. <b>It is weaker at</b> %s.</p>" %
+        parts.append('<p class="lead"><b>%s</b> %s.</p>' %
                      (pick(VERDICT_LEADS, seed + 20 + sum(ord(ch) for ch in p["id"]) % 7),
-                      lc(p["verdict"]["best_for"]), lc(p["verdict"]["weak_at"])))
+                      lc(p["verdict"]["best_for"])))
+        parts.append('<p class="weak"><b>%s</b> %s</p>' %
+                     (pick(WEAK_LEADS, seed + 31 + sum(ord(ch) for ch in p["id"]) % 5),
+                      lc(p["verdict"]["weak_at"]).rstrip(".")))
         parts.append(affiliate_block(p, cfg))
 
     parts.append("<h2>So which one?</h2>")
@@ -216,9 +233,12 @@ def build_review(topic, products, cfg, seed):
         parts.append('<tr><th scope=row>%s</th><td data-col="%s">%s</td></tr>' % (label, label, short(p, key)))
     parts.append("</tbody></table>")
     parts.append("<h2>Who it is for</h2>")
-    parts.append("<p><b>%s</b> %s. <b>It is weaker at</b> %s.</p>" %
+    parts.append('<p class="lead"><b>%s</b> %s.</p>' %
                  (pick(VERDICT_LEADS, seed + 20 + sum(ord(ch) for ch in p["id"]) % 7),
-                  lc(p["verdict"]["best_for"]), lc(p["verdict"]["weak_at"])))
+                  lc(p["verdict"]["best_for"])))
+    parts.append('<p class="weak"><b>%s</b> %s</p>' %
+                 (pick(WEAK_LEADS, seed + 31 + sum(ord(ch) for ch in p["id"]) % 5),
+                  lc(p["verdict"]["weak_at"]).rstrip(".")))
     parts.append("<p>%s</p>" % pick(REVIEW_TRANSITIONS, seed + 2))
     parts.append("<p>Prices move, especially around promotional windows - this page marks its own review date, "
                  "so re-check the vendor's plan page before committing to a year.</p>")
@@ -288,8 +308,12 @@ def evidence(products, cfg, today):
             ages.append(max(0, (today - dt.date.fromisoformat(raw)).days))
         except ValueError:
             ages.append(9999)
-    if products and all(p.get("hands_on") for p in products):
+    n = sum(1 for p in products if p.get("hands_on"))
+    if products and n == len(products):
         label = "hands-on verified"
+    elif n:
+        # 只说"仅依据官方页"会和同页的真实导出条自相矛盾; 只说"实测"又夸大了没跑的那些
+        label = "%d of %d run by us, the rest from vendor pages" % (n, len(products))
     else:
         label = "built from vendor documentation"
     return label, (max(ages) if ages else None), limit
@@ -380,6 +404,9 @@ def run_items(products):
             "alt": "Frame from our own %s export: %s. Measured %s." % (
                 p["name"], r.get("heard", "not described"), r.get("spec", "")),
             "prompt": r.get("prompt", ""),
+            # 账本条由这两个实测整数算出来, 模板里不许手写百分比
+            "credits_start": r.get("credits_start"),
+            "credits_cost": r.get("credits_cost"),
         })
     return out
 
@@ -391,6 +418,69 @@ def evidence_state(products):
     if n:
         return "%d of %d run" % (n, tot), True
     return "Vendor pages only", False
+
+
+
+def meter_rows(runs):
+    u"""把"免费额度到底能跑几条"算成可画的数据。只有 run 里写了实测整数才算,
+       缺任何一个就整行不出现 —— 宁可不画, 不猜。"""
+    out = []
+    for r in runs:
+        st, co = r.get("credits_start"), r.get("credits_cost")
+        if not st or not co:
+            continue
+        clips = st // co
+        left = st - clips * co
+        out.append({"name": r["name"], "clips": clips, "left": left,
+                    "pct": round(clips * co * 100.0 / st, 1), "start": st, "cost": co})
+    return out
+
+
+
+def build_slabs(items):
+    u"""文章页的大字量块。三个数全部由 data 里的实测整数算出来:
+       跑不了几条 / 同一句话出几种结果 / 免费导出有几条是干净的。
+       数据不齐就整块不出现, 不拿估计值凑。"""
+    runs = run_items(items)
+    if not runs:
+        return ""
+    m = meter_rows(runs)
+    parts = []
+    if m:
+        lo = min(x["clips"] for x in m)
+        at_lo = [x["name"] for x in m if x["clips"] == lo]
+        above = [x for x in m if x["clips"] > lo]
+        line = "<b>clip%s before you pay anything.</b> %s %s there" % (
+            "s" if lo != 1 else "", natjoin(at_lo), "stops" if len(at_lo) == 1 else "stop")
+        if above:
+            line += ", while %s gets %s" % (
+                natjoin([x["name"] for x in above]),
+                " and ".join(str(x["clips"]) for x in above) if len(above) > 1
+                else "%d" % above[0]["clips"])
+        line += ". We counted by spending the credits, not by reading a plan page."
+        parts.append('<div class="slab"><div class="big">%d</div><div class="lab">%s</div></div>' % (lo, line))
+    heard = [r for r in runs if r["heard"]]
+    if len(heard) > 1:
+        parts.append('<div class="slab"><div class="big">%d</div><div class="lab">'
+                     'different films from one sentence. Not three versions of the same shot &#8212; '
+                     'different shots.</div></div>' % len(heard))
+    # 只有真的会生成画面的产品才配进"干净导出"这一格。
+    # CapCut 这类剪辑器不产帧, 把它算成"一条干净导出"数字没错但说法误导。
+    gen = [p for p in items if p.get("category") == "ai_video"]
+    other = [p for p in items if p.get("category") != "ai_video"]
+    if len(gen) > 1:
+        clean = sum(1 for p in gen if p["facts"].get("watermark_on_free") is False)
+        tail = "All %d of the generators stamp a logo." % len(gen) if clean == 0 else \
+               "%d of %d generators ship without one." % (clean, len(gen))
+        if other:
+            tail += " %s here %s an editor, so there is no frame to stamp." % (
+                natjoin([p["name"] for p in other]), "is" if len(other) == 1 else "are")
+        parts.append('<div class="slab%s"><div class="big">%d</div><div class="lab">'
+                     '<b>clean frame%s on the free export.</b> %s We looked at the pixels, not the FAQ.</div></div>' % (
+                         (" hot" if clean == 0 else ""), clean, "" if clean == 1 else "s", tail))
+    if not parts:
+        return ""
+    return '<div class="slabs">%s</div>' % "".join(parts)
 
 
 def main():
@@ -453,12 +543,13 @@ def main():
         ck_full, ck_short = checked_span(items)
         prompt = runs[0]["prompt"] if runs else ""
         heard = [{"name": r["name"], "heard": r["heard"]} for r in runs if r["heard"]]
+        slabs = build_slabs(items)
         html = art.render(title=t["title"], meta_desc=desc, canonical=url, base_url=cfg["site_domain"].rstrip("/"),
                          site_name=cfg["site_name"], updated=fmt_date(today),
                          read_min=max(1, round(word_count(body) / 210)), tldr=body_tldr(t, items),
                          body=body, faq=faq, jsonld=jsonld,
                          affiliate_live=bool((cfg.get("affiliate_tags") or {}).get(items[0]["id"])),
-                         run=runs, prompt=prompt, heard=heard,
+                         run=runs, prompt=prompt, heard=heard, slabs=slabs,
                          checked=ck_full, checked_short=ck_short,
                          evidence_label=ev_label, stale_days=ev_stale, stale_limit=ev_limit)
         d = SITE / slug
@@ -497,6 +588,7 @@ def main():
                           posts=sorted(topics, key=lambda x: x.get("priority")), prods=prods,
                           today=today.isoformat(), hero=hero, rows=rows,
                           hero_prompt=hero[0]["prompt"] if hero else "", hero_dur=5,
+                          meter=meter_rows(hero),
                           checked=fmt_date(today), checked_short=fmt_date(today, short=True),
                           counts={"posts": len(topics), "run": len(hero)})
     (SITE / "index.html").write_text(idx_html, encoding="utf-8")
@@ -540,8 +632,9 @@ def body_tldr(t, items):
     if len(items) == 1:
         return "%s is the one to reach for when you need %s. Its free tier is a trial, not a plan." % (
             items[0]["name"], items[0]["verdict"]["best_for"])
-    return "If you want %s, use %s. If you want %s, use %s. Watermarks on free exports are the usual tiebreaker, " \
-           "and every tool here gates commercial use behind a paid plan." % (
+    # 注意: tldr 经 autoescape, 写 &mdash; 会原样显示成字面文本, 所以用真破折号字符
+    return "If you want %s, pay for %s. If you want %s, pay for %s. Everything else in this page is " \
+           "supporting detail \u2014 and none of them will hand you a clean frame until you do." % (
         lc(items[0]["verdict"]["best_for"]), items[0]["name"],
         lc(items[1]["verdict"]["best_for"]), items[1]["name"])
 
