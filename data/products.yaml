@@ -49,7 +49,7 @@ products:
     fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
-      free_tier: "Measured 2026-12-01: a free account showed 66 credits. Kling bills by the second (stated in-app) but the exact per-clip price is not shown before you press generate, so the real cost of a 5s clip was not captured"
+      free_tier: "Measured 2026-12-01: a free account held 66 credits and a 720p / 5s / 16:9 single clip cost 50 (the price is printed on the generate button, and the balance dropped 66 to 16). Billed by the second. Same 50 credits as PixVerse charges for the same length and resolution"
       paid_from: "Starts around $10/month"
       max_clip: "Measured export at the 720p / 5s default: 1280x720, 5.04s, 24 fps, h264, with an AAC 44.1 kHz stereo track; about 9.7 MB"
       watermark_on_free: true  # confirmed on the actual export 2026-12-01: "KlingAI 4.0" logo, bottom-right
