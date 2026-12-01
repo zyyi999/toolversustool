@@ -8,13 +8,13 @@ products:
     site: https://pixverse.ai
     affiliate: https://pixverse.ai/en/affiliate
     affiliate_terms: "30% recurring commission, 12 months, 90-day cookie, no cap"
-    fetched_at: "2026-11-29"
+    fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
-      free_tier: "Daily credits; exports carry a watermark"
+      free_tier: "Measured 2026-12-01: signup grants 60 credits, then a 30-credit daily check-in. Credit price scales with resolution and length, not aspect ratio - 720P+audio 1s=10 / 5s=50, 540P 1s=8 / 5s=38 / 15s=113, 360P 1s=5 / 5s=25 / 15s=75. So the daily 30 buys one 360P 5s clip, or about 3s at 720P - it does not cover a 5s 720P generation"
       paid_from: "Starts around $9.99/month"
-      max_clip: "Up to ~8s per generation on standard modes"
-      watermark_on_free: true
+      max_clip: "Duration slider goes up to 15s (measured in-app, not from the marketing page)"
+      watermark_on_free: true  # paid plans advertise no-watermark/no-ads (seen on the paywall 2026-12-01); export itself still to be inspected
       commercial_use: "Paid plans remove watermark and allow commercial use"
       signature: "Strong anime / stylised motion; V2 V4 effects templates"
     verdict:
