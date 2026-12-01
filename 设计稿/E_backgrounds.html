@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool Versus — background options</title>
+<link rel="stylesheet" href="proofsheet.css">
+<style>
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;}
+.pan{padding:34px 38px 40px;border:1px solid var(--rule);}
+.pan .kicker{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);}
+.pan h3{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.03em;}
+.pan p{margin:14px 0 0;font-size:16.5px;line-height:1.6;max-width:44ch;}
+.pan .hr{margin:20px 0 0;border-top:1px solid var(--rule);}
+.pan .note{margin:12px 0 0;font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--muted);}
+.p1{background:#F5F6F7;}
+.p2{background:#F5F6F7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 0H0v28' fill='none' stroke='%23DDE1E6' stroke-width='1'/%3E%3C/svg%3E");}
+.p3{background:#F5F6F7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M0 31.5h32' stroke='%23DDE1E6' stroke-width='1' fill='none'/%3E%3C/svg%3E");}
+.p4{position:relative;background:#0E1013;overflow:hidden;}
+.p4 .bg{position:absolute;inset:0;opacity:.30;}
+.p4 .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;}
+.p4 .in{position:relative;}
+.p4 h3,.p4 .kicker{color:#EDEFF2;}
+.p4 .kicker{color:#8C949D;}
+.p4 p{color:#C9CFD6;}
+.p4 .hr{border-top-color:#22272E;}
+.p4 .note{color:#8C949D;}
+</style></head><body>
+<div class="wrap">
+<header class="mast">
+  <a class="mark" href="#">Tool&nbsp;Versus<i> / verified output</i></a>
+  <nav class="mast-r"><span>Background options</span><b>1 Dec 2026</b></nav>
+</header>
+<main class="col" style="padding:26px 0 40px">
+  <h1 class="claim" style="padding-top:0">Four ways to stop the paper being empty.</h1>
+  <p class="method" style="margin-top:0">Same text, same hairline, same type. Only the ground changes. None of these uses a gradient, a shadow, or a stock texture &mdash; and the gate still has to pass.</p>
+  <div class="secthead">Options</div>
+  <div class="opt">
+    <div class="pan p1">
+      <div class="kicker">Option 1 &mdash; what v1 shipped</div>
+      <h3>Flat paper</h3>
+      <p>Credit cost is driven by resolution and length. It is not driven by aspect ratio: we changed 16:9 to 9:16 and the price did not move.</p>
+      <div class="hr"></div>
+      <div class="note">Zero risk. Also zero character. Long text pages look like a form.</div>
+    </div>
+    <div class="pan p2">
+      <div class="kicker">Option 2 &mdash; my pick</div>
+      <h3>Graph paper</h3>
+      <p>Credit cost is driven by resolution and length. It is not driven by aspect ratio: we changed 16:9 to 9:16 and the price did not move.</p>
+      <div class="hr"></div>
+      <div class="note">Says &ldquo;ledger&rdquo; before you read a word. 28px grid, 1px line, one hairline colour.</div>
+    </div>
+    <div class="pan p3">
+      <div class="kicker">Option 3</div>
+      <h3>Ruled paper</h3>
+      <p>Credit cost is driven by resolution and length. It is not driven by aspect ratio: we changed 16:9 to 9:16 and the price did not move.</p>
+      <div class="hr"></div>
+      <div class="note">Quieter than the grid, but it fights the table's own hairlines.</div>
+    </div>
+    <div class="pan p4">
+      <div class="bg"><img src="assets/frame_pixverse.png" alt="Wet neon street at night used as a dim background plate."></div>
+      <div class="in">
+        <div class="kicker">Option 4 &mdash; hero only</div>
+        <h3>Our own footage, dimmed</h3>
+        <p>Credit cost is driven by resolution and length. It is not driven by aspect ratio: we changed 16:9 to 9:16 and the price did not move.</p>
+        <div class="hr"></div>
+        <div class="note">Background made from a clip we generated, at 30 percent. Not a stock wash.</div>
+      </div>
+    </div>
+  </div>
+  <div class="secthead">Cost of each</div>
+  <div class="prose">
+    <p><b>Option 2</b> costs one inline SVG tile, so it is the only one that adds no image request. <b>Option 4</b> is the loudest and the most honest, but it belongs on the hero only &mdash; behind body text it would cost contrast, and contrast is the one thing this site cannot spend. My recommendation is <b>2 on every page, plus 4 on the home hero</b>, and the flat paper inside the article wells so long paragraphs sit on nothing but colour.</p>
+  </div>
+</main>
+</div>
+</body></html>
