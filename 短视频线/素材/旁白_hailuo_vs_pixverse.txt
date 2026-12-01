@@ -1,0 +1,8 @@
+Same prompt, two tools, both on a free account.
+Entered on 2026-12-01: a cinematic drone shot over a neon-lit rainy Tokyo street at night.
+Hailuo returned a 2560 by 1440 clip, five seconds, and filled the street with people and a taxi.
+PixVerse returned 1280 by 720, five seconds, and gave back an almost empty street.
+Both free exports carry a logo: Hailuo bottom right, PixVerse top right.
+On cost: PixVerse charged 50 credits for this clip, and its daily check-in gives 30 - not enough for another one.
+Hailuo granted 150 credits up front, and this clip took 60.
+Every number here, with the date it was checked, is on the site.
