@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool Versus — mockup D spec sheet</title>
+<link rel="stylesheet" href="proofsheet.css">
+<style>
+.sheet{max-width:var(--col);margin:0 auto;padding:0 0 10px;}
+.sheet h1{margin:34px 0 0;max-width:24ch;font-family:var(--display);font-weight:700;font-size:40px;line-height:1.08;letter-spacing:-.035em;}
+.sheet .sub{max-width:62ch;margin:18px 0 0;font-size:19px;color:var(--muted);}
+.sws{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:18px 0 0;}
+.sw{padding:0;}
+.sw .chip{height:104px;border:1px solid var(--rule);border-radius:0;}
+.sw .hex{margin-top:9px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:-.01em;}
+.sw .role{font-family:var(--display);font-weight:600;font-size:12px;color:var(--muted);margin-top:2px;}
+.sw .use{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--muted);}
+.trow{display:grid;grid-template-columns:210px minmax(0,1fr) 220px;gap:22px;align-items:baseline;padding:16px 0;border-top:1px solid var(--rule);}
+.trow:last-child{border-bottom:1px solid var(--rule);}
+.trow .nm{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);}
+.trow .sp{font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin:18px 0 0;}
+.pair .box{padding:18px 20px 20px;border-top:1px solid var(--rule);}
+.pair .box.no{border-top-color:var(--rule);}
+.pair .box.yes{border-top-color:var(--ink);}
+.pair h4{margin:0;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:-.01em;}
+.pair ul{margin:12px 0 0;padding-left:18px;font-size:16px;line-height:1.5;}
+.pair li{margin:6px 0;}
+.pair .box.no li{color:var(--muted);}
+.staterow{display:grid;grid-template-columns:230px minmax(0,1fr) 190px;gap:22px;align-items:center;padding:16px 0;border-top:1px solid var(--rule);}
+.staterow:last-child{border-bottom:1px solid var(--rule);}
+.staterow .why{font-size:16px;color:var(--muted);}
+.staterow .where{font-family:var(--display);font-weight:600;font-size:12.5px;text-align:right;}
+.demo{background:var(--frame);padding:18px 20px;margin:18px 0 0;border-radius:2px;}
+.demo .nophoto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #22272E;}
+.demo .nophoto:first-child{border-top:0;}
+.demo .nophoto .nt{font-family:var(--display);font-weight:700;font-size:17px;color:#EDEFF2;letter-spacing:-.02em;}
+.demo .nophoto .ns{margin-top:3px;font-size:15px;color:#8C949D;}
+</style></head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <a class="mark" href="#">Tool&nbsp;Versus<i> / verified output</i></a>
+  <nav class="mast-r"><span>Design contract</span><b>1 Dec 2026</b></nav>
+</header>
+
+<main class="sheet">
+  <h1>Proof sheet: the six colours, two typefaces, and one rule about red.</h1>
+  <p class="sub">This page is the thing being approved. Everything downstream &mdash; article bodies, tables, the video page, the about page &mdash; has to match what is written here. The mechanical check for that is <span class="num">设计检查.py</span>, which fails the build on a placeholder image or a missing viewport.</p>
+
+  <div class="secthead">Palette <s>six values, one of them coloured</s></div>
+  <div class="sws">
+    <div class="sw"><div class="chip" style="background:#F5F6F7"></div><div class="hex">#F5F6F7</div><div class="role">paper</div><div class="use">Page ground. Cool, not cream &mdash; cream is the other template.</div></div>
+    <div class="sw"><div class="chip" style="background:#14161A"></div><div class="hex">#14161A</div><div class="role">ink</div><div class="use">All text. Blue-black, not #111.</div></div>
+    <div class="sw"><div class="chip" style="background:#DDE1E6"></div><div class="hex">#DDE1E6</div><div class="role">rule</div><div class="use">Hairlines. They carry the whole hierarchy, so they are structure, not decoration.</div></div>
+    <div class="sw"><div class="chip" style="background:#646B76"></div><div class="hex">#646B76</div><div class="role">muted</div><div class="use">Specs, row labels, anything secondary.</div></div>
+    <div class="sw"><div class="chip" style="background:#0E1013"></div><div class="hex">#0E1013</div><div class="role">frame</div><div class="use">The well a clip sits in. Footage only reads as footage on near-black.</div></div>
+    <div class="sw"><div class="chip" style="background:#A32E1E"></div><div class="hex">#A32E1E</div><div class="role">stamp</div><div class="use">The only colour. It means one thing: the state of our evidence.</div></div>
+  </div>
+
+  <div class="secthead">Red is reserved <s>five allowed uses, nothing else</s></div>
+  <div class="staterow"><div class="nm">Verification date</div><div class="why">1 Dec 2026 &mdash; the date a fact was read off a page or an account.</div><div class="where">filing rail, table, ledger</div></div>
+  <div class="staterow"><div class="nm">We ran this ourselves</div><div class="why">We ran this &mdash; printed under a frame that came out of our machine.</div><div class="where">under every real frame</div></div>
+  <div class="staterow"><div class="nm">Evidence absent</div><div class="why">not run &mdash; a cell that refuses to guess.</div><div class="where">comparison table, stack</div></div>
+  <div class="staterow"><div class="nm">Real clips exist</div><div class="why">the ledger tag that means pictures are on the page.</div><div class="where">home ledger</div></div>
+  <div class="staterow"><div class="nm">Nothing else</div><div class="why">No red headings, no red buttons, no red price, no red hover, no brand red.</div><div class="where">enforced by review</div></div>
+
+  <div class="secthead">Type <s>two families, and they are not relatives</s></div>
+  <div class="trow"><div class="nm">Display &mdash; Archivo 700</div><div style="font-family:var(--display);font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-.035em">Same prompt. Three tools.</div><div class="sp">40px &minus;.035em 1.05</div></div>
+  <div class="trow"><div class="nm">Section head &mdash; Archivo 700</div><div style="font-family:var(--display);font-weight:700;font-size:15px">Verdict</div><div class="sp">15px &minus;.01em</div></div>
+  <div class="trow"><div class="nm">Tool name &mdash; Archivo 700</div><div style="font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em">Hailuo AI</div><div class="sp">21px &minus;.02em</div></div>
+  <div class="trow"><div class="nm">Body &mdash; Source Serif 4</div><div style="font-size:18px;line-height:1.68;max-width:52ch">Credit cost is driven by resolution and length, not by aspect ratio.</div><div class="sp">18px 1.68 68ch</div></div>
+  <div class="trow"><div class="nm">Spec &mdash; Archivo 600</div><div style="font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--muted)">2560&#215;1440&nbsp;&nbsp;5.17 s&nbsp;&nbsp;24 fps&nbsp;&nbsp;9.9 MB</div><div class="sp">12.5px tabular</div></div>
+  <div class="trow"><div class="nm">Prompt echo &mdash; serif italic</div><div style="font-style:italic;font-size:17px">A cinematic drone shot over a neon-lit rainy Tokyo street at night.</div><div class="sp">17px italic</div></div>
+
+  <div class="secthead">What left the site <s>and what replaced it</s></div>
+  <div class="pair">
+    <div class="box no"><h4>Not here</h4><ul>
+      <li>ALL-CAPS letterspaced eyebrow labels</li>
+      <li>meta strung together with middle dots</li>
+      <li>an arrow at the end of every link</li>
+      <li>rounded cards with soft drop shadows</li>
+      <li>a gradient wash behind the headline</li>
+      <li>monospace to look technical</li>
+      <li>12 identical feature cards in a 3&#215;4 grid</li>
+      <li>a stock thumbnail for a tool we did not run</li>
+    </ul></div>
+    <div class="box yes"><h4>Instead</h4><ul>
+      <li>Archivo 600 at 13px, sentence case</li>
+      <li>a filing rail with hairline gaps</li>
+      <li>a bordered square button, no glyph</li>
+      <li>hairlines only; radius never above 2px</li>
+      <li>the three real frames, edge to edge</li>
+      <li>tabular figures in the same two faces</li>
+      <li>one ledger list, sorted by evidence</li>
+      <li>a line of text that says what we did not do</li>
+    </ul></div>
+  </div>
+
+  <div class="secthead">The no-picture state <s>it has to look designed, not broken</s></div>
+  <div class="demo">
+    <div class="nophoto"><div><div class="nt">CapCut</div><div class="ns">No clip shown. We read its watermark policy on 29 Nov 2026 and have not exported from it.</div></div><div class="pm" style="color:#AEB5BE">vendor pages only</div></div>
+    <div class="nophoto"><div><div class="nt">DramaBox</div><div class="ns">No clip shown. Payout terms come from the help centre; we have not run a creator account.</div></div><div class="pm" style="color:#AEB5BE">vendor pages only</div></div>
+  </div>
+
+  <div class="secthead">Motion <s>one thing moves</s></div>
+  <div class="prose" style="max-width:68ch">
+    <p>The three hero frames loop silently in sync for the first five seconds, then stop on the frame you would see in the article. Nothing else on the page animates: no scroll reveal, no counter, no parallax. Under <span class="num">prefers-reduced-motion</span> the loop never starts and the strip shows the stills above.</p>
+  </div>
+
+  <div class="secthead">Open questions for you <s>two decisions I did not make for you</s></div>
+  <div class="prose" style="max-width:68ch">
+    <p><b>One.</b> The wordmark. &ldquo;Tool Versus / verified output&rdquo; is what I wrote; the live brand is &ldquo;Tool Versus Tool&rdquo;. Shortening it is a brand change, not a layout change, so it is yours to decide.</p>
+    <p><b>Two.</b> Whether the comparison table stays a table on desktop. I kept it, because nine rows across three tools is the most information-dense thing on the site and a card grid would waste it. If you would rather the frames carried the whole page and the table moved to its own section, say so before I touch the templates.</p>
+  </div>
+</main>
+</div>
+<footer class="foot"><div class="f"><span>Proof sheet v1 &mdash; approve before any template changes</span><span>Checked by <b>设计检查.py</b></span></div></footer>
+</body></html>
