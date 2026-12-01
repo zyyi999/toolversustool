@@ -28,6 +28,7 @@ FAKE_TESTING = [
     r"hands-on comparisons",
     r"we use(?:d)? (?:every|each) tool",
     r"we tested",
+    r"tested on ",  # 12-01 补漏: 原标题 "Tested on Real Clips" 从旧模式全绕过
     r"tested (?:both|each|every|all) ",
     r"hands-on review",
     r"after a (?:week|month|day) of testing",

@@ -7,13 +7,15 @@ topics:
     title: "PixVerse vs Hailuo vs Kling: Which AI Video Generator Is Worth Paying For in 2026"
     target_keyword: "pixverse vs hailuo vs kling"
     products: [pixverse, hailuo, kling]
+    blurb: "One prompt, three exports, and what 60 credits actually buys at 720P."
     priority: 1
 
   - slug: best-ai-video-generator-no-watermark
     type: best
-    title: "Best AI Video Generator Without a Watermark in 2026 (Tested on Real Clips)"
+    title: "Best AI Video Generator Without a Watermark in 2026: What Our Own Exports Show"
     target_keyword: "best ai video generator no watermark"
     products: [pixverse, hailuo, kling, capcut]
+    blurb: "All three free exports carry a logo. We looked at the frames, not the FAQ."
     priority: 2
 
   - slug: capcut-ai-vs-pixverse
@@ -21,6 +23,7 @@ topics:
     title: "CapCut AI vs PixVerse: Do You Need Both to Post AI Clips?"
     target_keyword: "capcut ai vs pixverse"
     products: [capcut, pixverse]
+    blurb: "An editor and a generator are not competitors. Here is the handoff between them."
     priority: 3
 
   - slug: reelshort-vs-dramabox-creator-payout
@@ -28,6 +31,7 @@ topics:
     title: "ReelShort vs DramaBox for Creators: Which Short Drama App Actually Pays?"
     target_keyword: "reelshort vs dramabox"
     products: [reelshort]
+    blurb: "ReelShort's creator terms, read off its own pages. DramaBox is not covered yet."
     priority: 4
 
   - slug: how-to-make-ai-video-for-tiktok
@@ -35,6 +39,7 @@ topics:
     title: "How to Make an AI Video for TikTok in 2026, Step by Step"
     target_keyword: "how to make ai video for tiktok"
     products: [pixverse, capcut]
+    blurb: "Five steps, and the two limits that decide the edit before you start."
     priority: 5
 
   - slug: murf-vs-elevenlabs
@@ -42,6 +47,7 @@ topics:
     title: "Murf vs ElevenLabs: Which AI Voice Tool Is Worth Paying For in 2026"
     target_keyword: "murf vs elevenlabs"
     products: [murf, elevenlabs]
+    blurb: "Where each plan's ceiling sits, and which one you are likely to hit first."
     priority: 6
 
   - slug: synthesia-review-2026
@@ -49,6 +55,7 @@ topics:
     title: "Synthesia Review 2026: What the AI Avatar Platform Actually Costs"
     target_keyword: "synthesia review"
     products: [synthesia]
+    blurb: "What the credit meter converts into, and what each plan costs per month."
     priority: 7
 
   - slug: colossyan-vs-synthesia
@@ -56,6 +63,7 @@ topics:
     title: "Colossyan vs Synthesia: Which AI Avatar Platform Fits Training Videos in 2026"
     target_keyword: "colossyan vs synthesia"
     products: [colossyan, synthesia]
+    blurb: "Two avatar platforms priced against one question: how many videos a month."
     priority: 8
 
   - slug: speechify-vs-elevenlabs-vs-murf
@@ -63,6 +71,7 @@ topics:
     title: "Speechify vs ElevenLabs vs Murf: Reader App or Voiceover Studio?"
     target_keyword: "speechify vs elevenlabs"
     products: [speechify, elevenlabs, murf]
+    blurb: "A listening app and two voiceover studios are not the same purchase."
     priority: 9
 
   - slug: descript-vs-murf-vs-speechify
@@ -70,6 +79,7 @@ topics:
     title: "Descript vs Murf vs Speechify: Editor, Voiceover Studio, or Listening App in 2026"
     target_keyword: "descript vs murf"
     products: [descript, murf, speechify]
+    blurb: "Transcript-first editing, voiceover production, or having it read to you."
     priority: 10
     # 关键词未经 suggest 验证：2026-11-30 21:55 本机 bing suggest 两个端点均返回空，
     # 所以这条是"内容缺口驱动的排产"，不是"需求量驱动的排产"。别当成已验证的流量判断。

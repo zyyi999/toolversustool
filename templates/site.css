@@ -1,0 +1,407 @@
+/* proofsheet.css — Tool Versus 视觉规范实现层
+   主张: 页面不是"关于本站的介绍", 而是"同一条 prompt 在三个工具里跑出的三张真实画面".
+   四条硬规则(与 设计检查.py 一一对应):
+     1 红只用于出处(核验日期 / 我们亲自跑过), 别处不许出现彩色
+     2 没跑过的工具不给画面, 用一行文字状态代替
+     3 无阴影 无渐变 圆角<=2px, 层级只靠字号和发丝线
+     4 不用大写小标签 不用 · 串 meta 不用箭头挂链接 不用等宽装数据感
+*/
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/Archivo.woff2') format('woff2');}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url('/assets/fonts/SourceSerif4.woff2') format('woff2');}
+@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:200 900;font-display:swap;src:url('/assets/fonts/SourceSerif4-italic.woff2') format('woff2');}
+
+
+:root{
+  --paper:#F5F6F7;      /* 冷纸白, 不用米黄 */
+  --ink:#14161A;        /* 偏蓝黑, 不用 #0b0b0b/#111 */
+  --rule:#DDE1E6;       /* 发丝线, 编码结构而非装饰 */
+  --muted:#646B76;
+  --frame:#0E1013;      /* 画面井: 素材必须坐在近黑底上 */
+  --stamp:#A32E1E;      /* 深印刷红, 全页唯一彩色(亮底用) */
+  --stamp-dark:#D9765F; /* 同一个红的近黑底变体: #A32E1E 在 #0E1013 上实测 2.69:1 不达标 */
+  --display:"Archivo","Helvetica Neue",Helvetica,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --pad:40px;
+  --col:1160px;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:18px;line-height:1.68;
+  font-feature-settings:"kern" 1;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+
+.wrap{padding:0 var(--pad);}
+.col{max-width:var(--col);margin:0 auto;}
+.num{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
+
+/* ── 报头 ───────────────────────────────────────── */
+.mast{
+  max-width:var(--col);margin:0 auto;height:64px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  border-bottom:1px solid var(--rule);
+}
+.mark{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.025em;}
+.mark i{font-style:normal;color:var(--muted);font-weight:600;}
+.mast-r{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);
+  display:flex;align-items:center;gap:14px;}
+.mast-r b{font-weight:600;color:var(--stamp);}
+
+/* ── 标题: 刻意小于画面, 让证据占主体 ─────────────── */
+.claim{
+  max-width:var(--col);margin:0 auto;padding:44px 0 22px;
+  font-family:var(--display);font-weight:700;
+  font-size:40px;line-height:1.04;letter-spacing:-.035em;text-wrap:balance;
+}
+.claim u{text-decoration:none;color:var(--muted);}
+
+/* ── prompt 回显条 ──────────────────────────────── */
+.prompt{
+  max-width:var(--col);margin:0 auto 20px;padding:14px 0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:baseline;
+}
+.prompt .lab{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);}
+.prompt .txt{font-style:italic;font-size:17px;line-height:1.55;max-width:82ch;}
+
+/* ── 三格画面带 ─────────────────────────────────── */
+.strip{max-width:var(--col);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
+.cell{margin:0;background:var(--paper);}
+.well{position:relative;background:var(--frame);height:400px;overflow:hidden;}
+.well img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;}
+.well .idx{
+  position:absolute;top:0;left:0;background:var(--frame);color:#C9CFD6;
+  font-family:var(--display);font-weight:600;font-size:12px;padding:6px 10px;letter-spacing:.01em;
+}
+.cap{padding:14px 2px 0;}
+.cap .tool{display:block;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em;}
+.spec{display:flex;flex-wrap:wrap;margin-top:7px;}
+.spec span{
+  font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--muted);
+  font-variant-numeric:tabular-nums;padding:0 10px;border-left:1px solid var(--rule);
+}
+.spec span:first-child{padding-left:0;border-left:0;}
+.cap .stamp{display:block;margin-top:9px;font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--stamp);}
+
+/* ── 方法说明 ───────────────────────────────────── */
+.method{max-width:68ch;margin:34px 0 0;font-size:19px;}
+.method b{font-weight:600;}
+
+/* ── 分区标题: 文字压发丝线 ───────────────────────── */
+.secthead{
+  max-width:var(--col);margin:56px auto 0;display:flex;align-items:center;gap:18px;
+  font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;
+}
+.secthead::after{content:"";flex:1;height:1px;background:var(--rule);}
+.secthead s{text-decoration:none;color:var(--muted);font-weight:600;font-size:13px;}
+
+/* ── 台账列表(不做卡片) ──────────────────────────── */
+.ledger{max-width:var(--col);margin:0 auto;}
+.lrow{
+  display:grid;grid-template-columns:minmax(0,1fr) 250px 130px;gap:24px;align-items:start;
+  padding:20px 0;border-top:1px solid var(--rule);
+}
+.lrow:last-child{border-bottom:1px solid var(--rule);}
+.lrow:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+.lrow .t{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.28;letter-spacing:-.02em;}
+.lrow .d{margin-top:6px;font-size:16.5px;color:var(--muted);line-height:1.5;}
+.lrow .tools{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);line-height:1.9;}
+.lrow .when{text-align:right;font-family:var(--display);font-weight:600;font-size:13px;
+  font-variant-numeric:tabular-nums;color:var(--muted);padding-top:5px;}
+.lrow .when em{display:block;font-style:normal;}
+.tag{display:inline-block;font-family:var(--display);font-weight:600;font-size:12px;
+  border:1px solid var(--rule);border-radius:2px;padding:2px 7px;color:var(--muted);}
+.tag.live{border-color:var(--stamp);color:var(--stamp);}
+/* ── 文章页 ─────────────────────────────────────── */
+.art{max-width:var(--col);margin:0 auto;padding:40px 0 0;}
+.art .back{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);
+  border-bottom:1px solid var(--rule);padding-bottom:2px;}
+.art h1{margin:24px 0 0;max-width:24ch;font-family:var(--display);font-weight:700;
+  font-size:40px;line-height:1.1;letter-spacing:-.035em;text-wrap:balance;}
+.filing{display:flex;flex-wrap:wrap;gap:22px;margin:20px 0 0;padding:12px 0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.filing div{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);}
+.filing div b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
+.filing div em{font-style:normal;color:var(--stamp);}
+.lede{max-width:68ch;margin:26px 0 0;font-size:20px;}
+.prose{max-width:68ch;margin:0;}
+.prose h2{margin:44px 0 0;font-family:var(--display);font-weight:700;font-size:27px;letter-spacing:-.025em;}
+.prose h3{margin:30px 0 0;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.015em;}
+.prose p{margin:16px 0;}
+.prose ul{margin:16px 0;padding-left:22px;}
+.prose li{margin:7px 0;}
+
+/* ── 出处条: 全页视觉重心 ─────────────────────────── */
+.prov{background:var(--frame);margin:40px 0 0;padding:24px 28px 26px;border-radius:2px;}
+.prov .ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:baseline;}
+.prov .pt{font-family:var(--display);font-weight:700;font-size:15px;color:#EDEFF2;letter-spacing:-.01em;}
+.prov .pd{font-family:var(--display);font-weight:600;font-size:13px;color:var(--stamp-dark);}
+.prov .prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:20px;}
+.prov .pc img{width:100%;height:150px;object-fit:cover;}
+.prov .pm{padding:10px 2px 0;font-family:var(--display);font-weight:600;font-size:12.5px;color:#AEB5BE;}
+.prov .pm b{display:block;color:#EDEFF2;font-weight:700;font-size:14px;margin-bottom:4px;letter-spacing:-.01em;}
+.prov .ms{display:flex;flex-wrap:wrap;}
+.prov .ms span{font-family:var(--display);font-weight:600;font-size:11.5px;color:#AEB5BE;font-variant-numeric:tabular-nums;padding:0 8px;border-left:1px solid #22272E;}
+.prov .ms span:first-child{padding-left:0;border-left:0;}
+.prov .pm i{display:block;margin-top:6px;font-style:normal;color:var(--stamp-dark);}
+.prov .pm i{font-style:normal;color:var(--stamp-dark);}
+.prov .pp{margin:20px 0 0;padding-top:16px;border-top:1px solid #22272E;
+  font-size:16px;line-height:1.6;color:#C9CFD6;font-style:italic;}
+.prov .pp b{font-style:normal;font-weight:600;color:#EDEFF2;font-family:var(--display);font-size:13px;}
+
+/* ── 对比表: 发丝网格 ────────────────────────────── */
+table{width:100%;border-collapse:collapse;margin:18px 0 0;}
+table caption{caption-side:bottom;padding-top:10px;text-align:left;font-size:15px;color:var(--muted);}
+table th,table td{padding:13px 16px 13px 0;vertical-align:top;border-bottom:1px solid var(--rule);}
+table thead th{border-bottom:1px solid var(--ink);font-family:var(--display);font-weight:700;
+  font-size:18px;letter-spacing:-.02em;text-align:left;}
+table tbody th{width:210px;font-family:var(--display);font-weight:600;font-size:13.5px;
+  color:var(--muted);text-align:left;padding-right:22px;line-height:1.45;}
+table td{font-size:16.5px;line-height:1.5;}
+table td .num{font-size:17px;font-weight:600;}
+table td b{font-family:var(--display);font-weight:600;font-size:15px;}
+table td em{font-style:normal;color:var(--stamp);font-family:var(--display);font-weight:600;font-size:12.5px;}
+table .na{color:var(--muted);}
+
+/* ── 结论块 ─────────────────────────────────────── */
+.verdict{border-top:1px solid var(--ink);}
+.vrow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);}
+.vrow .vn{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.025em;}
+.vrow .vn s{display:block;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--muted);}
+.vrow .vy{font-size:17.5px;}
+.vrow .vy b{font-weight:600;}
+
+/* ── CTA: 方角描边, 无箭头, 无阴影 ────────────────── */
+.acts{margin:0;padding:8px 0 0;}
+.act{display:grid;grid-template-columns:minmax(0,1fr) 200px 190px;gap:24px;align-items:center;
+  padding:20px 0;border-top:1px solid var(--rule);}
+.act:last-child{border-bottom:1px solid var(--rule);}
+.act .an{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.02em;}
+.act .as{margin-top:4px;font-size:16px;color:var(--muted);}
+.act .ap{font-family:var(--display);font-weight:600;font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;}
+.act .go{justify-self:end;font-family:var(--display);font-weight:600;font-size:14px;
+  border:1px solid var(--ink);border-radius:2px;padding:10px 16px;white-space:nowrap;}
+.act .go:hover{background:var(--ink);color:var(--paper);}
+.disc{margin:24px 0 0;font-size:16px;font-style:italic;color:var(--muted);}
+
+/* ── 内嵌真实画面 ───────────────────────────────── */
+figure.shot{margin:26px 0 0;}
+figure.shot .well{height:330px;}
+figure.shot figcaption{margin-top:10px;font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);}
+figure.shot figcaption em{font-style:normal;color:var(--stamp);}
+
+footer.foot{margin-top:64px;border-top:1px solid var(--rule);}
+footer.foot .f{max-width:var(--col);margin:0 auto;padding:22px 0 44px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
+  font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);}
+footer.foot .f b{font-weight:600;}
+
+/* ── 窄屏: 表格拆成逐工具证据块 ───────────────────── */
+.stack{margin:18px 0 0;border-top:1px solid var(--ink);}
+.tool-block{border-bottom:1px solid var(--rule);padding:16px 0 18px;}
+.tool-block .th{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.tool-block .tn{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.025em;}
+.tool-block .tsub{font-family:var(--display);font-weight:600;font-size:12px;color:var(--muted);}
+.tool-block .tsub em{font-style:normal;color:var(--stamp);}
+.tool-block dl{margin:12px 0 0;}
+.tool-block dt{font-family:var(--display);font-weight:600;font-size:12px;color:var(--muted);padding-top:11px;}
+.tool-block dd{margin:2px 0 0;font-size:16px;line-height:1.5;}
+.strip.mobile{grid-template-columns:repeat(3,84vw);gap:10px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
+.strip.mobile .cell{scroll-snap-align:center;}
+.strip.mobile .well{height:47vw;}
+
+@media (max-width:860px){
+  :root{--pad:22px;--col:560px;}
+  body{font-size:17px;}
+  .claim{font-size:31px;padding:30px 0 18px;}
+  .art h1{font-size:32px;}
+  .strip{grid-template-columns:repeat(3,calc(100vw - 44px));gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
+  .cell{scroll-snap-align:center;}
+  .well{height:calc((100vw - 44px) * 0.5625);}
+  .strip.solo{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .strip.solo .cell{scroll-snap-align:none;}
+  .strip.solo .well{height:56vw;}
+  .prompt{grid-template-columns:minmax(0,1fr);gap:6px;}
+  .lrow{grid-template-columns:minmax(0,1fr);gap:10px;}
+  .lrow .when{text-align:left;padding-top:0;}
+  .prov{padding:18px 16px 20px;}
+  .prov .prow{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .prov .pc img{height:38vw;}
+  table{display:block;}
+  table caption,table thead,table th,table td{display:block;}
+  table thead{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+  table tbody th{width:auto;padding:16px 0 0;border-top:1px solid var(--ink);}
+  table tbody tr{display:block;}
+  table td{padding:12px 0;}
+  .vrow,.act{grid-template-columns:minmax(0,1fr);gap:8px;}
+  .act .go{justify-self:start;}
+  .filing{gap:14px;}
+}
+@media (prefers-reduced-motion:no-preference){
+  .well video{animation:vsync 5.04s steps(1) infinite;}
+}
+/* ── 窄屏补充 ───────────────────────────────────── */
+.na{color:var(--muted);}
+@media (max-width:860px){
+  .mast{height:auto;padding:14px 0;align-items:flex-start;}
+  .mast-r{font-size:12px;gap:12px;}
+  .art{padding-top:26px;}
+  .art h1{font-size:31px;line-height:1.12;}
+  .filing{gap:16px;}
+  .secthead{margin-top:38px;}
+  .tool-block dl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;}
+  .prov .pm{font-size:12px;}
+  .act{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;}
+  .act .ap{grid-column:1;text-align:left;}
+  .act .go{grid-column:2;grid-row:1 / span 2;align-self:center;}
+}
+/* 观点带内的结论块: 继承深色, 发丝线换成暗色 */
+.vdark{border-top-color:#EDEFF2;}
+.vdark .vrow{border-bottom-color:#22272E;}
+.vdark .vn{color:#EDEFF2;}
+.vdark .vn s{color:#A9B0B8;}
+.vdark .vy{color:#C9CFD6;}
+.vdark .vy b{color:#EDEFF2;}
+
+/* ══ 交互层 ═══════════════════════════════════════
+   三个动作, 都服务同一句话: 你可以自己查我们。
+     1 拖一把画面带 = 同步拖三条真实片子(不是动画, 是文件)
+     2 点红色凭证 = 摊开原始读数(ffprobe / 积分前后差)
+     3 复制 prompt = 拿去别的工具自己跑一遍
+   没有 JS 时三格退化成静帧, 页面照常读。
+*/
+html.scrub .well .still{display:none;}
+.well.novid .clip{display:none !important;}
+.well.novid .still{display:block !important;}
+html.scrub .well .clip{display:block;}
+.well .clip{display:none;width:100%;height:100%;object-fit:cover;object-position:50% 55%;}
+.strip{position:relative;}
+.strip .grab{cursor:ew-resize;-webkit-user-select:none;user-select:none;touch-action:pan-y;}
+.rail{max-width:var(--col);margin:10px auto 0;height:1px;background:var(--rule);position:relative;}
+.rail .head{position:absolute;top:-3px;left:0;width:1px;height:7px;background:var(--ink);}
+.rail .hint{position:absolute;top:-11px;left:0;transform:none;
+  font-family:var(--display);font-weight:600;font-size:11.5px;color:var(--muted);
+  background:var(--paper);padding:0 7px;white-space:nowrap;}
+.rail .hint b{color:var(--ink);font-weight:600;}
+html.scrub .rail .hint.gone{display:none;}
+.strip:focus-visible{outline:2px solid var(--ink);outline-offset:4px;}
+
+/* 凭证按钮: 外观和普通红色出处文字一模一样, 只是能点 */
+button.stamp{appearance:none;background:none;border:0;padding:0;margin:9px 0 0;display:block;
+  font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--stamp);text-align:left;
+  cursor:pointer;border-bottom:1px solid transparent;}
+button.stamp:hover{border-bottom-color:var(--stamp);}
+button.stamp::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+  transform:rotate(45deg) translateY(-1px);}
+button.stamp[aria-expanded=true]::after{transform:rotate(225deg) translateY(-2px);}
+.receipt{display:none;margin:10px 0 0;padding:12px 14px;background:var(--frame);border-radius:2px;}
+.receipt.on{display:block;}
+.receipt li{list-style:none;margin:0 0 7px;font-family:var(--display);font-weight:600;font-size:12px;
+  line-height:1.5;color:#C9CFD6;font-variant-numeric:tabular-nums;padding-left:14px;position:relative;}
+.receipt li:last-child{margin-bottom:0;}
+.receipt li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:1px;background:var(--stamp-dark);}
+.receipt ul{margin:0;padding:0;}
+
+/* 复制 prompt: 唯一一处会改变文字内容的按钮 */
+.paste{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-top:14px;}
+.copybtn{appearance:none;font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--ink);
+  background:none;border:1px solid var(--ink);border-radius:2px;padding:7px 13px;cursor:pointer;}
+.copybtn:hover{background:var(--ink);color:var(--paper);}
+.copybtn.done{background:var(--ink);color:var(--paper);}
+.paste .note{font-size:15px;color:var(--muted);font-style:italic;}
+
+/* 台账行: 有真实素材的行才允许出现缩略井 */
+.lrow .peek{width:100%;height:64px;object-fit:cover;background:var(--frame);display:block;border-radius:2px;}
+.lrow .nopeek{height:64px;display:flex;align-items:center;font-family:var(--display);
+  font-weight:600;font-size:12px;color:var(--muted);border:1px solid var(--rule);border-radius:2px;padding:0 12px;}
+
+@media (max-width:860px){
+  .rail .hint{font-size:11px;}
+  button.stamp{font-size:12px;}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rail .hint{transition:opacity .3s;}
+}
+
+
+/* ══ 深色观点带 ═══════════════════════════════════
+   平色=证据, 纹理=观点。装饰纹理不得进入任何有真实素材的区域。 */
+.band{position:relative;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));
+  background-color:#0E1013;background-repeat:no-repeat;background-position:center;background-size:cover;}
+.band .in{position:relative;max-width:var(--col);margin:0 auto;padding:38px var(--pad) 44px;}
+.band .bh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline;}
+.band h2{margin:0;font-family:var(--display);font-weight:700;font-size:26px;line-height:1.15;
+  letter-spacing:-.03em;color:#EDEFF2;}
+.band .bd{font-family:var(--display);font-weight:600;font-size:12.5px;color:#A9B0B8;}
+.band p{margin:14px 0 0;max-width:74ch;font-size:18px;line-height:1.62;color:#C9CFD6;}
+.band p b{font-weight:600;color:#EDEFF2;}
+.band .stamp{color:#D9765F;}
+.band.topo{background-image:url('/assets/bg/12-topographic.jpg');}
+.band.valley{background-image:url('/assets/bg/08-grid-valley.jpg');}
+.band.foot{margin:0;border-top:0;}
+/* 深色带里的按钮要反色, 否则 ink 描边 ink 底 = 看不见 */
+.band .copybtn,.prov .copybtn{color:#EDEFF2;border-color:#4A535E;}
+.band .copybtn:hover,.prov .copybtn:hover,.band .copybtn.done,.prov .copybtn.done{background:#EDEFF2;color:#0E1013;}
+
+/* ══ 文章页新增部件 ══════════════════════════════ */
+.tldr{margin:26px 0 0;max-width:68ch;}
+.tldr p{margin:0;font-size:20px;line-height:1.6;}
+.mast-r a{color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:2px;}
+.mast-r a:hover{color:var(--ink);border-bottom-color:var(--ink);}
+
+/* 出处条里"同一句话三种理解"那一行: 这是全站最值钱的一行字 */
+.heard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:18px;}
+.heard div{background:#141820;padding:12px 14px;font-size:15px;line-height:1.45;color:#C9CFD6;}
+.heard div b{display:block;font-family:var(--display);font-weight:700;font-size:13px;color:#EDEFF2;
+  letter-spacing:-.01em;margin-bottom:5px;}
+
+/* 凭证带: 每个工具一列原始读数 */
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:20px;}
+.rec{background:#141820;padding:14px 16px 16px;}
+.rec b{display:block;font-family:var(--display);font-weight:700;font-size:13.5px;color:#EDEFF2;
+  letter-spacing:-.01em;margin-bottom:9px;}
+.rec ul{margin:0;padding:0;}
+.rec li{list-style:none;margin:0 0 8px;padding-left:14px;position:relative;
+  font-family:var(--display);font-weight:600;font-size:12px;line-height:1.5;color:#C9CFD6;
+  font-variant-numeric:tabular-nums;}
+.rec li:last-child{margin-bottom:0;}
+.rec li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:1px;background:var(--stamp-dark);}
+.band .in p{margin:14px 0 0;}
+
+/* FAQ: 用 details, 不引框架, 键盘和读屏器都原生可用 */
+.faq details{border-top:1px solid var(--rule);padding:0;}
+.faq details:last-of-type{border-bottom:1px solid var(--rule);}
+.faq summary{cursor:pointer;list-style:none;padding:16px 34px 16px 0;position:relative;
+  font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.02em;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"";position:absolute;right:6px;top:23px;width:9px;height:9px;
+  border-right:1px solid var(--muted);border-bottom:1px solid var(--muted);transform:rotate(45deg);}
+.faq details[open] summary::after{top:26px;transform:rotate(225deg);}
+.faq summary:hover{color:var(--muted);}
+.faq details p{margin:0 0 18px;max-width:66ch;}
+
+/* ── 窄屏表格: 一张标记, 按属性分组, 单元格自己报出工具名 ──
+   不用两套 DOM: 复制一份表格会造出重复内容, 也让读屏器念两遍。 */
+@media (max-width:860px){
+  table thead{display:none;}
+  table tbody tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule);}
+  table tbody th,table tbody td{border-bottom:0;}
+  table tbody tr td{display:block;padding:7px 0 7px 0;}
+  table tbody tr td::before{content:attr(data-col);display:block;
+    font-family:var(--display);font-weight:600;font-size:11.5px;color:var(--muted);margin-bottom:3px;}
+  .heard,.recs{grid-template-columns:minmax(0,1fr);}
+  .faq summary{font-size:16.5px;}
+}
+/* 窄屏报头: 390 放不下三段计数, 让它们让位而不是折成三行 */
+@media (max-width:700px){
+  .mast{height:auto;padding:12px 0;flex-wrap:wrap;gap:6px 14px;}
+  .mast-r{gap:12px;font-size:12px;}
+  .mast-r span{display:none;}
+  .mast-r span.keep{display:inline;}
+}

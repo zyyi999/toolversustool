@@ -38,6 +38,11 @@ jobs:
       - name: 合规守卫(不过就不回写, 当天不发布)
         run: python 合规检查.py
 
+      # 画面也能撒谎: 假图/占位图/坏图/缺 viewport 一律拦住。
+      # 不带 --strict —— 模板味(STYLE)只报数不挡发布, 否则一次审美回退就停掉整天产出。
+      - name: 界面守卫(假图与不可访问直接拦)
+        run: python 设计检查.py
+
       - name: 回写产物
         run: |
           git config user.name "codex-bot"

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About this site - {{ site_name }}</title>
+<meta name="description" content="How {{ site_name }} checks what it writes: our own exported files, vendor pages, and a stated date on every claim.">
+<link rel="canonical" href="{{ base_url }}/about.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo.woff2" crossorigin>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <a class="mark" href="{{ base_url }}/">{{ site_name }}<i> / verified output</i></a>
+  <nav class="mast-r"><span>About</span><b>{{ checked }}</b></nav>
+</header>
+
+<main class="art">
+  <h1>We run the tools, keep the files, and date every claim.</h1>
+  <div class="filing">
+    <div>Checked <em>{{ checked_short }}</em></div>
+    <div>Pages <b>{{ counts.posts }}</b></div>
+    <div>Tools run for real <b>{{ counts.run }}</b></div>
+  </div>
+  <p class="lede">{{ tagline }} &mdash; which is a promise about method, not about taste. Here is the method.</p>
+
+  <div class="prose">
+    <h2>What counts as evidence here</h2>
+    <p>A number on this site is in one of three states, and the page says which. It was read off a file we
+       generated ourselves; it was read off the vendor&#39;s own published page on a stated date; or it has not
+       been verified and we say so in the same place a number would otherwise sit.</p>
+    <p>The first state is the one we chase. Where you see a frame of video on this site, that frame came out of
+       an export on our machine, and clicking the red line under it opens the raw reading behind it.</p>
+
+    <h2>What we do not do</h2>
+    <p>We do not put a picture on a page for a tool we have not run. A stock still, a placeholder, or a
+       &ldquo;representative image&rdquo; would tell you something that never happened, which is the same
+       mistake as claiming a hands-on result we do not have. If a tool has no picture here, that is
+       the finding, not an oversight.</p>
+    <p>We do not describe hands-on use unless it happened on this machine, and a page that only consulted
+       vendor documentation labels itself that way at the top.</p>
+
+    <h2>Money</h2>
+    <p>Some outbound links are affiliate links and may earn us a commission. Commission rates are listed next to
+       each product so you can see the incentive. The order of a verdict is decided by the measurements above it
+       and is not adjusted for payout &mdash; which is why you will sometimes see a tool that pays us less
+       ranked first.</p>
+    {% if contact %}<p>Contact: <a href="mailto:{{ contact }}">{{ contact }}</a></p>{% else %}<p>Contact details are not published on this page yet.</p>{% endif %}
+  </div>
+
+  <div class="band valley"><div class="in">
+    <p>Prices, credit costs and licence terms move. Every page carries the date its facts were last checked;
+       past {{ stale_limit }} days it flags itself as due for re-check. Nothing here is financial or
+       professional advice.</p>
+  </div></div>
+</main>
+</div>
+<footer class="foot"><div class="f">
+  <span>{{ site_name }}</span>
+  <span><a href="{{ base_url }}/">All reviews</a> &middot; <a href="{{ base_url }}/rss.xml">RSS</a></span>
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -11,58 +11,73 @@
 <meta property="og:description" content="{{ meta_desc }}">
 <meta property="og:url" content="{{ canonical }}">
 {{ jsonld | safe }}
-<style>
-:root{--fg:#16181d;--mut:#5b6472;--line:#e3e6ea;--bg:#fff;--accent:#2457d6;--warn:#8a5a00;--warnbg:#fff6e0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
-header.site{border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:30px}
-header.site a{color:var(--mut);text-decoration:none;font-size:15px;letter-spacing:.02em}
-h1{font-size:33px;line-height:1.22;margin:0 0 10px;letter-spacing:-.015em}
-h2{font-size:24px;margin:38px 0 12px;letter-spacing:-.01em}
-h3{font-size:19px;margin:26px 0 8px}
-p{margin:0 0 16px}
-.meta{color:var(--mut);font-size:14px;margin-bottom:22px}
-.tldr{background:#f6f8fb;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:16px 18px;margin:0 0 28px}
-.tldr b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-table{width:100%;border-collapse:collapse;margin:6px 0 26px;font-size:15.5px}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-th{background:#f6f8fb;font-weight:600}
-td.rowlab{font-weight:600;background:#fafbfc;white-space:nowrap}
-a{color:var(--accent)}
-.cta{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:18px 0 6px;background:#fafbfc}
-.cta h3{margin:0 0 6px;font-size:17px}
-.cta p{margin:0 0 12px;font-size:15px;color:var(--mut)}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:600}
-ul{margin:0 0 16px;padding-left:22px}
-li{margin-bottom:7px}
-.note{background:var(--warnbg);border:1px solid #f0dcae;color:var(--warn);border-radius:6px;padding:13px 16px;font-size:14.5px;margin:26px 0}
-footer.site{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-@media(max-width:600px){h1{font-size:26px}table{font-size:14px}th,td{padding:8px}}
-</style>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo.woff2" crossorigin>
+{% if run %}<link rel="preload" as="image" href="{{ run[0].poster }}">{% endif %}
 </head>
 <body>
 <div class="wrap">
-<header class="site"><a href="{{ base_url }}/">{{ site_name }}</a></header>
-<article>
-<h1>{{ title }}</h1>
-<div class="meta">Updated {{ updated }} · {{ evidence_label }} · {{ read_min }} min read{% if affiliate_live %} · we may earn a commission{% else %} · independent write-up, no affiliate links yet{% endif %}</div>
+<header class="mast">
+  <a class="mark" href="{{ base_url }}/">{{ site_name }}<i> / verified output</i></a>
+  <nav class="mast-r"><span><a href="{{ base_url }}/">All checks</a></span><b>{{ checked }}</b></nav>
+</header>
 
-<div class="tldr"><b>TL;DR</b>{{ tldr }}</div>
+<main class="art">
+  <h1>{{ title }}</h1>
 
+  <div class="filing">
+    <div>Checked <em>{{ checked_short }}</em></div>
+    <div>Read <b>{{ read_min }} min</b></div>
+    <div>Evidence <b>{{ evidence_label }}</b></div>
+    {% if run %}<div>Files <b>kept locally, raw readings below</b></div>{% endif %}
+  </div>
+
+  <div class="tldr"><p>{{ tldr }}</p></div>
+
+  {% if run %}<section class="prov">
+    <div class="ph"><div class="pt">Evidence &mdash; one prompt, {{ run|length }} exports, no re-rolls</div><div class="pd">Checked {{ checked_short }}</div></div>
+    <div class="prow">
+      {% for c in run %}<div class="pc">
+        <img src="{{ c.poster }}" alt="{{ c.alt }}" width="900" height="506" loading="lazy">
+        <div class="pm"><b>{{ c.name }}</b><span class="ms">{% for s in c.spec %}<span>{{ s }}</span>{% endfor %}</span><i>we ran this</i></div>
+      </div>{% endfor %}
+    </div>
+    <p class="pp"><b>Prompt</b> &mdash; <span class="q">{{ prompt }}</span>
+      <button class="copybtn" id="copy" type="button" data-copy="{{ prompt }}">Copy it</button></p>
+    {% if heard %}<div class="heard">{% for h in heard %}<div><b>{{ h.name }}</b> {{ h.heard }}</div>{% endfor %}</div>{% endif %}
+  </section>{% endif %}
+
+  <div class="prose">
 {{ body | safe }}
+  </div>
 
-{% if not affiliate_live %}<div class="note"><b>Editorial note.</b> This page currently links out to vendors directly. Affiliate tracking is not configured yet, so nothing here earns anything. Once the partner accounts are live this notice disappears automatically.</div>{% endif %}
+  {% if run %}<div class="band topo"><div class="in">
+    <div class="bh"><h2>What we actually did</h2><div class="bd">Receipts &middot; click any line to check our arithmetic</div></div>
+    <div class="recs">{% for c in run %}<div class="rec"><b>{{ c.name }}</b><ul>{% for r in c.receipts %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+  </div></div>{% endif %}
 
-{% if stale_days and stale_days > stale_limit %}<div class="note"><b>Facts due for re-check.</b> The product data on this page was last verified {{ stale_days }} days ago, which is past the {{ stale_limit }}-day window this site aims for. Treat prices and licence terms as unconfirmed until this page is updated.</div>{% endif %}
-<h2>Frequently asked questions</h2>
-{% for q, a in faq %}<h3>{{ q }}</h3><p>{{ a }}</p>{% endfor %}
+  {% if not affiliate_live %}<div class="note"><p><b>Editorial note.</b> This page links out to vendors directly. Affiliate tracking is not configured yet, so nothing here earns anything. Once the partner accounts are live this notice disappears automatically.</p></div>{% endif %}
 
-<footer class="site">
-<p>Prices and free-tier rules change often. The date at the top of this page is when those facts were last checked against the vendor's own pages; past {{ stale_limit }} days the page flags itself as due for re-check. Nothing here is financial or professional advice.</p>
-<p><a href="{{ base_url }}/">All reviews</a> · <a href="{{ base_url }}/about.html">About &amp; disclosure</a></p>
-</footer>
-</article>
+  {% if stale_days and stale_days > stale_limit %}<div class="note"><p><b>Facts due for re-check.</b> The product data on this page was last verified {{ stale_days }} days ago, past the {{ stale_limit }}-day window this site aims for. Treat prices and licence terms as unconfirmed until this page is updated.</p></div>{% endif %}
+
+  <div class="secthead" style="max-width:none">Frequently asked questions</div>
+  <div class="prose faq">
+  {% for q, a in faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+  </div>
+
+  <div class="band valley"><div class="in">
+    <p>Prices and free-tier rules change often. The date at the top of this page is when those facts were last
+       checked against the vendor&#39;s own pages and, where we ran the tool, against our own exported file.
+       Past {{ stale_limit }} days the page flags itself. Nothing here is financial or professional advice.</p>
+  </div></div>
+</main>
 </div>
+
+<footer class="foot"><div class="f">
+  <span>{{ site_name }} &mdash; independent comparisons, affiliate funded</span>
+  <span><a href="{{ base_url }}/">All reviews</a> &middot; <a href="{{ base_url }}/about.html">About &amp; disclosure</a></span>
+</div></footer>
+<script src="/assets/site.js"></script>
 </body>
 </html>

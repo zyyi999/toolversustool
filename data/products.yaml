@@ -17,6 +17,28 @@ products:
       watermark_on_free: true  # confirmed on the actual export 2026-12-01: "PixVerse.ai" logo, top-right, all frames
       commercial_use: "Paid plans remove watermark and allow commercial use"
       signature: "Strong anime / stylised motion; V2 V4 effects templates"
+    facts_short:
+      free_tier: "60 credits, plus 30 each day"
+      max_clip: "15 s on the slider"
+      watermark_on_free: "Yes, top-right"
+      paid_from: "About $9.99/mo"
+      commercial_use: "Paid plans remove the logo"
+      signature: "Anime and stylised motion"
+    media_verified: true
+    hands_on: "2026-12-01"
+    run:
+      prompt: "A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds"
+      poster: "/media/pixverse.jpg"
+      clip: "/media/pixverse.mp4"
+      spec: "1280x720 / 5.04 s / 24 fps / 3.6 MB"
+      heard: "rain, neon, reflections - no crowd"
+      cost: "50 credits for 5 s at 720P"
+      watermark: "PixVerse.ai, top-right"
+      receipts:
+        - "ffprobe: h264 1280x720, 24/1 fps, aac 32000 Hz stereo, 5.041667 s, 3.6 MB"
+        - "Credit matrix read in-app: 720P 1s=10 / 5s=50; 540P 1s=8 / 5s=38 / 15s=113; 360P 1s=5 / 5s=25 / 15s=75"
+        - "Switching 16:9 to 9:16 changed the price by nothing"
+        - "Duration slider tops out at 15 s; Watermark present in every frame"
     verdict:
       best_for: "Stylised clips, anime motion, meme effects"
       weak_at: "Photorealistic long shots"
@@ -36,6 +58,28 @@ products:
       watermark_on_free: true  # confirmed on the actual export 2026-12-01: "MINIMAX | Hailuo AI" logo, bottom-right
       commercial_use: "Paid plans grant commercial rights"
       signature: "Human motion and physics consistency"
+    facts_short:
+      free_tier: "150 credits, no daily refill"
+      max_clip: "5 s generated; longer not checked"
+      watermark_on_free: "Yes, bottom-right"
+      paid_from: "About $9.99/mo"
+      commercial_use: "Paid plans grant the rights"
+      signature: "People and physics"
+    media_verified: true
+    hands_on: "2026-12-01"
+    run:
+      prompt: "A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds"
+      poster: "/media/hailuo.jpg"
+      clip: "/media/hailuo.mp4"
+      spec: "2560x1440 / 5.17 s / 24 fps / 9.9 MB"
+      heard: "crowd, umbrellas, a taxi"
+      cost: "60 credits for one 5 s clip"
+      watermark: "MINIMAX | Hailuo AI, bottom-right"
+      receipts:
+        - "ffprobe: h264 2560x1440, 24/1 fps, aac 32000 Hz stereo, 5.166667 s, 9.9 MB"
+        - "Credits: 150 granted after Google sign-in, minus 60 for this one generation"
+        - "Watermark present in every frame of the exported file"
+        - "Generated 2026-12-01 on our own account; the file is kept locally"
     verdict:
       best_for: "Realistic people, movement-heavy shots"
       weak_at: "Stylised / anime looks"
@@ -55,6 +99,28 @@ products:
       watermark_on_free: true  # confirmed on the actual export 2026-12-01: "KlingAI 4.0" logo, bottom-right
       commercial_use: "Paid plans required for commercial use"
       signature: "Longer coherent shots, lip-sync features"
+    facts_short:
+      free_tier: "66 credits on the account we used"
+      max_clip: "5 s generated; longer not checked"
+      watermark_on_free: "Yes, bottom-right"
+      paid_from: "About $10/mo"
+      commercial_use: "Paid plans required"
+      signature: "Camera language and lip-sync"
+    media_verified: true
+    hands_on: "2026-12-01"
+    run:
+      prompt: "A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds"
+      poster: "/media/kling.jpg"
+      clip: "/media/kling.mp4"
+      spec: "1280x720 / 5.04 s / 24 fps / 9.4 MB"
+      heard: "drone: a high aerial of the crossing"
+      cost: "50 credits for 5 s at 720p"
+      watermark: "KlingAI 4.0, bottom-right"
+      receipts:
+        - "ffprobe: h264 1280x720, 24/1 fps, aac 44100 Hz stereo, 5.041667 s, 9.4 MB"
+        - "Credits: 66 before the generation, 16 after. The 50 price is printed on the generate button"
+        - "Billed by the second, same 50 that PixVerse charges at the same length and resolution"
+        - "Watermark present in every frame"
     verdict:
       best_for: "Longer scenes, talking-head clips"
       weak_at: "Fast turnaround on free tier queues"
@@ -74,6 +140,13 @@ products:
       watermark_on_free: false
       commercial_use: "Check per-asset licence for commercial work"
       signature: "Auto captions, templates, cross-platform"
+    facts_short:
+      free_tier: "Most editing free, some assets gated"
+      max_clip: "Not a generator"
+      watermark_on_free: "No"
+      paid_from: "CapCut Pro subscription"
+      commercial_use: "Check the per-asset licence"
+      signature: "Auto captions and templates"
     verdict:
       best_for: "Finishing AI clips into a posted Short"
       weak_at: "Generating footage from nothing"
@@ -93,6 +166,13 @@ products:
       watermark_on_free: false
       commercial_use: "n/a"
       signature: "Vertical English-language paid drama"
+    facts_short:
+      free_tier: "First episodes free, then coin-gated"
+      max_clip: "n/a"
+      watermark_on_free: "n/a"
+      paid_from: "Coins and top-ups"
+      commercial_use: "n/a"
+      signature: "Vertical English paid drama"
     verdict:
       best_for: "Creators promoting drama clips for revenue share"
       weak_at: "Free full-series watching"
@@ -112,6 +192,13 @@ products:
       watermark_on_free: "not verified"
       commercial_use: "not verified - check the plan page before publishing commercial work"
       signature: "Voiceover studio plus voice APIs, AI dubbing and voice-agent products (all listed in its own nav)"
+    facts_short:
+      free_tier: "$0, 10 minutes of generation"
+      max_clip: "2 h / 4 h / unlimited per month"
+      watermark_on_free: "Not verified"
+      paid_from: "$29/mo Basic"
+      commercial_use: "Not verified"
+      signature: "Voiceover studio plus voice APIs"
     verdict:
       best_for: "polished explainer and marketing voiceovers without running a TTS stack"
       weak_at: "bulk long-form audio - the monthly voice-hour caps fill up fast"
@@ -131,6 +218,13 @@ products:
       watermark_on_free: "not verified"
       commercial_use: "Commercial licence included from Starter ($6/mo) upward; free tier is not licensed for commercial use"
       signature: "Voice cloning from the cheapest paid tier and 90+ language coverage"
+    facts_short:
+      free_tier: "$0, 10,000 credits"
+      max_clip: "10,000 characters per generation on v4"
+      watermark_on_free: "Not verified"
+      paid_from: "$6/mo Starter"
+      commercial_use: "Licensed from Starter upward"
+      signature: "Voice cloning from the cheap tier"
     verdict:
       best_for: "natural narration at volume, and one cloned voice reused across a whole channel"
       weak_at: "long uninterrupted scripts - the per-generation character cap forces chunking"
@@ -150,6 +244,13 @@ products:
       watermark_on_free: "not verified"
       commercial_use: "not verified - check the current plan page for licence terms"
       signature: "Presenter-style avatar video for training and onboarding; Syren voice models on every plan, seat-based workspaces above the individual tiers"
+    facts_short:
+      free_tier: "$0, 500 credits per month"
+      max_clip: "Credit-metered, not length-metered"
+      watermark_on_free: "Not verified"
+      paid_from: "$19/mo Starter"
+      commercial_use: "Not verified"
+      signature: "Presenter-style avatar video"
     verdict:
       best_for: "recurring internal-comms and training videos where filming a human is impractical"
       weak_at: "cinematic or social-first clips - it is a presentation tool, not a generative-video toy"
@@ -171,6 +272,13 @@ products:
       watermark_on_free: "not verified"
       commercial_use: "not verified - check the plan page before commercial publishing"
       signature: "Business training and internal-comms videos; 300+ avatars, multilingual dubbing, brand kits"
+    facts_short:
+      free_tier: "14-day trial, no card required"
+      max_clip: "Credit-metered"
+      watermark_on_free: "Not verified"
+      paid_from: "$59/mo Professional"
+      commercial_use: "Not verified"
+      signature: "Training video, 300+ avatars"
     verdict:
       best_for: "recurring training-video production where filming or rebuilding decks each quarter is the cost problem"
       weak_at: "social-first or cinematic clips - the product is built around presenters and slides"
@@ -190,6 +298,13 @@ products:
       watermark_on_free: "n/a"
       commercial_use: "not verified"
       signature: "400+ voices in 60+ languages, built for listening to articles and documents rather than producing videos"
+    facts_short:
+      free_tier: "Free tier exists, limits not verified"
+      max_clip: "n/a - a listening app"
+      watermark_on_free: "n/a"
+      paid_from: "$29/mo or $139/yr"
+      commercial_use: "Not verified"
+      signature: "400+ voices for listening"
     verdict:
       best_for: "your articles and PDFs read aloud while you commute"
       weak_at: "creator workflows that need exports, timing control or commercial licences"
@@ -208,6 +323,13 @@ products:
       max_clip: "Media minutes per editor per month: 60 / 600 / 1800 / 2400 across the four tiers; local export 720p / 1080p / 4k / 4k"
       commercial_use: "not verified"
       signature: "Edits audio and video by editing the transcript, so cutting a sentence works like deleting a word"
+    facts_short:
+      free_tier: "60 media minutes per month"
+      max_clip: "720p local export on free"
+      watermark_on_free: "Not verified"
+      paid_from: "Client-side prices, not captured"
+      commercial_use: "Not verified"
+      signature: "Edit video by editing the transcript"
     verdict:
       best_for: "podcast and talking-head editing where a transcript-first workflow saves real time"
       weak_at: "generating video from a prompt - it is an editor, not a generator"

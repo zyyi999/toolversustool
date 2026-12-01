@@ -4,40 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ site_name }} - {{ tagline }}</title>
-<meta name="description" content="{{ tagline }}">
+<meta name="description" content="Same prompt, three AI video tools, our own exported files. {{ tagline }}.">
 <link rel="canonical" href="{{ base_url }}/">
 <meta name='impact-site-verification' value='c1b8bcb3-764b-463c-be71-429a8591fe0c'>
 <link rel="alternate" type="application/rss+xml" title="{{ site_name }}" href="{{ base_url }}/rss.xml">
-<style>
-:root{--fg:#16181d;--mut:#5b6472;--line:#e3e6ea;--accent:#2457d6}
-body{margin:0;color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff}
-.wrap{max-width:760px;margin:0 auto;padding:44px 20px 80px}
-h1{font-size:31px;margin:0 0 6px;letter-spacing:-.015em}
-.tag{color:var(--mut);margin:0 0 34px;font-size:16.5px}
-h2{font-size:14px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:34px 0 14px}
-a.post{display:block;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
-a.post:hover{color:var(--accent)}
-a.post .k{font-size:12.5px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
-a.post .t{font-size:18.5px;font-weight:600;margin:3px 0}
-a.post .d{font-size:15px;color:var(--mut)}
-footer{margin-top:40px;color:var(--mut);font-size:14px}
-footer a{color:var(--mut)}
-</style>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo.woff2" crossorigin>
+{% if hero %}<link rel="preload" as="image" href="{{ hero[0].poster }}">{% endif %}
 </head>
 <body>
 <div class="wrap">
-<h1>{{ site_name }}</h1>
-<p class="tag">{{ tagline }}</p>
-<h2>Latest comparisons</h2>
-{% for p in posts %}<a class="post" href="{{ base_url }}/{{ p.slug }}/">
-<div class="k">{{ p.type }}{% if p.target_keyword %} · {{ p.target_keyword }}{% endif %}</div>
-<div class="t">{{ p.title }}</div>
-<div class="d">{% for id in p.products %}{{ prods[id].name }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
-</a>{% endfor %}
-<footer>
-<p>Last build {{ today }}. Prices and free-tier rules move constantly; every page carries its own re-check date.</p>
-<p><a href="{{ base_url }}/rss.xml">RSS</a> · <a href="{{ base_url }}/about.html">About &amp; disclosure</a></p>
-</footer>
+<header class="mast">
+  <a class="mark" href="{{ base_url }}/">{{ site_name }}<i> / verified output</i></a>
+  <nav class="mast-r"><span>{{ counts.posts }} checks filed</span><span class="keep">{{ counts.run }} tools run for real</span><b>{{ checked }}</b></nav>
+</header>
+
+<h1 class="claim">Same prompt. Three tools.<br><u>Real output, checked {{ checked_short }}.</u></h1>
+
+<div class="prompt">
+  <div class="lab">The prompt</div>
+  <div>
+    <div class="txt">{{ hero_prompt }} &mdash; typed identically into all three, no seed tuning, no re-rolls, exported at the free-tier default.</div>
+    <div class="paste">
+      <button class="copybtn" id="copy" type="button" data-copy="{{ hero_prompt }}">Copy the prompt</button>
+      <span class="note" id="copynote">Paste it into any of the three and see whether you get what we got.</span>
+    </div>
+  </div>
 </div>
+
+<section class="strip grab" id="sheet" tabindex="0" role="slider"
+         aria-label="Three real clips made from one prompt. Drag, or use arrow keys, to scrub all three in sync."
+         aria-valuemin="0" aria-valuemax="{{ hero_dur }}" aria-valuenow="2" aria-valuetext="2.0 seconds">
+  {% for c in hero %}<figure class="cell">
+    <div class="well">
+      <img class="still" src="{{ c.poster }}" alt="{{ c.alt }}" width="900" height="506">
+      <video class="clip" muted playsinline preload="none" tabindex="-1" aria-hidden="true"
+             poster="{{ c.poster }}" src="{{ c.clip }}"></video>
+    </div>
+    <figcaption class="cap">
+      <span class="tool">{{ c.name }}</span>
+      <div class="spec">{% for s in c.spec %}<span>{{ s }}</span>{% endfor %}</div>
+      <div class="spec"><span>{{ c.cost }}</span><span>watermark {{ c.wm }}</span></div>
+      <button class="stamp" type="button" aria-expanded="false">We ran this {{ checked_short }}</button>
+      <div class="receipt"><ul>{% for r in c.receipts %}<li>{{ r }}</li>{% endfor %}</ul></div>
+    </figcaption>
+  </figure>{% endfor %}
+</section>
+<div class="rail" aria-hidden="true"><div class="head" id="head"></div><div class="hint" id="hint"><b>drag</b> the three frames</div></div>
+
+<div class="band topo"><div class="in">
+  <div class="bh"><h2>How these numbers got here</h2><div class="bd">Written by us &middot; no vendor copy pasted</div></div>
+  <p>Every figure on this site came out of a file on our own machine. Where we only read the vendor&#39;s page,
+     <b>we say so and show no picture</b> &mdash; a stock still would be a lie of the same kind as an untested claim.
+     Credit maths is the balance before and after one generation, not a number from a marketing page.</p>
+  <p><span class="stamp">The texture behind this paragraph is decoration. Nothing textured on this site is ever evidence.</span></p>
+</div></div>
+
+<div class="secthead">Latest checks <s>filed by tool</s></div>
+<section class="ledger">
+  {% for r in rows %}<a class="lrow" href="{{ base_url }}/{{ r.slug }}/">
+    <div><div class="t">{{ r.title }}</div><div class="d">{{ r.desc }}</div></div>
+    <div class="tools">{% for n in r.tools %}{{ n }}<br>{% endfor %}</div>
+    <div class="when">
+      {% if r.peek %}<img class="peek" src="{{ r.peek }}" alt="{{ r.peek_alt }}" width="220" height="64">{% endif %}
+      <span class="tag{{ ' live' if r.state_live else '' }}">{{ r.state }}</span><em>{{ r.date }}</em>
+    </div>
+  </a>{% endfor %}
+</section>
+</div>
+
+<footer class="foot valley"><div class="f">
+  <span>{{ site_name }} &mdash; independent comparisons, affiliate funded</span>
+  <span>Some outbound links earn us a commission. <b>It never changes a verdict.</b></span>
+  <span><a href="{{ base_url }}/about.html">About &amp; disclosure</a> &middot; <a href="{{ base_url }}/rss.xml">RSS</a></span>
+</div></footer>
+
+<script src="/assets/site.js"></script>
 </body>
 </html>

@@ -88,10 +88,13 @@ def scan_html(label, html, verified, base_dir):
 
     for m in re.finditer(r"<img\b[^>]*?src=['\"]([^'\"]+)['\"]", html):
         src = m.group(1)
-        if src.startswith(("http:", "https:", "data:", "/")):
+        if src.startswith(("http:", "https:", "data:")):
             continue
-        if not (base_dir / src).exists():
-            add_fail("%s 图片文件不存在: %s —— 坏图和假图是同一种谎" % (label, src))
+        # 站点用的是根相对路径(/media/x.jpg), 必须按站点根解析后再查,
+        # 否则"图片必须存在"这条对真实产物形同虚设
+        target = (SITE / src.lstrip("/")) if src.startswith("/") else (base_dir / src)
+        if not target.exists():
+            add_fail("%s 图片文件不存在: %s —— 坏图和假图是同一种谎" % (label, src))  # noqa
 
     for m in re.finditer(r"(?:src|href|poster)=[\"'](/media/[^\"']+)", html):
         path = m.group(1)

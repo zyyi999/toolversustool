@@ -9,7 +9,7 @@ r"""生成站点.py —— TT-海外 的主执行体。
   C:\Anaconda3\python.exe 生成站点.py            # 全量生成
   C:\Anaconda3\python.exe 生成站点.py --limit 3   # 只出前 3 篇(按 priority)
 """
-import json, sys, random, datetime as dt
+import json, shutil, sys, random, datetime as dt
 from pathlib import Path
 
 import yaml
@@ -106,18 +106,17 @@ def build_comparison(topic, products, cfg, seed):
                  "the first time you want to use the result commercially.</p>" % natjoin(names))
 
     parts.append("<h2>Side-by-side</h2>")
-    parts.append("<table><thead><tr><th></th>%s</tr></thead><tbody>" %
-                 "".join("<td><b>%s</b></td>" % n for n in names))
+    parts.append('<table><caption>Short answers only. The long version of each measurement sits in the '
+                 'sections below, and the raw readings sit in the receipts.</caption>'
+                 '<thead><tr><th></th>%s</tr></thead><tbody>' %
+                 "".join("<th scope=col>%s</th>" % n for n in names))
     for key, label in [("free_tier", "Free tier"), ("watermark_on_free", "Watermark on free exports"),
                        ("max_clip", "Clip length"), ("paid_from", "Paid from"),
                        ("commercial_use", "Commercial use"), ("signature", "Known strength")]:
         cells = []
         for p in products:
-            v = p["facts"].get(key, "not verified")
-            if isinstance(v, bool):
-                v = "Yes" if v else "No"
-            cells.append("<td>%s</td>" % v)
-        parts.append("<tr><td class=\"rowlab\">%s</td>%s</tr>" % (label, "".join(cells)))
+            cells.append('<td data-col="%s">%s</td>' % (p["name"], short(p, key)))
+        parts.append("<tr><th scope=row>%s</th>%s</tr>" % (label, "".join(cells)))
     parts.append("</tbody></table>")
 
     parts.append("<h2>%s</h2>" % (" vs ".join(names)))
@@ -150,13 +149,15 @@ def build_best(topic, products, cfg, seed):
              else "Free exports carry a watermark"),
             p["verdict"]["best_for"]))
     parts.append("</ol>")
-    parts.append("<h2>Comparison table</h2><table><thead><tr><th>Tool</th><th>Watermark on free</th>"
-                 "<th>Paid from</th><th>Best for</th></tr></thead><tbody>")
+    parts.append("<h2>Comparison table</h2><table><caption>Watermark column read off our own exported "
+                 "files where we ran the tool, and off the vendor&#39;s pages otherwise.</caption>"
+                 "<thead><tr><th></th><th>Watermark on free</th><th>Paid from</th><th>Best for</th></tr></thead><tbody>")
     for p in products:
         w = p["facts"].get("watermark_on_free", "not verified")
         w = "No" if w is False else ("Yes" if w is True else w)
-        parts.append("<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
-            p["name"], w, p["facts"].get("paid_from", "n/a"), p["verdict"]["best_for"]))
+        parts.append('<tr><th scope=row>%s</th><td data-col="Watermark on free">%s</td>'
+                     '<td data-col="Paid from">%s</td><td data-col="Best for">%s</td></tr>' % (
+                         p["name"], w, short(p, "paid_from"), p["verdict"]["best_for"]))
     parts.append("</tbody></table>")
     for p in products:
         parts.append("<h2>%s in detail</h2>" % p["name"])
@@ -212,10 +213,7 @@ def build_review(topic, products, cfg, seed):
     for key, label in [("free_tier", "Free tier"), ("paid_from", "Paid from"),
                        ("max_clip", "Generation limits"), ("watermark_on_free", "Watermark on free exports"),
                        ("commercial_use", "Commercial use"), ("signature", "Known strength")]:
-        v = p["facts"].get(key, "not verified")
-        if isinstance(v, bool):
-            v = "Yes" if v else "No"
-        parts.append("<tr><td class=\"rowlab\">%s</td><td>%s</td></tr>" % (label, v))
+        parts.append('<tr><th scope=row>%s</th><td data-col="%s">%s</td></tr>' % (label, label, short(p, key)))
     parts.append("</tbody></table>")
     parts.append("<h2>Who it is for</h2>")
     parts.append("<p><b>%s</b> %s. <b>It is weaker at</b> %s.</p>" %
@@ -247,9 +245,12 @@ def affiliate_block(p, cfg):
     else:
         href = p["site"]
         label = "Open %s" % p["name"]
-    return ('<div class="cta"><h3>%s</h3><p>%s</p>'
-            '<a class="btn" href="%s" rel="sponsored nofollow noopener" target="_blank">%s &rarr;</a></div>'
-            % (label, p.get("affiliate_terms", ""), href, label))
+    return ('<div class="act"><div><div class="an">%s</div>'
+            '<div class="as">%s</div></div>'
+            '<div class="ap">%s</div>'
+            '<a class="go" href="%s" rel="sponsored nofollow noopener" target="_blank">Open %s</a></div>'
+            % (p["name"], p.get("affiliate_terms", ""),
+               short(p, "paid_from"), href, p["name"]))
 
 
 def build_faq(topic, products, seed):
@@ -311,6 +312,87 @@ def word_count(html):
     return len(re.sub(r"<[^>]+>", " ", html).split())
 
 
+
+MONTHS = ("January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December")
+MON3 = tuple(m[:3] for m in MONTHS)
+DAYS3 = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+
+def fmt_date(d, short=False):
+    u"""2026-12-01 -> '1 December 2026'; short=True -> '1 Dec 2026'。
+       手写月名和星期: %B/%a 会随系统语言变(中文系统吐'12月'), %-d 在 Windows 上直接报错,
+       而 RSS 的 pubDate 按 RFC 必须是英文缩写。"""
+    if not isinstance(d, dt.date):
+        try:
+            d = dt.date.fromisoformat(str(d))
+        except Exception:
+            return "date not recorded"
+    names = MON3 if short else MONTHS
+    return "%d %s %d" % (d.day, names[d.month - 1], d.year)
+
+
+def rfc_date(d):
+    return "%s, %02d %s %d 00:00:00 +0000" % (DAYS3[d.weekday()], d.day, MON3[d.month - 1], d.year)
+
+
+def checked_span(products):
+    u"""本页核验日 = 各产品 fetched_at 里最旧的那个(保守口径, 和 stale 判定同一把尺子)。"""
+    ds = []
+    for p in products:
+        try:
+            ds.append(dt.date.fromisoformat(str(p.get("fetched_at") or "").strip()))
+        except ValueError:
+            continue
+    if not ds:
+        return "date not recorded", "no date"
+    d = min(ds)
+    return fmt_date(d), fmt_date(d, short=True)
+
+
+def short(p, key):
+    u"""表格只准用短结论(facts_short); 长段实测记录留在正文, 不许倒进单元格。"""
+    fs = p.get("facts_short") or {}
+    if key in fs:
+        return fs[key]
+    v = (p.get("facts") or {}).get(key, "not verified")
+    if isinstance(v, bool):
+        return "Yes" if v else "No"
+    v = str(v)
+    return v if len(v) <= 46 else "see below"
+
+
+def run_items(products):
+    u"""只有 data 里写了 run 的产品才允许出现在证据区。没跑过的不配画面。"""
+    out = []
+    for p in products:
+        r = p.get("run")
+        if not r or not r.get("poster"):
+            continue
+        out.append({
+            "name": p["name"], "id": p["id"],
+            "poster": r["poster"], "clip": r.get("clip", ""),
+            "spec": [x.strip() for x in str(r.get("spec", "")).split("/")],
+            "cost": r.get("cost", ""),
+            # 说明行只放方位; 完整标识(如 "MINIMAX | Hailuo AI")留在凭证读数里
+            "wm": (str(r.get("watermark", "")).split(",")[-1].strip() if r.get("watermark") else ""),
+            "heard": r.get("heard", ""), "receipts": r.get("receipts", []),
+            "alt": "Frame from our own %s export: %s. Measured %s." % (
+                p["name"], r.get("heard", "not described"), r.get("spec", "")),
+            "prompt": r.get("prompt", ""),
+        })
+    return out
+
+
+def evidence_state(products):
+    n, tot = len(run_items(products)), len(products)
+    if tot and n == tot:
+        return "Real clips", True
+    if n:
+        return "%d of %d run" % (n, tot), True
+    return "Vendor pages only", False
+
+
 def main():
     limit = None
     if "--limit" in sys.argv:
@@ -331,23 +413,23 @@ def main():
     idx = env.get_template("index.html")
 
     SITE.mkdir(exist_ok=True)
-    about_head = (
-        "<!doctype html><meta charset='utf-8'><title>About</title>"
-        "<div style='max-width:700px;margin:60px auto;font:17px/1.7 system-ui;padding:0 20px'>"
-        "<h1>About %s</h1><p>%s</p>"
-        "<p>Every page is assembled from the vendor's official pages and published pricing, and each page carries the date its facts were last checked. We do not claim hands-on testing unless a page says so explicitly. Some outbound buttons may become "
-        "tracked affiliate links once partner accounts are live; if they are, the link is marked sponsored and the "
-        "ranking does not change because of it.</p>"
-        % (cfg["site_name"], cfg["site_tagline"])
-    )
-    # 联系方式只在域名邮箱真填上时出现; 用 dict 格式化, 避免邮箱里的 % 引发格式错误
-    about_contact = ("<p>Contact: <a href=\'mailto:%(e)s\'>%(e)s</a></p>" % {"e": contact_email}
-                     if contact_email else "")
+    (SITE / "assets").mkdir(exist_ok=True)
+    for f in ("site.css", "site.js", "favicon.svg"):
+        shutil.copyfile(TPL / f, SITE / "assets" / f)
+    for d in ("fonts", "bg"):
+        (SITE / "assets" / d).mkdir(exist_ok=True)
+        for f in (TPL / d).glob("*"):
+            shutil.copyfile(f, SITE / "assets" / d / f.name)
+    today = dt.date.today()
+    # about 页从内联字符串挪进模板: 之前正是那串拼接漏了 viewport, 手机端被截断
+    ab = env.get_template("about.html")
     (SITE / "about.html").write_text(
-        about_head + about_contact + "<p><a href='./'>Back to all reviews</a></p></div>",
+        ab.render(site_name=cfg["site_name"], tagline=cfg["site_tagline"], base_url=cfg["site_domain"].rstrip("/"),
+                  contact=contact_email, checked=fmt_date(today), checked_short=fmt_date(today, short=True),
+                  stale_limit=int(cfg.get("facts_stale_days") or 90),
+                  counts={"posts": len(topics), "run": len([p for p in prods.values() if p.get("run")])}),
         encoding="utf-8")
 
-    today = dt.date.today()
     made, entries = [], []
     for t in topics:
         slug = t["slug"]
@@ -367,11 +449,17 @@ def main():
                      json.dumps(ld[0], ensure_ascii=False), json.dumps(ld[1], ensure_ascii=False))
 
         ev_label, ev_stale, ev_limit = evidence(items, cfg, today)
+        runs = run_items(items)
+        ck_full, ck_short = checked_span(items)
+        prompt = runs[0]["prompt"] if runs else ""
+        heard = [{"name": r["name"], "heard": r["heard"]} for r in runs if r["heard"]]
         html = art.render(title=t["title"], meta_desc=desc, canonical=url, base_url=cfg["site_domain"].rstrip("/"),
-                         site_name=cfg["site_name"], updated=today.strftime("%B %Y"),
+                         site_name=cfg["site_name"], updated=fmt_date(today),
                          read_min=max(1, round(word_count(body) / 210)), tldr=body_tldr(t, items),
                          body=body, faq=faq, jsonld=jsonld,
                          affiliate_live=bool((cfg.get("affiliate_tags") or {}).get(items[0]["id"])),
+                         run=runs, prompt=prompt, heard=heard,
+                         checked=ck_full, checked_short=ck_short,
                          evidence_label=ev_label, stale_days=ev_stale, stale_limit=ev_limit)
         d = SITE / slug
         d.mkdir(exist_ok=True)
@@ -381,8 +469,36 @@ def main():
                         "desc": desc})
 
     out = cfg["site_domain"].rstrip("/")
+    # 首页证据带顺序 = products.yaml 的书写顺序, 不临时编一个排名出来
+    hero = run_items(list(prods.values()))  # poster/clip 保持根相对路径
+    rows = []
+    for t in topics:
+        its = [prods[i] for i in t["products"] if i in prods]
+        if not its:
+            continue
+        # seed 必须在这里重算: 循环外的 seed 是上一段文章循环留下的残值,
+        # 用它挑图会让所有行挑到同一张
+        rseed = sum(ord(ch) for ch in t["slug"])
+        state, live = evidence_state(its)
+        rr = run_items(its)
+        try:
+            dmin = min(dt.date.fromisoformat(str(p["fetched_at"])) for p in its if p.get("fetched_at"))
+        except ValueError:
+            dmin = today
+        rows.append({"slug": t["slug"], "title": t["title"],
+                     "desc": t.get("blurb") or t["title"],
+                     "tools": [p["name"] for p in its], "state": state, "state_live": live,
+                     # 同一页里跑过的工具都不止一个: 按 slug 确定性挑一张,
+                     # 既避免整列缩略图全是同一帧, 也不会有"挑了没跑过的那个"的风险
+                     "peek": (pick(rr, rseed)["poster"] if rr else ""),
+                     "peek_alt": (pick(rr, rseed)["alt"] if rr else ""),
+                     "date": fmt_date(dmin, short=True)})
     idx_html = idx.render(site_name=cfg["site_name"], tagline=cfg["site_tagline"], base_url=out,
-                          posts=sorted(topics, key=lambda x: x.get("priority")), prods=prods, today=today.isoformat())
+                          posts=sorted(topics, key=lambda x: x.get("priority")), prods=prods,
+                          today=today.isoformat(), hero=hero, rows=rows,
+                          hero_prompt=hero[0]["prompt"] if hero else "", hero_dur=5,
+                          checked=fmt_date(today), checked_short=fmt_date(today, short=True),
+                          counts={"posts": len(topics), "run": len(hero)})
     (SITE / "index.html").write_text(idx_html, encoding="utf-8")
 
     (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % out, encoding="utf-8")
@@ -400,7 +516,7 @@ def main():
         rss.append("<item><title>%s</title><link>%s%s</link><guid>%s%s</guid><pubDate>%s</pubDate>"
                    "<description>%s</description></item>"
                    % (xml_esc(e["title"]), out, e["url"], out, e["url"],
-                      today.strftime("%a, %d %b %Y 00:00:00 +0000"), xml_esc(e["desc"])))
+                      rfc_date(today), xml_esc(e["desc"])))
     rss.append("</channel></rss>")
     (SITE / "rss.xml").write_text("\n".join(rss), encoding="utf-8")
 
