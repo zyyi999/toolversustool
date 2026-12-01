@@ -91,13 +91,16 @@ def scan_html(label, html, verified, base_dir):
         if src.startswith(("http:", "https:", "data:")):
             continue
         # 站点用的是根相对路径(/media/x.jpg), 必须按站点根解析后再查,
-        # 否则"图片必须存在"这条对真实产物形同虚设
-        target = (SITE / src.lstrip("/")) if src.startswith("/") else (base_dir / src)
+        # 否则"图片必须存在"这条对真实产物形同虚设。
+        # 资源现在带 ?v=内容哈希, 解析文件前必须先把查询串剥掉,
+        # 不然每个带版本的图片都会被误判成"文件不存在"(实测一次报出 41 条)。
+        clean = src.split("?")[0]
+        target = (SITE / clean.lstrip("/")) if clean.startswith("/") else (base_dir / clean)
         if not target.exists():
             add_fail("%s 图片文件不存在: %s —— 坏图和假图是同一种谎" % (label, src))  # noqa
 
     for m in re.finditer(r"(?:src|href|poster)=[\"'](/media/[^\"']+)", html):
-        path = m.group(1)
+        path = m.group(1).split("?")[0]
         pid = re.sub(r"\.(mp4|jpg|jpeg|png|webp)$", "", path.rsplit("/", 1)[-1]).lower()
         if pid not in verified:
             add_fail("%s 给未确认有真实素材的产品挂了画面: %s (需标 %s: true)"

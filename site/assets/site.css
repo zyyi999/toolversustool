@@ -6,9 +6,9 @@
      3 无阴影 无渐变 圆角<=2px, 层级只靠字号和发丝线
      4 不用大写小标签 不用 · 串 meta 不用箭头挂链接 不用等宽装数据感
 */
-@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/Archivo.woff2') format('woff2');}
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url('/assets/fonts/SourceSerif4.woff2') format('woff2');}
-@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:200 900;font-display:swap;src:url('/assets/fonts/SourceSerif4-italic.woff2') format('woff2');}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/Archivo.woff2?v=8f704806dbed') format('woff2');}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url('/assets/fonts/SourceSerif4.woff2?v=f2ea9c12d2fe') format('woff2');}
+@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:200 900;font-display:swap;src:url('/assets/fonts/SourceSerif4-italic.woff2?v=e940d5563473') format('woff2');}
 
 
 :root{
@@ -344,8 +344,8 @@ button.stamp[aria-expanded=true]::after{transform:rotate(225deg) translateY(-2px
 .band p{margin:14px 0 0;max-width:74ch;font-size:18px;line-height:1.62;color:#C9CFD6;}
 .band p b{font-weight:600;color:#EDEFF2;}
 .band .stamp{color:#D9765F;}
-.band.topo{background-image:url('/assets/bg/12-topographic.jpg');}
-.band.valley{background-image:url('/assets/bg/08-grid-valley.jpg');}
+.band.topo{background-image:url('/assets/bg/12-topographic.jpg?v=31fb4e1b3719');}
+.band.valley{background-image:url('/assets/bg/08-grid-valley.jpg?v=a9925ea3989b');}
 .band.foot{margin:0;border-top:0;}
 /* 深色带里的按钮要反色, 否则 ink 描边 ink 底 = 看不见 */
 .band .copybtn,.prov .copybtn{color:#EDEFF2;border-color:#4A535E;}

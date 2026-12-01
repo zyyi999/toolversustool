@@ -9,7 +9,7 @@ r"""生成站点.py —— TT-海外 的主执行体。
   C:\Anaconda3\python.exe 生成站点.py            # 全量生成
   C:\Anaconda3\python.exe 生成站点.py --limit 3   # 只出前 3 篇(按 priority)
 """
-import json, shutil, sys, random, datetime as dt
+import hashlib, json, re, shutil, sys, random, datetime as dt
 from pathlib import Path
 
 import yaml
@@ -483,6 +483,57 @@ def build_slabs(items):
     return '<div class="slabs">%s</div>' % "".join(parts)
 
 
+
+def _sha(b):
+    return hashlib.sha256(b).hexdigest()[:12]
+
+
+def version_assets(site_dir):
+    u"""给 /assets 与 /media 下每个文件算内容哈希, 再把 HTML/CSS 里指向它们的 URL 加上 ?v=。
+
+    为什么必须做: Cloudflare Pages 默认给静态资源 4 小时强缓存。改了 CSS 但 URL 不变时,
+    浏览器会拿旧 CSS 配新 HTML —— 新版式规则缺失, 大字块退回 18px 且左边缘和分区标题
+    错开 380px, 用户看到的就是"内容左对齐很奇怪"。这是部署缺陷, 不是设计问题。
+    哈希进 URL 后, 内容一变 URL 就变, 旧条目自然失效, 用户不用手动清缓存。
+    """
+    # 先给 CSS 内部的字体/背景 URL 加版本(字体改了 CSS 里也要跟着变)
+    css_p = site_dir / "assets" / "site.css"
+    if css_p.exists():
+        css = css_p.read_text(encoding="utf-8")
+        def sub_url(m):
+            rel = m.group(1)
+            f = site_dir / rel.lstrip("/")
+            return "url('%s?v=%s')" % (rel, _sha(f.read_bytes())) if f.exists() else m.group(0)
+        css = re.sub(r"url\('(/assets/[^']+?)'\)", sub_url, css)
+        css_p.write_text(css, encoding="utf-8")
+
+    ver = {}
+    for sub in ("assets", "media"):
+        d = site_dir / sub
+        if not d.exists():
+            continue
+        for f in sorted(d.rglob("*")):
+            if f.is_file():
+                ver["/" + f.relative_to(site_dir).as_posix()] = _sha(f.read_bytes())
+    return ver
+
+
+def apply_versions(html, ver):
+    u"""把 HTML 里指向 /assets 与 /media 的 URL 换成带内容哈希的版本号。"""
+    pat = re.compile(r'((?:src|href|poster)=")(/[^"]+?)(")')
+
+    def rep(m):
+        pre, rel, post = m.group(1), m.group(2), m.group(3)
+        base = rel.split("?")[0]
+        v = ver.get(base)
+        # 三个捕获组必须原样拼回: 上一版漏了收尾引号, 生成出
+        # href="/assets/favicon.svg?v=xxx type=" 这种把属性引号吃掉的 HTML
+        tail = ("?v=" + v) if v else ""
+        return pre + base + tail + post
+
+    return pat.sub(rep, html)
+
+
 def main():
     limit = None
     if "--limit" in sys.argv:
@@ -513,12 +564,12 @@ def main():
     today = dt.date.today()
     # about 页从内联字符串挪进模板: 之前正是那串拼接漏了 viewport, 手机端被截断
     ab = env.get_template("about.html")
-    (SITE / "about.html").write_text(
-        ab.render(site_name=cfg["site_name"], tagline=cfg["site_tagline"], base_url=cfg["site_domain"].rstrip("/"),
+    _ver = version_assets(SITE)
+    _about = ab.render(site_name=cfg["site_name"], tagline=cfg["site_tagline"], base_url=cfg["site_domain"].rstrip("/"),
                   contact=contact_email, checked=fmt_date(today), checked_short=fmt_date(today, short=True),
                   stale_limit=int(cfg.get("facts_stale_days") or 90),
-                  counts={"posts": len(topics), "run": len([p for p in prods.values() if p.get("run")])}),
-        encoding="utf-8")
+                  counts={"posts": len(topics), "run": len([p for p in prods.values() if p.get("run")])})
+    (SITE / "about.html").write_text(apply_versions(_about, _ver), encoding="utf-8")
 
     made, entries = [], []
     for t in topics:
@@ -554,7 +605,7 @@ def main():
                          evidence_label=ev_label, stale_days=ev_stale, stale_limit=ev_limit)
         d = SITE / slug
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(html, encoding="utf-8")
+        (d / "index.html").write_text(apply_versions(html, _ver), encoding="utf-8")
         made.append((slug, word_count(html)))
         entries.append({"title": t["title"], "url": "/%s/" % slug, "date": today.isoformat(),
                         "desc": desc})
@@ -591,7 +642,18 @@ def main():
                           meter=meter_rows(hero),
                           checked=fmt_date(today), checked_short=fmt_date(today, short=True),
                           counts={"posts": len(topics), "run": len(hero)})
-    (SITE / "index.html").write_text(idx_html, encoding="utf-8")
+    (SITE / "index.html").write_text(apply_versions(idx_html, _ver), encoding="utf-8")
+
+    # Cloudflare Pages 读站根的 _headers。带版本号的资源可以放心 immutable;
+    # HTML 必须每次回源, 否则版式改动要等缓存过期才生效。
+    (SITE / "_headers").write_text(
+        "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/media/*\n  Cache-Control: public, max-age=31536000, immutable\n\n"
+        "/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n"
+        "/\n  Cache-Control: public, max-age=0, must-revalidate\n"
+        "/*/\n  Cache-Control: public, max-age=0, must-revalidate\n\n"
+        "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n",
+        encoding="utf-8")
 
     (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % out, encoding="utf-8")
     sm = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
