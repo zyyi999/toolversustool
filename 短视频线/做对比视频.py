@@ -110,6 +110,8 @@ def main():
     ap.add_argument("--b", required=True)
     ap.add_argument("--an", required=True)
     ap.add_argument("--bn", required=True)
+    ap.add_argument("--c", default="", help="可选：第三路素材，给了就改成三行布局")
+    ap.add_argument("--cn", default="", help="第三路素材的名字")
     ap.add_argument("--script", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--voice", default="en-US-AriaNeural")
@@ -140,9 +142,14 @@ def main():
         sys.exit(1)
     print("合规预检: 通过 (%d 句旁白)" % len(lines))
 
-    for p in (args.a, args.b):
-        if not Path(p).exists():
-            sys.exit("素材不存在: %s" % p)
+    clips = [(str(Path(args.a).resolve()), args.an), (str(Path(args.b).resolve()), args.bn)]
+    if args.c:
+        if not args.cn:
+            sys.exit("给了 --c 但没给 --cn")
+        clips.append((str(Path(args.c).resolve()), args.cn))
+    for src, _ in clips:
+        if not Path(src).exists():
+            sys.exit("素材不存在: %s" % src)
 
     wavs = synth(lines, args.voice, args.proxy)
     total = build_srt(lines, wavs, WORK / "subs.srt") + 0.6
@@ -156,28 +163,43 @@ def main():
          "-i", "alist.txt", "-c:a", "pcm_s16le", str(narr)], cwd=str(WORK))
 
     font = esc("C:/Windows/Fonts/arial.ttf")
-    a, b = str(Path(args.a).resolve()), str(Path(args.b).resolve())
     main_mp4 = WORK / "main.mp4"
-    fc = (
-        "[0:v]scale=1080:884:force_original_aspect_ratio=increase,crop=1080:884,setsar=1,fps=30[va];"
-        "[1:v]scale=1080:884:force_original_aspect_ratio=increase,crop=1080:884,setsar=1,fps=30[vb];"
-        "[va][vb]vstack[ab];"
-        "color=c=0x101014:s=1080x152:r=30:d=%.2f[hd];"
-        "[hd][ab]vstack[st];"
-        "[st]drawtext=fontfile=%s:text='%s vs %s':fontcolor=white:fontsize=52:x=(w-text_w)/2:y=48,"
-        "drawtext=fontfile=%s:text='Top  %s':fontcolor=0x7fd1ff:fontsize=42:x=40:y=196,"
-        "drawtext=fontfile=%s:text='Bottom  %s':fontcolor=0xffb37f:fontsize=42:x=40:y=1078,"
-        "subtitles=subs.srt:force_style='FontName=Arial,PlayResX=1080,PlayResY=1920,FontSize=52,PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=0,MarginV=90'[vt]" % (
-            total, font, args.an, args.bn, font, args.an, font, args.bn)
-    )
-    cmd = ["ffmpeg", "-y", "-loglevel", "error",
-           "-stream_loop", "-1", "-i", a,
-           "-stream_loop", "-1", "-i", b,
-           "-stream_loop", "-1", "-i", str(narr),
-           "-filter_complex", fc, "-map", "[vt]", "-map", "2:a",
-           "-t", "%.2f" % total, "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", "-ac", "2", str(main_mp4)]
+    n = len(clips)
+    row_h = (1920 - 152) // n
+    row_h -= row_h % 2                # 必须偶数，否则 yuv420p 会把尺寸舍成奇数
+    head_h = 1920 - n * row_h         # 余数还给标题条，总高严格等于 1920
+    label_colors = ["0x7fd1ff", "0xffb37f", "0x9fe870"]
+    POS = ["Top", "Middle", "Bottom"]
+
+    seg = []
+    for k, (_, name) in enumerate(clips):
+        seg.append(f"[{k}:v]scale=1080:{row_h}:force_original_aspect_ratio=increase,"
+                   f"crop=1080:{row_h},setsar=1,fps=30[r{k}]")
+    stack = "".join(f"[r{k}]" for k in range(n)) + f"vstack=inputs={n}[ab]"
+    hdr = f"color=c=0x101014:s=1080x{head_h}:r=30:d={total:.2f}[hd]"
+    join = "[hd][ab]vstack[st]"
+
+    title = " vs ".join(nm for _, nm in clips)
+    dt = [f"drawtext=fontfile={font}:text='{title}':fontcolor=white:fontsize=52:x=(w-text_w)/2:y=48"]
+    for k, (_, name) in enumerate(clips):
+        word = POS[k] if n == 2 else (POS[k] if k < len(POS) else f"Row {k + 1}")
+        if n == 3:
+            word = ["Top", "Middle", "Bottom"][k]
+        y = head_h + k * row_h + 18
+        col = label_colors[k % len(label_colors)]
+        dt.append(f"drawtext=fontfile={font}:text='{word}  {name}':fontcolor={col}:fontsize=40:x=40:y={y}")
+    subs = ("subtitles=subs.srt:force_style='FontName=Arial,PlayResX=1080,PlayResY=1920,FontSize=52,"
+            "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=0,MarginV=90'")
+
+    fc = ";".join(seg + [stack, hdr, join]) + ";[st]" + ",".join(dt) + "," + subs + "[vt]"
+
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    for src, _ in clips:
+        cmd += ["-stream_loop", "-1", "-i", src]
+    cmd += ["-stream_loop", "-1", "-i", str(narr),
+            "-filter_complex", fc, "-map", "[vt]", "-map", "%d:a" % n,
+            "-t", "%.2f" % total, "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", "-ac", "2", str(main_mp4)]
     # 原声一律丢弃: 素材常带版权 BGM, 未确认授权前不混入(合规红线 3)
     run(cmd, cwd=str(WORK))
     print("正片完成: %.1fs" % dur(main_mp4))

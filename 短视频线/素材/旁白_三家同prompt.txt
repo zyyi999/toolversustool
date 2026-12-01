@@ -1,0 +1,9 @@
+One prompt, three tools, every run on a free account on 2026-12-01.
+The prompt: a cinematic drone shot over a neon-lit rainy Tokyo street at night, five seconds.
+Top is Hailuo. It returned 2560 by 1440, and filled the street with people under clear umbrellas plus a taxi.
+Middle is PixVerse at 720p. The wet road reflections are strong, but the street came back almost empty.
+Bottom is Kling, also 720p. It read the same words as a high-angle intersection, and put a crowd on the crossing.
+All three free exports keep a logo in the frame: Hailuo bottom right, PixVerse top right, Kling bottom right.
+On price: PixVerse charged 50 credits for its clip and gives 30 a day, which is not enough for another 5-second run.
+Hailuo gave 150 up front and this cost 60. Kling bills by the second, and its exact rate was not shown before generating.
+Every number here, and the date each was checked, is written up on the site.

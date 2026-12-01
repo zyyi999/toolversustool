@@ -46,13 +46,13 @@ products:
     site: https://klingai.com
     affiliate: https://klingai.com/affiliate
     affiliate_terms: "Affiliate programme available; rates shown after signup"
-    fetched_at: "2026-11-29"
+    fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
-      free_tier: "Daily bonus credits"
+      free_tier: "Measured 2026-12-01: a free account showed 66 credits. Kling bills by the second (stated in-app) but the exact per-clip price is not shown before you press generate, so the real cost of a 5s clip was not captured"
       paid_from: "Starts around $10/month"
-      max_clip: "Up to 10s, extendable"
-      watermark_on_free: true
+      max_clip: "Measured export at the 720p / 5s default: 1280x720, 5.04s, 24 fps, h264, with an AAC 44.1 kHz stereo track; about 9.7 MB"
+      watermark_on_free: true  # confirmed on the actual export 2026-12-01: "KlingAI 4.0" logo, bottom-right
       commercial_use: "Paid plans required for commercial use"
       signature: "Longer coherent shots, lip-sync features"
     verdict:
