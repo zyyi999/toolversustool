@@ -27,13 +27,13 @@ products:
     site: https://hailuoai.video
     affiliate: https://hailuoai.video/affiliate
     affiliate_terms: "10-30% commission, tiered by volume"
-    fetched_at: "2026-11-29"
+    fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
-      free_tier: "Limited daily credits"
+      free_tier: "Measured 2026-12-01 on a real account: 150 credits granted after Google sign-in, and one 5s generation costs 60 - so roughly two clips, not a daily refill"
       paid_from: "Starts around $9.99/month"
-      max_clip: "6-10s standard generations"
-      watermark_on_free: true
+      max_clip: "Measured export from the 2K / 5s / 16:9 setting: 2560x1440, 5.17s, 24 fps, h264, plus an AAC 32 kHz stereo audio track; about 10 MB"
+      watermark_on_free: true  # confirmed 2026-12-01: MINIMAX | Hailuo AI logo bottom-right on the free export
       commercial_use: "Paid plans grant commercial rights"
       signature: "Human motion and physics consistency"
     verdict:
