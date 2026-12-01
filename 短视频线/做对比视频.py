@@ -113,6 +113,8 @@ def main():
     ap.add_argument("--script", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--voice", default="en-US-AriaNeural")
+    ap.add_argument("--affiliate", action="store_true",
+                    help="仅当 config.yaml 的 affiliate_tags 里这两个产品真有 tag 时才加；默认不声明联盟关系")
     ap.add_argument("--proxy", default="direct",
                     help="direct=直连(实测 speech.platform.bing.com 可达); 或填 http://127.0.0.1:7897")
     args = ap.parse_args()
@@ -181,7 +183,13 @@ def main():
     print("正片完成: %.1fs" % dur(main_mp4))
 
     end = WORK / "endcard.mp4"
-    txt = ("AI-assisted comparison|Affiliate link in the description|Full write-up: " + SITE_URL).split("|")
+    # 披露卡内容必须真实：没有真联盟链接就不许写 "Affiliate link in the description"（合规红线 4/5）
+    card = ["AI-assisted comparison"]
+    if args.affiliate:
+        card.append("Affiliate link in the description")
+    card.append("Full write-up: " + SITE_URL)
+    txt = card
+    print("片尾披露卡: %s" % " | ".join(txt))
     ef = "color=c=0x101014:s=1080x1920:r=30:d=3.0"
     for i, line in enumerate(txt):
         ef += ",drawtext=fontfile=%s:text='%s':fontcolor=%s:fontsize=%d:x=(w-text_w)/2:y=%d" % (
