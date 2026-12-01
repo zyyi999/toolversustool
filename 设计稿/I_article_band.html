@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool Versus — mockup I article verdict band</title>
+<link rel="stylesheet" href="proofsheet.css"><style>
+/* ── 深色观点带: 纹理=我们的话, 平色=证据 ───────────── */
+.band{position:relative;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));
+  background:#0E1013 center/cover no-repeat;}
+.band .in{position:relative;max-width:var(--col);margin:0 auto;padding:40px var(--pad) 46px;}
+.band .bh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:baseline;}
+.band h2{margin:0;font-family:var(--display);font-weight:700;font-size:26px;color:#EDEFF2;letter-spacing:-.03em;}
+.band .bd{font-family:var(--display);font-weight:600;font-size:12.5px;color:#A9B0B8;}
+.band p{margin:14px 0 0;max-width:74ch;font-size:18px;line-height:1.62;color:#C9CFD6;}
+.band p b{font-weight:600;color:#EDEFF2;}
+.band .stamp{color:#D9765F;}
+.band.topo{background-image:url("assets/bg/12-topographic.png");}
+.band.valley{background-image:url("assets/bg/08-grid-valley.png");}
+.band.flat{background:#0E1013;}
+
+.band .cmpnote{margin:18px 0 0;font-family:var(--display);font-weight:600;font-size:12.5px;color:#A9B0B8;}
+</style></head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <a class="mark" href="#">Tool&nbsp;Versus<i> / verified output</i></a>
+  <nav class="mast-r"><span>10 checks filed</span><span>3 tools run for real</span><b>Updated 1 Dec 2026</b></nav>
+</header>
+
+<main class="art">
+  <a class="back" href="#">All checks</a>
+  <h1>PixVerse vs Hailuo vs Kling: which AI video generator is worth paying for</h1>
+
+  <div class="filing">
+    <div>Checked <em>1 Dec 2026</em></div>
+    <div>Read <b>7 min</b></div>
+    <div>Method <b>one prompt, three free accounts</b></div>
+    <div>Files <b>kept locally, ffprobe output below</b></div>
+  </div>
+
+  <p class="lede">We typed one sentence into three free accounts on 1 December 2026, generated once in each, and kept the exports. The three tools did not make three versions of the same film — they made three different films. That disagreement is the most useful thing a comparison can show you.</p>
+
+  <section class="prov">
+    <div class="ph"><div class="pt">Evidence — one prompt, three exports, no re-rolls</div><div class="pd">Checked 1 Dec 2026</div></div>
+    <div class="prow">
+      <div class="pc">
+        <img src="assets/frame_hailuo.png" alt="Hailuo AI output frame: street-level view of a crossing crowded with people under transparent umbrellas, a green taxi in the foreground.">
+        <div class="pm"><b>Hailuo AI</b><span class="ms"><span>h264</span><span>2560&#215;1440</span><span>5.17 s</span><span>24 fps</span><span>9.9 MB</span><span>aac 32 kHz</span></span><i>we ran this</i></div>
+      </div>
+      <div class="pc">
+        <img src="assets/frame_pixverse.png" alt="PixVerse output frame: a long near-empty street at night, neon signage reflected in wet asphalt.">
+        <div class="pm"><b>PixVerse</b><span class="ms"><span>h264</span><span>1280&#215;720</span><span>5.04 s</span><span>24 fps</span><span>3.6 MB</span><span>aac 32 kHz</span></span><i>we ran this</i></div>
+      </div>
+      <div class="pc">
+        <img src="assets/frame_kling.png" alt="Kling AI output frame: high aerial view looking down at a wide intersection and a crosswalk full of pedestrians.">
+        <div class="pm"><b>Kling AI</b><span class="ms"><span>h264</span><span>1280&#215;720</span><span>5.04 s</span><span>24 fps</span><span>9.4 MB</span><span>aac 44.1 kHz</span></span><i>we ran this</i></div>
+      </div>
+    </div>
+    <p class="pp"><b>Prompt</b> — A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds.</p>
+  </section>
+
+  <div class="prose">
+    <h2>What a free account actually buys</h2>
+    <p>Credit cost is driven by resolution and length. It is not driven by aspect ratio: we changed 16:9 to 9:16 in PixVerse and the price did not move. Measured in-app at 720P with audio, 1 second costs 10 credits and 5 seconds costs 50; at 540P the same 5 seconds costs 38; at 360P it costs 25. The duration slider tops out at 15 seconds, which costs 113 credits at 540P.</p>
+    <p>That matters more than any style argument, because it converts a vague credit balance into a number of clips.</p>
+  </div>
+
+  <table class="cmp">
+    <caption>Credits read off each account before and after one generation, 1 Dec 2026. Where we did not run a tool, the cell says so instead of guessing.</caption>
+    <thead><tr><th></th><th>PixVerse</th><th>Hailuo AI</th><th>Kling AI</th></tr></thead>
+    <tbody>
+      <tr><th>Credits on a new free account</th><td><span class="num">60</span>, then 30 each day</td><td><span class="num">150</span>, no daily refill</td><td><span class="num">66</span> on the account we used</td></tr>
+      <tr><th>Cost of one 5-second clip at 720p</th><td><span class="num">50</span></td><td><span class="num">60</span></td><td><span class="num">50</span></td></tr>
+      <tr><th>Clips you get before paying</th><td><span class="num">1</span></td><td><span class="num">2</span></td><td><span class="num">1</span></td></tr>
+      <tr><th>Longest clip we confirmed</th><td><span class="num">15 s</span> on the slider</td><td class="na"><em>not run</em></td><td class="na"><em>not run</em></td></tr>
+      <tr><th>Watermark on the free export</th><td>top-right, every frame</td><td>bottom-right, every frame</td><td>bottom-right, every frame</td></tr>
+      <tr><th>What it heard in the prompt</th><td>rain, neon, reflections — <b>no crowd</b></td><td><b>crowd</b>, umbrellas, a taxi</td><td><b>drone</b>: high aerial of a crossing</td></tr>
+      <tr><th>Strongest at</th><td>stylised motion, wet surfaces</td><td>people and physics</td><td>camera language</td></tr>
+      <tr><th>Paid from</th><td><span class="num">$9.99</span>/mo</td><td><span class="num">$9.99</span>/mo</td><td>about <span class="num">$10</span>/mo</td></tr>
+      <tr><th>Terms checked</th><td><em>1 Dec 2026</em></td><td><em>1 Dec 2026</em></td><td><em>1 Dec 2026</em></td></tr>
+    </tbody>
+  </table>
+
+  <div class="prose">
+    <h2>Three tools, three different films</h2>
+    <h3>Kling took the word &ldquo;drone&rdquo; literally</h3>
+    <p>Kling is the only one that gave us an actual aerial. The camera sits high over a wide intersection, reads the crosswalk as geometry, and keeps the crowd small. If your prompt says drone shot and you get this, you will not need to re-roll. At 720p the detail holds up on a phone; on a laptop you can see the softness in the building facades.</p>
+    <figure class="shot">
+      <div class="well"><img src="assets/frame_kling.png" alt="Full-width view of the Kling AI aerial frame over a neon-lit intersection at night."></div>
+      <figcaption>Kling AI, 720p, second 2 of a 5.04 s clip. <em>Generated by us on 1 Dec 2026.</em></figcaption>
+    </figure>
+    <h3>PixVerse ignored the crowd and nailed the wet asphalt</h3>
+    <p>PixVerse returned a nearly empty street. It read &ldquo;neon-lit rainy Tokyo street&rdquo; as a materials problem and solved it: reflections run the length of the road and the signage bloom is the best of the three. It is also the smallest file, 3.6 MB against Kling's 9.4 MB, at the same resolution and length. For stylised or anime motion this is the tool; for a populated scene, it is not.</p>
+    <h3>Hailuo put people in it, at twice the pixel count</h3>
+    <p>Hailuo was the only export above 1080p — 2560&#215;1440 — and the only one with a convincing crowd: pedestrians crossing under transparent umbrellas, a green taxi in the foreground, motion that reads as weight rather than sliding. It cost 60 credits for that clip against 50 for the other two, which is the honest trade: more pixels and more bodies, fewer clips per free balance.</p>
+    <h2>The watermark question</h2>
+    <p>All three free exports carry a logo, and we confirmed it by looking at the frames rather than at the FAQ. PixVerse places it top-right, Hailuo and Kling bottom-right. If you need a clean frame today, none of these gives you one without a paid plan — which is why our page on watermark-free output points at editors instead.</p>
+  </div>
+
+  <div class="band topo"><div class="in"><div class="bh"><h2>Verdict</h2><div class="bd">Opinion &#183; ours &#183; not for sale</div></div><div class="verdict vdark">
+    <div class="vrow"><div class="vn">Kling AI<s>Worth paying for if&hellip;</s></div><div class="vy">you want <b>camera language</b> to survive the first generation. It is the only one of the three that gave us a real aerial from the word &ldquo;drone&rdquo;, and it bills by the second at the same rate as PixVerse.</div></div>
+    <div class="vrow"><div class="vn">Hailuo AI<s>Worth paying for if&hellip;</s></div><div class="vy">your shot contains <b>people moving</b>. Highest resolution and the best physical weight in the crowd. Two free clips is also the most headroom of the three, which makes it the right place to learn what your prompt is doing.</div></div>
+    <div class="vrow"><div class="vn">PixVerse<s>Worth paying for if&hellip;</s></div><div class="vy">you want <b>stylised motion</b>, reflections, or effects templates. It will drop your crowd. Its credit matrix is the clearest of the three, and 360P at 25 credits for 5 seconds is a legitimate way to preview before you spend.</div></div>
+  </div>
+
+  <div class="cmpnote">Flat black above the fold is evidence. Textured black here is opinion. We keep them apart on purpose.</div></div></div><div class="acts">
+<div class="act"><div><div class="an">Kling AI</div><div class="as">rate shown after signup</div></div><div class="ap">from about $10/mo</div><a class="go" href="#">Open Kling</a></div>
+<div class="act"><div><div class="an">Hailuo AI</div><div class="as">10&ndash;30% commission, tiered by volume</div></div><div class="ap">from $9.99/mo</div><a class="go" href="#">Open Hailuo</a></div>
+<div class="act"><div><div class="an">PixVerse</div><div class="as">30% recurring commission, 12 months, 90-day cookie</div></div><div class="ap">from $9.99/mo</div><a class="go" href="#">Open PixVerse</a></div>    <p class="disc">Links to the tools above are affiliate links and may earn us a commission. We generated the clips in this article with our own free accounts, before and independent of any application to those programmes. Commission rates do not appear in the verdict and do not change its order.</p>
+  </div>
+</main>
+</div>
+
+<footer class="foot"><div class="f"><span>Tool Versus — independent comparisons, affiliate funded</span><span>Some outbound links earn us a commission. <b>It never changes a verdict.</b></span><span>hello@toolversustool.com</span></div></footer>
+</body></html>

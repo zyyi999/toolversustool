@@ -14,7 +14,8 @@
   --rule:#DDE1E6;       /* 发丝线, 编码结构而非装饰 */
   --muted:#646B76;
   --frame:#0E1013;      /* 画面井: 素材必须坐在近黑底上 */
-  --stamp:#A32E1E;      /* 深印刷红, 全页唯一彩色 */
+  --stamp:#A32E1E;      /* 深印刷红, 全页唯一彩色(亮底用) */
+  --stamp-dark:#D9765F; /* 同一个红的近黑底变体: #A32E1E 在 #0E1013 上实测 2.69:1 不达标 */
   --display:"Archivo","Helvetica Neue",Helvetica,sans-serif;
   --body:"Source Serif 4",Georgia,"Times New Roman",serif;
   --pad:40px;
@@ -135,7 +136,7 @@ a{color:inherit;text-decoration:none;}
 .prov{background:var(--frame);margin:40px 0 0;padding:24px 28px 26px;border-radius:2px;}
 .prov .ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:baseline;}
 .prov .pt{font-family:var(--display);font-weight:700;font-size:15px;color:#EDEFF2;letter-spacing:-.01em;}
-.prov .pd{font-family:var(--display);font-weight:600;font-size:13px;color:var(--stamp);}
+.prov .pd{font-family:var(--display);font-weight:600;font-size:13px;color:var(--stamp-dark);}
 .prov .prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:20px;}
 .prov .pc img{width:100%;height:150px;object-fit:cover;}
 .prov .pm{padding:10px 2px 0;font-family:var(--display);font-weight:600;font-size:12.5px;color:#AEB5BE;}
@@ -143,8 +144,8 @@ a{color:inherit;text-decoration:none;}
 .prov .ms{display:flex;flex-wrap:wrap;}
 .prov .ms span{font-family:var(--display);font-weight:600;font-size:11.5px;color:#AEB5BE;font-variant-numeric:tabular-nums;padding:0 8px;border-left:1px solid #22272E;}
 .prov .ms span:first-child{padding-left:0;border-left:0;}
-.prov .pm i{display:block;margin-top:6px;}
-.prov .pm i{font-style:normal;color:var(--stamp);}
+.prov .pm i{display:block;margin-top:6px;font-style:normal;color:var(--stamp-dark);}
+.prov .pm i{font-style:normal;color:var(--stamp-dark);}
 .prov .pp{margin:20px 0 0;padding-top:16px;border-top:1px solid #22272E;
   font-size:16px;line-height:1.6;color:#C9CFD6;font-style:italic;}
 .prov .pp b{font-style:normal;font-weight:600;color:#EDEFF2;font-family:var(--display);font-size:13px;}
@@ -256,3 +257,10 @@ footer.foot .f b{font-weight:600;}
   .act .ap{grid-column:1;text-align:left;}
   .act .go{grid-column:2;grid-row:1 / span 2;align-self:center;}
 }
+/* 观点带内的结论块: 继承深色, 发丝线换成暗色 */
+.vdark{border-top-color:#EDEFF2;}
+.vdark .vrow{border-bottom-color:#22272E;}
+.vdark .vn{color:#EDEFF2;}
+.vdark .vn s{color:#A9B0B8;}
+.vdark .vy{color:#C9CFD6;}
+.vdark .vy b{color:#EDEFF2;}
