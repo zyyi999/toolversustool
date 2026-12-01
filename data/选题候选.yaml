@@ -44,16 +44,16 @@ candidates:
   - keyword: "ai video generator free"
     intent: "free"
     source: google-suggest
+  - keyword: "ai video generator free online"
+    intent: "free"
+    source: google-suggest
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator from image free"
+  - keyword: "ai video generator free unlimited"
     intent: "free"
     source: google-suggest
   - keyword: "ai video generator free no restrictions"
-    intent: "free"
-    source: google-suggest
-  - keyword: "hailuo ai video generator free"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
@@ -74,15 +74,14 @@ candidates:
   - keyword: "short drama apps that are actually free"
     intent: "free"
     source: google-suggest
-  - keyword: "short drama app free no ads"
+  - keyword: "short drama apps free download"
     intent: "free"
     source: google-suggest
-  - keyword: "short drama apps free download"
+  - keyword: "short drama app free no ads"
     intent: "free"
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "VideoGrid AI – AI Video Generator from Prompts and Images"
-  - "Show HN: Tscaps – Yet another browser video editor (HTML/CSS, WebCodecs, MCP)"
-  - "Show HN: Aviran - Turn client docs and calls into integration plans for FDEs"
-  - "Show HN: Keen, the Key Evidence Engine (Open Source ISMS/GRC Tool)"
+  - "Show HN: Velorn – Open-source video editor with AI generation built in"
+  - "Show HN: Velorn – Open-source video editor with AI generation built in"
+  - "Show HN: Pages CMS 3.0 – Your repository is a CMS"
