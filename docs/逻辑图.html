@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{
+  --paper:#F5F6F7; --ink:#14161A; --rule:#DDE1E6; --muted:#646B76;
+  --frame:#0E1013; --stamp:#A32E1E; --stamp-dark:#D9765F;
+  --display:"Archivo","Segoe UI","Microsoft YaHei",sans-serif;
+  --body:"Source Serif 4","Microsoft YaHei",Georgia,serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:15px;}
+.sheet{max-width:1320px;margin:0 auto;padding:38px 0 46px;}
+h1{margin:0;font-family:var(--display);font-weight:700;font-size:36px;line-height:1.05;letter-spacing:-.035em;}
+.sub{margin:12px 0 30px;color:var(--muted);font-size:15px;}
+.lane{display:grid;grid-template-columns:176px minmax(0,1fr);gap:24px;align-items:start;
+  padding:24px 0;border-top:1px solid var(--rule);}
+.name{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.02em;}
+.name s{display:block;text-decoration:none;font-weight:600;font-size:12.5px;color:var(--muted);margin-top:6px;}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;}
+.node{border:1px solid var(--rule);border-radius:2px;padding:10px 13px;background:var(--paper);
+  font-size:14.5px;line-height:1.4;max-width:230px;}
+.node b{display:block;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:-.01em;}
+.node i{display:block;font-style:normal;font-family:var(--display);font-weight:600;font-size:11.5px;
+  color:var(--muted);margin-top:4px;line-height:1.45;}
+.node.ok{border-color:var(--ink);}
+.node.bad{border-color:var(--stamp);}
+.node.dark{background:var(--frame);border-color:var(--frame);}
+.node.dark b{color:#EDEFF2;} .node.dark i{color:#A9B0B8;}
+.arw{font-family:var(--display);font-weight:600;font-size:16px;color:var(--muted);align-self:center;}
+.note{margin-top:12px;font-size:13.5px;color:var(--muted);}
+.dead{margin-top:16px;padding:16px 19px;background:var(--frame);border-radius:2px;max-width:1120px;}
+.dead p{margin:0;font-size:15px;color:#C9CFD6;line-height:1.6;}
+.dead b{color:#EDEFF2;font-weight:600;}
+.dead em{font-style:normal;color:var(--stamp-dark);font-family:var(--display);font-weight:700;font-size:13px;}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:36px;}
+.st{padding:16px 0 18px;border-top:1px solid var(--ink);}
+.st .n{font-family:var(--display);font-weight:700;font-size:46px;line-height:.88;letter-spacing:-.05em;}
+.st.hot .n{color:var(--stamp);}
+.st .l{margin-top:11px;font-size:13px;color:var(--muted);line-height:1.45;}
+</style></head><body>
+<div class="sheet">
+<h1>TT-海外 逻辑图：三条回路，卡住一条</h1>
+<p class="sub">数字取自 2026-12-02 13:30 磁盘实测，不是估计。配套细节见同目录 <b>项目逻辑图.md</b>。</p>
+
+<div class="lane">
+  <div class="name">回路一<s>内容生产 · 已跑通</s></div>
+  <div>
+    <div class="chain">
+      <div class="node ok"><b>真实账号跑工具</b><i>Hailuo / PixVerse / Kling</i></div><span class="arw">&rarr;</span>
+      <div class="node"><b>ffprobe + 积分前后差</b><i>不是查 FAQ</i></div><span class="arw">&rarr;</span>
+      <div class="node ok"><b>products.yaml</b><i>11 产品 · 唯一事实源</i></div><span class="arw">&rarr;</span>
+      <div class="node"><b>生成站点.py</b><i>+ topics.yaml 10 篇排产</i></div><span class="arw">&rarr;</span>
+      <div class="node"><b>两道闸门</b><i>合规 / 设计 --strict</i></div><span class="arw">&rarr;</span>
+      <div class="node"><b>GitHub Actions</b><i>每日 09:30，schedule 不可靠</i></div><span class="arw">&rarr;</span>
+      <div class="node dark"><b>Cloudflare Pages</b><i>toolversustool.com</i></div>
+    </div>
+    <div class="note">闸门不过 &rarr; 当天不发布。当前状态：合规通过，设计 FAIL 0 / STYLE 0。</div>
+  </div>
+</div>
+
+<div class="lane">
+  <div class="name">回路二<s>流量与信任 · 结果未知</s></div>
+  <div><div class="chain">
+    <div class="node dark"><b>Google / Bing</b><i>收录与排名</i></div><span class="arw">&rarr;</span>
+    <div class="node"><b>真人进站</b><i>流量未拆分，疑似多为爬虫</i></div><span class="arw">&rarr;</span>
+    <div class="node ok"><b>凭什么信我们</b><i>同一条 prompt 三格真实画面；红字点开就是原始读数</i></div><span class="arw">&rarr;</span>
+    <div class="node"><b>点 CTA</b><i>页面底部三家按钮</i></div>
+  </div></div>
+</div>
+
+<div class="lane">
+  <div class="name">回路三<s>变现 · 卡住</s></div>
+  <div>
+    <div class="chain">
+      <div class="node bad"><b>6 家联盟申请</b><i>Impact 4 + PartnerStack 2；全部待审，0 批准 0 拒绝</i></div><span class="arw">&rarr;</span>
+      <div class="node"><b>批准后填 affiliate_url</b><i>整条追踪链接，不是 ?ref=</i></div><span class="arw">&rarr;</span>
+      <div class="node"><b>页面链接可追踪</b><i>当前 0 / 11</i></div><span class="arw">&rarr;</span>
+      <div class="node"><b>转化 &rarr; 佣金</b><i>20&ndash;30% 循环</i></div><span class="arw">&rarr;</span>
+      <div class="node bad"><b>earnings.csv</b><i>只有表头 = $0</i></div>
+    </div>
+    <div class="dead"><p><em>死锁</em>　<b>Impact</b> 要「被任一家批准」才开 marketplace；<b>PartnerStack</b> 要「赚到一笔佣金」才让加新计划。
+      两边都不是资料没填够，<b>唯一钥匙是第一单</b>。已排除的假卡点：PartnerStack 两家最初看着像"审核慢"，其实是邮箱验证没点（12-01 已解决）。</p></div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="st"><div class="n">10</div><div class="l">已发布文章</div></div>
+  <div class="st"><div class="n">11</div><div class="l">产品事实库</div></div>
+  <div class="st"><div class="n">3</div><div class="l">自己真跑过的工具</div></div>
+  <div class="st"><div class="n">6</div><div class="l">联盟申请待审</div></div>
+  <div class="st hot"><div class="n">0</div><div class="l">可追踪联盟链接 / 收益</div></div>
+  <div class="st"><div class="n">1</div><div class="l">能写"实测"的页面</div></div>
+</div>
+</div></body></html>
