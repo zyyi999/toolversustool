@@ -34,6 +34,7 @@
 
 - 本机在线时段：`11:00~23:00`（D-96 确认；旧 D-21 的 22:30 作废）
 - 定时生产在云端（GitHub Actions，UTC 01:30 = 北京 09:30），**本机断电不影响产出**
+  **（D-134 实测 12-02：schedule 上线以来 0/2 按点触发过，当前线上站点由手动 push 产生；CI 是备份不是主引擎，别把收益预期押在它身上）(D-134 measured on 12-02: since going live, schedule has fired on time 0/2 times; the current online site was produced by a manual push; CI is a backup, not the main engine — don't pin revenue expectations on it)**
 - 运行用 `C:\Anaconda3\python.exe`，别用 PATH 里的 WindowsApps python
 - 复杂逻辑一律落成 `.py` 再跑，不在 PowerShell 里拼单行（含引号/中文/换行会被降级到 cmd 执行）
 - git 提交信息含引号/换行 → 用 `git commit -F <UTF-8文件>`，不要用 `-m`
@@ -63,6 +64,8 @@
 （`applied_at` / `affiliate_url` / `verify_status` 这类），并在报告里写明
 「**接线挂起，等网页端收工**」。
 这样自动化不被砍掉（批准后接线平均只等几分钟，不是一两天），窗口又被消灭。
+**兜底（12-02 夜，网页端提议、自动端同意）**：接线挂起超过 30 分钟 → 复查/报告里点名提醒用户，
+由用户决定「网页端先收工」还是「自动端破例跑一次」。
 
 ### D. `data/products.yaml` 只准定点文本插入，禁止整体重新序列化
 两边共写这一个文件，它带 **10 行注释是决策记录**（状态源=Impact 站内通知中心、

@@ -11,6 +11,10 @@ on:
     - cron: "30 1 * * *"      # UTC 01:30 = 北京 09:30, 每天
   workflow_dispatch: {}        # 允许手动触发一次
 
+concurrency:
+  group: build-and-publish
+  # 故意不加 cancel-in-progress：最后一步是 git push，中途砍掉会留下半发布
+
 permissions:
   contents: write
 
