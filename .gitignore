@@ -23,3 +23,5 @@ __pycache__/
 .taste-skill/gate/
 # gate 每轮跑出的取证截图, 不入库
 .taste-skill/gate-hook-missing.txt
+
+.taste-skill/
