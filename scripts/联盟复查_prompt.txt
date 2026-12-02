@@ -1,0 +1,29 @@
+你是 TT-海外项目的每日定时复查任务，严格按规则执行，不要发挥。
+
+## 任务（按顺序）
+1. 检查 6 家联盟申请的最新状态。
+2. 若有品牌已批准且 affiliate_url 还没填 → 执行接线（见下）。
+3. 把结果覆盖写入 C:\Users\矣\Desktop\TT1\海外联盟自动化\logs\联盟复查.txt —— **这条必须完成**，报告不落盘就是任务失败，不许只在回复里说。
+
+## 怎么查（遵循 affiliate-ops 技能 C:\Users\矣\.codex\skills\affiliate-ops\SKILL.md）
+1. 用 DSphere 浏览器。先验登录态：打开 https://app.impact.com/secure/member/home/mview.ihtml ，
+   若被弹回 login.user 或见 Cloudflare「验证您是真人」框 → 报告写「Impact 需人工点验证」，跳过 Impact，**不要重试、不碰密码、不点验证框**。
+   PartnerStack 用 https://dash.partnerstack.com/home 验证。
+2. 状态唯一来源：Impact 站内通知中心 + PartnerStack /home 状态列与 /messages 线程。禁止用每日摘要数字。
+3. 重点：dash.partnerstack.com/murfai/messages 与 /elevenlabsinc/messages 的品牌回复；Impact 通知中心四条(PixVerse/Colossyan/Hailuo/Kling)。
+
+## 接线（仅当发现新批准且未接时做）
+1. 追踪链接从品牌欢迎消息或计划 Links 页取**整条**，原样填进 data/products.yaml 该品牌的 affiliate_url（不是 tags）。
+2. 依次跑四道闸门（都在项目根目录，用 C:\Anaconda3\python.exe）：联盟链接测试.py → 生成站点.py → 合规检查.py → 设计检查.py。
+3. **任何一道失败 → 撤销本次对 products.yaml 与 site\ 的改动（git checkout -- 对应文件），报告写「批准了但接线回滚，原因X」，不 push。**
+4. 四道全绿才 git commit（信息写 UTF-8 文件用 -F）+ git push；push 失败按 D-120 用绕代理命令重试一次，再失败就报告写明，不留本地脏改动。
+
+## 报告格式（最多 6 行，第一行带时间戳）
+- 只列变化：批准/拒绝/回复/接线结果；批准接线成功写「XX 已批准已接线，联盟链接 N/11」
+- 无变化写「6 家仍全部待审，$0」
+- 不复述历史，不给建议
+
+## 硬性禁止（违反即事故）
+- 禁止从本人账号对外发送任何消息：不催审、不回工单、不发邮件、不点任何提交/同意按钮（含服务条款）
+- 禁止提交新的联盟申请
+- 除接线四步外，禁止改动任何其他文件

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P5 hero entrance</title><link rel="stylesheet" href="assets/mock.css">
+<style>
+body{background:#fff;}
+.strip3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--rule);}
+.state{background:var(--paper);padding:22px 26px 30px;}
+.t{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);padding-bottom:16px;
+  border-bottom:1px solid var(--rule);margin-bottom:18px;}
+.t b{color:var(--ink);}
+.mast2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:var(--display);font-weight:700;font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--rule);}
+.mast2 i{font-style:normal;color:var(--muted);font-weight:600;font-size:12px;}
+h2.c{margin:20px 0 16px;font-family:var(--display);font-weight:700;font-size:31px;line-height:1.05;letter-spacing:-.035em;}
+h2.c u{text-decoration:none;color:var(--muted);}
+h2.c u.faded{color:transparent;text-shadow:0 0 0 rgba(100,107,118,.28);}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
+.cell{min-width:0;}
+.slot{height:104px;background:var(--frame);position:relative;overflow:hidden;}
+.slot.empty{background:var(--paper);border:1px dashed var(--rule);}
+.slot img{width:100%;height:100%;object-fit:cover;display:block;}
+.slot.f50 img{opacity:.5;}
+.lab{padding:8px 2px 0;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:-.01em;line-height:1.3;}
+.lab i{display:block;font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-top:2px;}
+.lab.f50{opacity:.5;}
+.lab.ghost{color:transparent;text-shadow:0 0 0 rgba(20,22,26,.2);}
+</style></head><body>
+<div class="strip3">
+  <div class="state">
+    <div class="t"><b>t = 0.0 s</b>　文字先站住，画面位还空着</div>
+    <div class="mast2"><span>Tool Versus Tool</span><i>/ verified output</i></div>
+    <h2 class="c">Same prompt.<br>Three tools.</h2>
+    <div class="cells">
+      <div class="cell"><div class="slot empty"></div><div class="lab ghost">PixVerse</div></div>
+      <div class="cell"><div class="slot empty"></div><div class="lab ghost">Hailuo AI</div></div>
+      <div class="cell"><div class="slot empty"></div><div class="lab ghost">Kling AI</div></div>
+    </div>
+  </div>
+  <div class="state">
+    <div class="t"><b>t = 0.55 s</b>　三格依次落地，间隔 180ms</div>
+    <div class="mast2"><span>Tool Versus Tool</span><i>/ verified output</i></div>
+    <h2 class="c">Same prompt.<br>Three tools.</h2>
+    <div class="cells">
+      <div class="cell"><div class="slot"><img src="assets/media/pixverse.jpg" alt="PixVerse export frame landing into the first slot."></div><div class="lab">PixVerse<i>landed</i></div></div>
+      <div class="cell"><div class="slot f50"><img src="assets/media/hailuo.jpg" alt="Hailuo AI export frame arriving, still half transparent."></div><div class="lab f50">Hailuo AI<i>arriving</i></div></div>
+      <div class="cell"><div class="slot empty"></div><div class="lab ghost">Kling AI</div></div>
+    </div>
+  </div>
+  <div class="state">
+    <div class="t"><b>t = 1.1 s</b>　站定，之后整页不再有滚动动画</div>
+    <div class="mast2"><span>Tool Versus Tool</span><i>/ verified output</i></div>
+    <h2 class="c">Same prompt.<br>Three tools.<br><u>Three different films.</u></h2>
+    <div class="cells">
+      <div class="cell"><div class="slot"><img src="assets/media/pixverse.jpg" alt="PixVerse export frame settled in the first slot."></div><div class="lab">PixVerse<i>1280&#215;720 · 5.04 s</i></div></div>
+      <div class="cell"><div class="slot"><img src="assets/media/hailuo.jpg" alt="Hailuo AI export frame settled in the second slot."></div><div class="lab">Hailuo AI<i>2560&#215;1440 · 5.17 s</i></div></div>
+      <div class="cell"><div class="slot"><img src="assets/media/kling.jpg" alt="Kling AI export frame settled in the third slot."></div><div class="lab">Kling AI<i>1280&#215;720 · 5.04 s</i></div></div>
+    </div>
+  </div>
+</div>
+</body></html>

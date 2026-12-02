@@ -11,3 +11,6 @@ facts_stale_days: 90
 # 域名邮箱(Cloudflare Email Routing)验证通过后填, 例如 hello@toolversustool.com
 # 留空 = 站点不展示联系方式; 填上后 about.html 自动出现 mailto 链接
 contact_email: "hello@toolversustool.com"
+
+# Bing/Yandex 快速收录(IndexNow 协议)。key 文件由生成器写到站根 <key>.txt
+indexnow_key: "c80add0d4d25700e179613ff28294909"

@@ -11,12 +11,12 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo.woff2" crossorigin>
 </head>
 <body>
-<div class="wrap">
-<header class="mast">
+<header class="nav"><div class="wrap"><div class="mast">
   <a class="mark" href="{{ base_url }}/">{{ site_name }}<i> / verified output</i></a>
   <nav class="mast-r"><span>About</span><b>{{ checked }}</b></nav>
-</header>
+</div></div></header>
 
+<div class="wrap">
 <main class="art">
   <h1>We run the tools, keep the files, and date every claim.</h1>
   <div class="filing">
@@ -24,7 +24,7 @@
     <div>Pages <b>{{ counts.posts }}</b></div>
     <div>Tools run for real <b>{{ counts.run }}</b></div>
   </div>
-  <p class="lede">{{ tagline }} &mdash; which is a promise about method, not about taste. Here is the method.</p>
+  <p class="lede">{{ tagline }}. That is a promise about method. Here is how the method works.</p>
 
   <div class="prose">
     <h2>What counts as evidence here</h2>
@@ -37,8 +37,7 @@
     <h2>What we do not do</h2>
     <p>We do not put a picture on a page for a tool we have not run. A stock still, a placeholder, or a
        &ldquo;representative image&rdquo; would tell you something that never happened, which is the same
-       mistake as claiming a hands-on result we do not have. If a tool has no picture here, that is
-       the finding, not an oversight.</p>
+       mistake as claiming a hands-on result we do not have. If a tool has no picture here, that absence is itself the finding.</p>
     <p>We do not describe hands-on use unless it happened on this machine, and a page that only consulted
        vendor documentation labels itself that way at the top.</p>
 
@@ -57,7 +56,7 @@
   </div></div>
 </main>
 </div>
-<footer class="foot"><div class="f">
+<footer class="foot closing"><div class="f">
   <span>{{ site_name }}</span>
   <span><a href="{{ base_url }}/">All reviews</a> &middot; <a href="{{ base_url }}/rss.xml">RSS</a></span>
 </div></footer>

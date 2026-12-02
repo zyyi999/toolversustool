@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="tech" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="page-type" content="tech">
+<meta name="site-kind" content="tech">
 <title>{{ title }}</title>
 <meta name="description" content="{{ meta_desc }}">
 <link rel="canonical" href="{{ canonical }}">
@@ -17,12 +19,12 @@
 {% if run %}<link rel="preload" as="image" href="{{ run[0].poster }}">{% endif %}
 </head>
 <body>
-<div class="wrap">
-<header class="mast">
+<header class="nav"><div class="wrap"><div class="mast">
   <a class="mark" href="{{ base_url }}/">{{ site_name }}<i> / verified output</i></a>
   <nav class="mast-r"><span><a href="{{ base_url }}/">All checks</a></span><b>{{ checked }}</b></nav>
-</header>
+</div></div></header>
 
+<div class="wrap">
 <main class="art">
   <h1>{{ title }}</h1>
 
@@ -44,9 +46,11 @@
       </div>{% endfor %}
     </div>
     <p class="pp"><b>Prompt</b> &mdash; <span class="q">{{ prompt }}</span>
-      <button class="copybtn" id="copy" type="button" data-copy="{{ prompt }}">Copy it</button></p>
+      <button class="btn ghost" id="copy" type="button" data-copy="{{ prompt }}">Copy it</button></p>
     {% if heard %}<div class="heard">{% for h in heard %}<div><b>{{ h.name }}</b> {{ h.heard }}</div>{% endfor %}</div>{% endif %}
   </section>{% endif %}
+
+  {% if stage %}{{ stage | safe }}{% endif %}
 
   {% if slabs %}{{ slabs | safe }}{% endif %}
 
@@ -63,23 +67,30 @@
 
   {% if stale_days and stale_days > stale_limit %}<div class="note"><p><b>Facts due for re-check.</b> The product data on this page was last verified {{ stale_days }} days ago, past the {{ stale_limit }}-day window this site aims for. Treat prices and licence terms as unconfirmed until this page is updated.</p></div>{% endif %}
 
-  <div class="secthead" style="max-width:none">Frequently asked questions</div>
+  <div class="secthead">Frequently asked questions</div>
   <div class="prose faq">
   {% for q, a in faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
   </div>
 
   <div class="band valley"><div class="in">
-    <p>Prices and free-tier rules change often. The date at the top of this page is when those facts were last
+    <p>Prices, credit costs and licence terms move. The date at the top of this page is when those facts were last
        checked against the vendor&#39;s own pages and, where we ran the tool, against our own exported file.
        Past {{ stale_limit }} days the page flags itself. Nothing here is financial or professional advice.</p>
+    <div class="actions">
+      <a class="btn" href="{{ base_url }}/">All {{ counts.posts }} checks</a>
+      <a class="tlink" href="{{ base_url }}/about.html">How we check</a>
+    </div>
   </div></div>
 </main>
 </div>
 
-<footer class="foot"><div class="f">
+<footer class="foot closing"><div class="f">
   <span>{{ site_name }} &mdash; independent comparisons, affiliate funded</span>
+  <span>Some outbound links earn us a commission. <b>It never changes a verdict.</b></span>
   <span><a href="{{ base_url }}/">All reviews</a> &middot; <a href="{{ base_url }}/about.html">About &amp; disclosure</a></span>
 </div></footer>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
 <script src="/assets/site.js"></script>
 </body>
 </html>

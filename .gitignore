@@ -16,3 +16,10 @@ __pycache__/
 
 # 临时脚本与提交信息草稿，不入库（短视频线/ 下的同名目录早已忽略，根目录这条是 12-02 补的）
 工作区/
+
+# 界面 gate 的本地临时态(每次 --start 重建), 只有 waivers.json 入库
+.taste-skill/build.json
+.taste-skill/gate.json
+.taste-skill/gate/
+# gate 每轮跑出的取证截图, 不入库
+.taste-skill/gate-hook-missing.txt

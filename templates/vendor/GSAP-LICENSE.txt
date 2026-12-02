@@ -1,0 +1,8 @@
+GSAP 3 (gsap.min.js, ScrollTrigger.min.js)
+Copyright 2025, GreenSock. All rights reserved.
+Standard license terms: https://gsap.com/standard-license
+
+用途：本项目只用两处动效 —— 首屏入场（三格依次落地）与文章页「滚动即播放」。
+许可要点：GSAP 核心与标准插件对商业使用免费；允许把库文件随自己的网站一同分发使用；
+不允许把 GSAP 本身作为可下载的库、或打包进对外分发的模板/插件套件里转售。本项目属于前者。
+本目录两个文件为原始未修改副本，未做二次分发或再许可。

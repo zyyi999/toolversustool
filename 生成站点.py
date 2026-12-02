@@ -75,7 +75,7 @@ TRANSITIONS = [
 
 CLOSERS = [
     "One answer, if you want it: start on the free tier of whichever one gets the style you keep failing to get, and pay only after you hit its wall. You will hit it, usually on clip two.",
-    "Do not buy a year. Buy one month, make the thing you have been putting off, and decide with receipts instead of vibes.",
+    "Do not buy a year. Buy one month, make the thing you have been putting off, and decide with receipts.",
     "They are all good at something. The tiebreaker is which limitation you are willing to live with for eight hours on a Tuesday.",
     "Twenty minutes on each, before a single dollar changes hands. That is genuinely the whole piece of advice.",
 ]
@@ -189,11 +189,11 @@ def build_howto(topic, products, cfg, seed):
     parts = []
     parts.append("<p>%s</p>" % pick(OPENERS, seed + 1))
     steps = [
-        "Write the hook first, not last. You have about 1.5 seconds before a thumb moves on, so the first line of your script decides everything else.",
-        "Generate three or four short clips rather than one long one. Vertical audiences forgive a weak story; they do not forgive a slow opening.",
+        "Write the hook first. You have about 1.5 seconds before a thumb moves on, so the first line of your script decides everything else.",
+        "Generate three or four short clips. Vertical audiences forgive a weak story; they do not forgive a slow opening.",
         "Keep each generation under the length the model is happiest at. Pushing a clip past its comfortable limit is where motion starts to melt.",
         "Bring the clips into an editor before you touch captions. Auto-captions are good enough to ship and bad enough to look shipped.",
-        "Post it, then look at the retention graph, not the view count. The drop-off point tells you which sentence to cut next time.",
+        "Post it, then look at the retention graph. The drop-off point tells you which sentence to cut next time.",
     ]
     parts.append("<h2>Step by step</h2><ol>")
     for s in steps:
@@ -210,7 +210,7 @@ def build_howto(topic, products, cfg, seed):
 REVIEW_OPENERS = [
     "One tool, one question: is it worth money in 2026? The short version, with the receipts.",
     "Most reviews of this tool pad out with feature lists. This one sticks to three things: what is free, what it costs, what it is genuinely good at.",
-    "If you are short on time: every number below was read off the vendor's own plan pages this month, not copied from a two-year-old blog post.",
+    "If you are short on time: every number below was read off the vendor's own plan pages this month.",
 ]
 
 REVIEW_TRANSITIONS = [
@@ -225,7 +225,7 @@ def build_review(topic, products, cfg, seed):
     parts.append("<p>%s</p>" % pick(REVIEW_OPENERS, seed + 1))
     parts.append("<p>Single-tool review: what %s gives you before you pay, what it costs once you do, "
                  "and the one job it is genuinely good at. Numbers below were read off the vendor's own plan "
-                 "pages, not from a press kit.</p>" % p["name"])
+                 "pages.</p>" % p["name"])
     parts.append("<h2>At a glance</h2><table><tbody>")
     for key, label in [("free_tier", "Free tier"), ("paid_from", "Paid from"),
                        ("max_clip", "Generation limits"), ("watermark_on_free", "Watermark on free exports"),
@@ -290,7 +290,7 @@ def build_faq(topic, products, seed):
     faq = [
         ("Is %s free to use?" % first,
          "There is a free tier on %s, but it is credit-limited. Check the licence terms before publishing commercial work; "
-         "treat free as a trial, not a plan." % first),
+         "Treat the free tier as a trial." % first),
         ("Can I use these clips commercially?",
          "Not on a free account in most cases. Watermark and licence terms both bite. "
          "Check the current plan page before you sell anything made with it - these terms move."),
@@ -469,7 +469,7 @@ def build_slabs(items):
                 natjoin([x["name"] for x in above]),
                 " and ".join(str(x["clips"]) for x in above) if len(above) > 1
                 else "%d" % above[0]["clips"])
-        line += ". We counted by spending the credits, not by reading a plan page."
+        line += ". We counted by spending the credits."
         parts.append('<div class="slab"><div class="big">%d</div><div class="lab">%s</div></div>' % (lo, line))
     heard = [r for r in runs if r["heard"]]
     if len(heard) > 1:
@@ -488,7 +488,7 @@ def build_slabs(items):
             tail += " %s here %s an editor, so there is no frame to stamp." % (
                 natjoin([p["name"] for p in other]), "is" if len(other) == 1 else "are")
         parts.append('<div class="slab%s"><div class="big">%d</div><div class="lab">'
-                     '<b>clean frame%s on the free export.</b> %s We looked at the pixels, not the FAQ.</div></div>' % (
+                     '<b>clean frame%s on the free export.</b> %s Read off the exported frames.</div></div>' % (
                          (" hot" if clean == 0 else ""), clean, "" if clean == 1 else "s", tail))
     if not parts:
         return ""
@@ -546,6 +546,81 @@ def apply_versions(html, ver):
     return pat.sub(rep, html)
 
 
+
+def hero_topic(topics, prods):
+    u"""首屏按钮指向哪一篇: 挑真跑过的产品最多的那篇, 并列时按 priority。
+       不硬编码 slug, 以后新增实测对比文会自动跟过去。"""
+    best, score = None, 0
+    for t in sorted(topics, key=lambda x: x.get("priority", 99)):
+        n = len(run_items([prods[i] for i in t["products"] if i in prods]))
+        if n > score:
+            best, score = t, n
+    return best if best else (topics[0] if topics else None)
+
+
+def build_diagram(hero):
+    u"""方法图示: 一条 prompt 进, 三个工具并行, 三种结果出。
+       文字全部来自 run 字段, 生成器不编造; 少于 2 个不画。"""
+    if len(hero) < 2:
+        return ""
+    lanes = []
+    for c in hero:
+        st, co = c.get("credits_start"), c.get("credits_cost")
+        pct = round(co * 100.0 / st, 1) if st and co else 0
+        lanes.append(
+            '<div class="dlane"><div class="dhead"><b>%s</b><i>%s</i></div>'
+            '<div class="dbar"><u style="width:%s%%"></u></div>'
+            '<div class="dout"><b>%s</b></div></div>'
+            % (c["name"], c["spec"][0] if c["spec"] else "", pct, c["heard"]))
+    m = meter_rows(hero)
+    legend = []
+    if m:
+        legend.append("<span>bar = credits burned by one clip %s</span>"
+                      % " / ".join("<b>%d/%d</b>" % (x["cost"], x["start"]) for x in m))
+        legend.append("<span>clips before you pay %s</span>"
+                      % " / ".join("<b>%d</b>" % x["clips"] for x in m))
+    wm_yes = sum(1 for c in hero if str(c.get("wm", "")).strip())
+    legend.append("<span>clean frames <em>%d</em></span>"
+                  % max(0, len(hero) - wm_yes))
+    legend.append("<span>one generation each, no re-rolls</span>")
+    return ('<div class="diagram"><div class="dbox">'
+            '<div class="din"><div class="dinput"><b>ONE PROMPT, TYPED IDENTICALLY</b>'
+            '<span>%s</span></div>'
+            '<div class="dfan"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">'
+            '<path d="M0 32 H150" stroke="#14161A" stroke-width="1" fill="none"/>'
+            '<path d="M150 32 C 200 32, 200 8, 400 8" stroke="#DDE1E6" stroke-width="1" fill="none"/>'
+            '<path d="M150 32 L 400 32" stroke="#DDE1E6" stroke-width="1" fill="none"/>'
+            '<path d="M150 32 C 200 32, 200 56, 400 56" stroke="#DDE1E6" stroke-width="1" fill="none"/>'
+            '<circle cx="150" cy="32" r="3" fill="#14161A"/>'
+            '<circle cx="330" cy="8" r="2.5" fill="#A32E1E"/>'
+            '<circle cx="330" cy="32" r="2.5" fill="#A32E1E"/>'
+            '<circle cx="330" cy="56" r="2.5" fill="#A32E1E"/></svg></div></div>'
+            '<div class="dlanes">%s</div>'
+            '<div class="dlegend">%s</div></div></div>') % (
+        hero[0]["prompt"], "".join(lanes), " ".join(legend))
+
+
+def build_stage(hero):
+    u"""文章页的钉住叙事: 三格画面钉住, 三段文字滚过去,
+       滚动进度同步推三条片子的 currentTime。少于 2 条不成立。"""
+    if len(hero) < 2:
+        return ""
+    blocks = []
+    for c in hero:
+        blocks.append('<p><span class="who">%s</span>%s<em>.</em></p>' % (c["name"], c["heard"]))
+    cells = "".join(
+        '<div class="mcell"><img class="mstill" src="%s" alt="%s">'
+        '<video class="mclip" muted playsinline preload="none" tabindex="-1" aria-hidden="true" '
+        'poster="%s" src="%s"></video>'
+        '<div class="mcap">%s<i>%s</i></div></div>'
+        % (c["poster"], c["alt"], c["poster"], c["clip"], c["name"],
+           " / ".join(c["spec"][:2])) for c in hero)
+    return ('<div class="stage" id="stage">'
+            '<div class="moment"><div class="mrow">%s</div>'
+            '<div class="mtrack"><b class="mhead"></b><em class="mpct">0%%</em></div></div>'
+            '<div class="stage-copy">%s</div></div>') % (cells, "".join(blocks))
+
+
 def main():
     limit = None
     if "--limit" in sys.argv:
@@ -569,7 +644,7 @@ def main():
     (SITE / "assets").mkdir(exist_ok=True)
     for f in ("site.css", "site.js", "favicon.svg"):
         shutil.copyfile(TPL / f, SITE / "assets" / f)
-    for d in ("fonts", "bg"):
+    for d in ("fonts", "bg", "vendor"):
         (SITE / "assets" / d).mkdir(exist_ok=True)
         for f in (TPL / d).glob("*"):
             shutil.copyfile(f, SITE / "assets" / d / f.name)
@@ -607,12 +682,15 @@ def main():
         prompt = runs[0]["prompt"] if runs else ""
         heard = [{"name": r["name"], "heard": r["heard"]} for r in runs if r["heard"]]
         slabs = build_slabs(items)
+        stage = build_stage(runs)
         html = art.render(title=t["title"], meta_desc=desc, canonical=url, base_url=cfg["site_domain"].rstrip("/"),
                          site_name=cfg["site_name"], updated=fmt_date(today),
                          read_min=max(1, round(word_count(body) / 210)), tldr=body_tldr(t, items),
                          body=body, faq=faq, jsonld=jsonld,
                          affiliate_live=any(aff_configured(x, cfg) for x in items),
                          run=runs, prompt=prompt, heard=heard, slabs=slabs,
+                         stage=stage,
+                         counts={"posts": len(topics), "run": len(run_items(list(prods.values())))},
                          checked=ck_full, checked_short=ck_short,
                          evidence_label=ev_label, stale_days=ev_stale, stale_limit=ev_limit)
         d = SITE / slug
@@ -625,6 +703,10 @@ def main():
     out = cfg["site_domain"].rstrip("/")
     # 首页证据带顺序 = products.yaml 的书写顺序, 不临时编一个排名出来
     hero = run_items(list(prods.values()))  # poster/clip 保持根相对路径
+    ht = hero_topic(topics, prods)
+    hero_slug = ht["slug"] if ht else ""
+    hero_cta = ("Read the %d-way test" % len(hero)) if hero else "Browse all checks"
+    closing_cta = ("Open the %d-way comparison" % len(hero)) if hero else "Browse all checks"
     rows = []
     for t in topics:
         its = [prods[i] for i in t["products"] if i in prods]
@@ -652,6 +734,9 @@ def main():
                           today=today.isoformat(), hero=hero, rows=rows,
                           hero_prompt=hero[0]["prompt"] if hero else "", hero_dur=5,
                           meter=meter_rows(hero),
+                          hero_slug=hero_slug, hero_cta=hero_cta,
+                          closing_cta=closing_cta,
+                          diagram=build_diagram(hero),
                           checked=fmt_date(today), checked_short=fmt_date(today, short=True),
                           counts={"posts": len(topics), "run": len(hero)})
     (SITE / "index.html").write_text(apply_versions(idx_html, _ver), encoding="utf-8")
@@ -668,6 +753,9 @@ def main():
         encoding="utf-8")
 
     (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % out, encoding="utf-8")
+    _ik = cfg.get("indexnow_key") or ""
+    if _ik:
+        (SITE / (_ik + ".txt")).write_text(_ik, encoding="utf-8")
     sm = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
           "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
           "<url><loc>%s/</loc><lastmod>%s</lastmod></url>" % (out, today.isoformat())]
