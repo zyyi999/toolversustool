@@ -74,12 +74,9 @@ topics:
     blurb: "A listening app and two voiceover studios are not the same purchase."
     priority: 9
 
-  - slug: descript-vs-murf-vs-speechify
-    type: comparison
-    title: "Descript vs Murf vs Speechify: Editor, Voiceover Studio, or Listening App in 2026"
-    target_keyword: "descript vs murf"
-    products: [descript, murf, speechify]
-    blurb: "Transcript-first editing, voiceover production, or having it read to you."
-    priority: 10
-    # 关键词未经 suggest 验证：2026-11-30 21:55 本机 bing suggest 两个端点均返回空，
-    # 所以这条是"内容缺口驱动的排产"，不是"需求量驱动的排产"。别当成已验证的流量判断。
+# ---- 撤出归档 ----
+# descript-vs-murf-vs-speechify: 撤出排产(2026-12-02, D-136①)。
+#   原注释自认「内容缺口驱动的排产」而非需求量驱动, 且无 suggest 证据;
+#   本机实测该页含 7 处用户可见 not verified(全页口径)。
+#   已上线页面将在下一次全量生成时随之下线; 若要恢复排产:
+#   先补需求量证据, 把本注释改回正式条目, 过闸门后再上。

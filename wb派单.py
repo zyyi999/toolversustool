@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""WorkBuddy 派单：写任务进 inbox，轮询 outbox 拿结果。
-用法:
-  C:\Anaconda3\python.exe wb派单.py <任务ID> <任务说明文件> [输入文件] [--wait 秒数,默认900]
+用法(--wait 必须用等号形式, 空格分隔会被当成输入文件):
+  C:\Anaconda3\python.exe wb派单.py <任务ID> <任务说明文件> [输入文件] [--wait=N, 默认900]
 任务说明文件/输入文件都是 UTF-8 文本。结果打印到 stdout，也存到 outbox/<ID>.result.md（WorkBuddy 写的）。"""
 import sys, time
 from pathlib import Path

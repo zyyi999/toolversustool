@@ -126,6 +126,25 @@ def main():
         warns.append("contact_email 为空: 站点无对外联系方式, 部分联盟申请会被卡(域名邮箱生效后填上)")
 
 
+    # G. 未核实值裸奔检查(D-136②, 源自 2026-12-02 外部评审铁证三)。
+    #    用户可见文本出现 "not verified"/"needs_signup" 即 FAIL。
+    #    修法不是删词掩盖: 表格未核实单元格渲染 "—" 加表注,
+    #    行文写 "unconfirmed as of <fetched_at>"。逐行计数(教训 D-40)。
+    unv = []
+    for f in pages:
+        raw = f.read_text(encoding="utf-8")
+        body = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)  # HTML 注释不算用户可见
+        rel = f.relative_to(SITE).as_posix()
+        for lineno, line in enumerate(body.splitlines(), 1):
+            low = line.lower()
+            n = low.count("not verified") + low.count("needs_signup")
+            for k in range(n):
+                unv.append("%s:%d" % (rel, lineno))
+    if unv:
+        fails.append("用户可见文本含未核实占位值 %d 处(D-136②): %s"
+                     % (len(unv), ", ".join(unv[:8]) + (" ..." if len(unv) > 8 else "")))
+
+
 main()
 
 print("合规检查: 扫描 %d 个页面" % (len(list(SITE.rglob('*.html'))) if SITE.exists() else 0))
@@ -136,4 +155,4 @@ if fails:
         print("  [FAIL] %s" % m)
     print("结论: 不通过, %d 项" % len(fails))
     sys.exit(1)
-print("结论: 通过  无虚假实测声明/无收益承诺/无禁区类目/披露齐全/无空头配置")
+print("结论: 通过  无虚假实测声明/无收益承诺/无禁区类目/披露齐全/无空头配置/无裸奔未核实值")
