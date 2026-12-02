@@ -92,8 +92,11 @@ products:
   - id: kling
     name: Kling AI
     category: ai_video
-    site: https://klingai.com
-    affiliate: https://klingai.com/affiliate
+    site: https://kling.ai
+    # 批准后必须填 affiliate_url: <后台给的整条追踪链接>，不要只填 affiliate_tags。
+    # Impact 用 ?im_ref=/?io=，PartnerStack 用 ?via=/?fprl=，都不是 ?ref=，拼错等于没链接。
+    # Kling 在 Impact 的品牌页 slug: Lohas-Games-Pte-Ltd.brand（2026-12-02 实测）
+    affiliate: https://kling.ai/app/commission-share
     affiliate_terms: "Affiliate programme available; rates shown after signup"
     fetched_at: "2026-12-01"
     verify_status: needs_signup

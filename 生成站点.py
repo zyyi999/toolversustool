@@ -251,20 +251,32 @@ def build_review(topic, products, cfg, seed):
 BUILDERS = {"comparison": build_comparison, "best": build_best, "howto": build_howto, "review": build_review}
 
 
+def aff_configured(p, cfg):
+    """这个产品的联盟链接配好了没。
+
+    两种配法都算：affiliate_url（整条链接，各平台参数名不同，推荐这种），
+    或 config.yaml 的 affiliate_tags 里的 tag（只适用于确认用 ?ref= 传参的厂商）。
+    """
+    tags = cfg.get("affiliate_tags") or {}
+    full = p.get("affiliate_url")
+    usable = isinstance(full, str) and full.startswith("http")
+    return usable or bool(tags.get(p["id"]))
+
+
 def affiliate_block(p, cfg):
     tags = cfg.get("affiliate_tags") or {}
     tag = tags.get(p["id"])
+    full = p.get("affiliate_url")
     url = p.get("affiliate") or p.get("site")
     if not isinstance(url, str) or not url.startswith("http"):
         url = p["site"]
-    live = bool(tag)
-    if live:
+    if isinstance(full, str) and full.startswith("http"):
+        href = full
+    elif tag:
         sep = "&" if "?" in url else "?"
         href = "%s%sref=%s" % (url, sep, tag)
-        label = "Try %s" % p["name"]
     else:
         href = p["site"]
-        label = "Open %s" % p["name"]
     return ('<div class="act"><div><div class="an">%s</div>'
             '<div class="as">%s</div></div>'
             '<div class="ap">%s</div>'
@@ -599,7 +611,7 @@ def main():
                          site_name=cfg["site_name"], updated=fmt_date(today),
                          read_min=max(1, round(word_count(body) / 210)), tldr=body_tldr(t, items),
                          body=body, faq=faq, jsonld=jsonld,
-                         affiliate_live=bool((cfg.get("affiliate_tags") or {}).get(items[0]["id"])),
+                         affiliate_live=any(aff_configured(x, cfg) for x in items),
                          run=runs, prompt=prompt, heard=heard, slabs=slabs,
                          checked=ck_full, checked_short=ck_short,
                          evidence_label=ev_label, stale_days=ev_stale, stale_limit=ev_limit)
@@ -675,7 +687,7 @@ def main():
     (SITE / "rss.xml").write_text("\n".join(rss), encoding="utf-8")
 
     tags = cfg.get("affiliate_tags") or {}
-    live = sum(1 for p in prods.values() if tags.get(p["id"]))
+    live = sum(1 for p in prods.values() if aff_configured(p, cfg))
     LOGS.mkdir(exist_ok=True)
     line = "%s 生成 %d 篇, 累计 %d 词, 联盟链接已配置 %d/%d 个产品\n" % (
         dt.datetime.now().isoformat(timespec="seconds"), len(made), sum(w for _, w in made), live, len(prods))
@@ -687,7 +699,9 @@ def main():
         print("   %-42s %5d words" % (s + "/", w))
     if live == 0:
         print("\n[!] 联盟链接一个都没配置 -> 这个站点目前不产生任何收益。")
-        print("    需要你做: 注册联盟账号, 把 tag 填进 config.yaml 的 affiliate_tags。")
+        print("    批准后在 data/products.yaml 该产品下加 affiliate_url: <整条追踪链接>。")
+        print("    affiliate_tags 只给确认用 ?ref= 传参的厂商：Impact 用 ?im_ref=/?io=，")
+        print("    PartnerStack 用 ?via=/?fprl=，拼错等于页面上没有可追踪链接。")
 
 
 def body_tldr(t, items):
