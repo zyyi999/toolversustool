@@ -1,6 +1,8 @@
 # 产品事实库 —— 每篇文章的"事实"只能来自这里, 生成器不允许凭空编造参数。
 # 条款来源为官方页面, fetched_at 记录核实日期; 超过 90 天标记 stale 需人工复核。
 # verify_status: needs_signup = 联盟条款来自官方宣传页, 尚未在真实后台核对
+# applied_at: 联盟申请提交时间与当前状态。状态源=Impact 站内通知中心（比邮件可靠：
+#             点 Sign In 后 URL 跳 login.user 不代表失败，要在通知里看 received/reviewed）
 products:
   - id: pixverse
     name: PixVerse
@@ -8,6 +10,7 @@ products:
     site: https://pixverse.ai
     affiliate: https://pixverse.ai/en/affiliate
     affiliate_terms: "30% recurring commission, 12 months, 90-day cookie, no cap"
+    applied_at: "2026-11-30T16:36  待审（Impact 通知：Thank you for applying to be a partner of MOTIVAI PRIVATE…）"
     fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
@@ -52,6 +55,7 @@ products:
     site: https://hailuoai.video
     affiliate: https://hailuoai.video/affiliate
     affiliate_terms: "10-30% commission, tiered by volume"
+    applied_at: "2026-12-01T11:31  待审（Impact 通知：Your application to join Hailuo AI has been received）"
     fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
@@ -98,6 +102,7 @@ products:
     # Kling 在 Impact 的品牌页 slug: Lohas-Games-Pte-Ltd.brand（2026-12-02 实测）
     affiliate: https://kling.ai/app/commission-share
     affiliate_terms: "Affiliate programme available; rates shown after signup"
+    applied_at: "2026-12-02T12:17  待审（Impact 通知：Thank you for applying to be a partner of Lohas Games Pte. Ltd.）"
     fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
@@ -271,6 +276,7 @@ products:
     site: https://www.colossyan.com
     affiliate: https://www.colossyan.com/affiliate-program
     affiliate_terms: "Starts at 25% recurring on referred subscriptions; higher sales tiers unlock up to 50%. Entry tier is 0-9 referrals (Standard Affiliate Partner, 25%). Commissions run up to a year, 90-day cookie, monthly payouts, Wise preferred with PayPal under certain conditions"
+    applied_at: "2026-11-30T19:06  待审（Impact 通知：Thank you for applying to be a partner of Colossyan）"
     fetched_at: "2026-11-30"
     # 25% 有双源: 宣传页 FAQ + Impact 后台"已发送"列表(2026-11-30 19:06 显示 Subscription 25%, 类别 B2B/学习)。
     # 50% 仍只是宣传页的高阶顶格, 后台未见, 不许当预期。
