@@ -770,6 +770,18 @@ def main():
                   counts={"posts": len(topics), "run": len([p for p in prods.values() if p.get("run")])})
     (SITE / "about.html").write_text(apply_versions(_about, _ver), encoding="utf-8")
 
+    # 404 页归生成器所有（T-005）。之前它是手放进去的静态文件，
+    # 一旦哪天重生成被人当垃圾清了，Pages 就会退回 SPA 兜底，全站又变 soft 404
+    # （D-146：顶层有 404.html 才会关掉那个兜底）。长相按设计合同，
+    # 只用已有类，不新增 CSS；走 apply_versions 才能拿到 ?v= 哈希（D-93）。
+    nf = env.get_template("404.html")
+    _notfound = nf.render(site_name=cfg["site_name"],
+                          base_url=cfg["site_domain"].rstrip("/"),
+                          checked=fmt_date(today), checked_short=fmt_date(today, short=True),
+                          counts={"posts": len(topics),
+                                  "run": len([p for p in prods.values() if p.get("run")])})
+    (SITE / "404.html").write_text(apply_versions(_notfound, _ver), encoding="utf-8")
+
     made, entries = [], []
     for t in topics:
         slug = t["slug"]

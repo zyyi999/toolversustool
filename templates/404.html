@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found - {{ site_name }}</title>
+<meta name="description" content="This page does not exist on {{ site_name }}. Some pages were retired because we could not stand behind what they claimed.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo.woff2" crossorigin>
+</head>
+<body>
+<header class="nav"><div class="wrap"><div class="mast">
+  <a class="mark" href="{{ base_url }}/">{{ site_name }}<i> / verified output</i></a>
+  <nav class="mast-r"><span><a href="{{ base_url }}/">All checks</a></span><b>{{ checked }}</b></nav>
+</div></div></header>
+
+<div class="wrap">
+<main class="art">
+  <h1>Nothing lives at this address.</h1>
+  <div class="filing">
+    <div>Checked <em>{{ checked_short }}</em></div>
+    <div>Pages <b>{{ counts.posts }}</b></div>
+    <div>Tools run for real <b>{{ counts.run }}</b></div>
+  </div>
+  <div class="prose">
+    <p>Two things put you here. The address has a typo in it, or this page existed and
+    we retired it.</p>
+  </div>
+
+  <div class="pull"><p>Retired, not hidden.<br><em>Some claims did not survive the re-check.</em></p></div>
+
+  <div class="prose">
+    <p>We take a page down when we cannot stand behind what it says &mdash; a tool we never
+    ran, a number a vendor page does not actually state, a comparison that turned out to
+    cover only one side. Deleting the page costs us the traffic. Keeping it would cost us
+    the only thing this site is worth: that a number on it means somebody checked.</p>
+    <p>Everything that survived that filter is listed on the homepage, newest claims first.
+    If the tool you wanted is not there, it is not buried &mdash; nobody here has opened it
+    yet, and we would rather say so than describe it from a marketing page.</p>
+    <p><a class="back" href="{{ base_url }}/">Back to the homepage</a></p>
+  </div>
+</main>
+</div>
+
+<footer class="foot closing"><div class="f">
+<span>{{ site_name }}</span>
+<span><a href="{{ base_url }}/">All reviews</a> &middot; <a href="{{ base_url }}/about.html">About &amp; disclosure</a></span>
+</div></footer>
+</body>
+</html>
