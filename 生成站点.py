@@ -269,7 +269,12 @@ def aff_configured(p, cfg):
     return usable or bool(tags.get(p["id"]))
 
 
-def affiliate_block(p, cfg):
+def affiliate_outbound(p, cfg):
+    u"""真实要跳出去的联盟链接（T-003）。
+
+    两种配法都算：affiliate_url（整条链接，推荐），或 config.yaml 的
+    affiliate_tags 里的 tag（只适用于确认用 ?ref= 传参的厂商）。
+    返回 None 表示这个产品还没接联盟，文章页就直接出官网，不套跳转层。"""
     tags = cfg.get("affiliate_tags") or {}
     tag = tags.get(p["id"])
     full = p.get("affiliate_url")
@@ -277,12 +282,49 @@ def affiliate_block(p, cfg):
     if not isinstance(url, str) or not url.startswith("http"):
         url = p["site"]
     if isinstance(full, str) and full.startswith("http"):
-        href = full
-    elif tag:
+        return full
+    if tag:
         sep = "&" if "?" in url else "?"
-        href = "%s%sref=%s" % (url, sep, tag)
-    else:
-        href = p["site"]
+        return "%s%sref=%s" % (url, sep, tag)
+    return None
+
+
+def go_href(p):
+    return "/go/%s/" % p["id"]
+
+
+def build_go_page(p, outbound):
+    u"""站内跳转页：/go/<product-id>/。
+
+    存在的意义是给联盟链接一个可数的站内地址（Cloudflare 日志里 /go/murf
+    的命中数 = 真实点击数）。三条硬要求：noindex（不占收录）、0 秒
+    meta refresh（真跳转）、带 rel 的兜底 <a>（浏览器禁用跳转时人还能走，
+    且 sponsored 信号仍然出得去）。披露语句留在这里也留一份在文章页。"""
+    n = xml_esc(p["name"])
+    u = xml_esc(outbound)
+    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n"
+            "<meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+            "<title>Opening %s</title>\n"
+            "<meta name=\"robots\" content=\"noindex, nofollow\">\n"
+            "<meta http-equiv=\"refresh\" content=\"0; url=%s\">\n"
+            "<link rel=\"stylesheet\" href=\"/assets/site.css\">\n"
+            "</head>\n<body>\n<main class=\"wrap\">\n"
+            "<h1>Opening %s</h1>\n"
+            "<p>This link takes you to the vendor&#39;s own site. We route it through "
+            "here so we can count which links people actually follow; the ranking is "
+            "not for sale either way. Some outbound links earn us a commission - see "
+            "the disclosure page.</p>\n"
+            "<p><a href=\"%s\" rel=\"sponsored nofollow noopener\">Continue to %s</a> "
+            "if the page does not move on its own.</p>\n"
+            "<p><a href=\"/\">All reviews</a> &middot; <a href=\"/about.html\">About "
+            "and disclosure</a></p>\n"
+            "</main>\n</body>\n</html>\n") % (n, u, n, u, n)
+
+
+def affiliate_block(p, cfg):
+    outbound = affiliate_outbound(p, cfg)
+    href = go_href(p) if outbound else p["site"]
     return ('<div class="act"><div><div class="an">%s</div>'
             '<div class="as">%s</div></div>'
             '<div class="ap">%s</div>'
@@ -789,6 +831,31 @@ def main():
             shutil.rmtree(d)
             print("   [下线] 撤出排产的页面已删除: %s/" % d.name)
 
+    # T-003：给接了联盟的产品生成站内跳转页 /go/<id>/。
+    # 只给"真的配了联盟链接 + 确实出现在某个页面上"的产品做，
+    # 没配联盟的产品文章页直出官网，不套这一层。
+    # 上面那段孤儿清理不会误删这里：它只删"自己带 index.html 的顶层目录"，
+    # site/go/ 本身没有 index.html，所以走 continue 被跳过。
+    used_ids = set()
+    for t in topics:
+        for pid in t.get("products") or []:
+            used_ids.add(pid)
+    go_made = []
+    for pid in sorted(used_ids):
+        p = prods.get(pid)
+        if not p:
+            continue
+        outbound = affiliate_outbound(p, cfg)
+        if not outbound:
+            continue
+        gd = SITE / "go" / pid
+        gd.mkdir(parents=True, exist_ok=True)
+        (gd / "index.html").write_text(apply_versions(build_go_page(p, outbound), _ver),
+                                       encoding="utf-8")
+        go_made.append(pid)
+    if go_made:
+        print("   [跳转层] /go/ 已生成: %s" % ", ".join(go_made))
+
     out = cfg["site_domain"].rstrip("/")
     # 首页证据带顺序 = products.yaml 的书写顺序, 不临时编一个排名出来
     hero = run_items(list(prods.values()))  # poster/clip 保持根相对路径
@@ -841,7 +908,10 @@ def main():
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n",
         encoding="utf-8")
 
-    (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % out, encoding="utf-8")
+    # /go/ 不进索引：页面自己带 noindex，这里再挡一道爬虫抓取
+    (SITE / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nDisallow: /go/\nSitemap: %s/sitemap.xml\n" % out,
+        encoding="utf-8")
     _ik = cfg.get("indexnow_key") or ""
     if _ik:
         (SITE / (_ik + ".txt")).write_text(_ik, encoding="utf-8")
