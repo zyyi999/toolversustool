@@ -102,3 +102,22 @@ git -c "http.https://github.com.proxy=" -c http.proxy= push
 
 知识库里追加了 **D-119**（Murf 批准与接线全过程）和 **D-120**（线路判据 + 可用 push 命令），`overseas.md` 和技能里的台账副本也同步了。
 [2026-12-02 17:14] END exit=0
+[2026-12-03 11:15] START
+[2026-12-03 11:20] 联盟复查（对话端手动跑，非定时）
+## 6 条申请现状
+| 品牌 | 平台 | 状态 | 依据 |
+|---|---|---|---|
+| Murf | PartnerStack | ✅ 已批准+已接线，Links 页已解锁 | 12-03 11:20 /home 状态列=已启用（点击 1）；/murfai/links 显示默认链接 https://get.murf.ai/9py8hi1r0y6e 与台账 affiliate_url 一致；Murf Pricing / text-to-speech 两条显示「正在生成中」，下次复查再看；消息线程无新消息 |
+| ElevenLabs | PartnerStack | ⏳ 申请待处理 | 12-03 11:20 /home 状态列仍=申请待处理，新增提示行「请阅读计划的服务条款」（未批准）；消息线程里 13:12 催审只得到品牌 AI 客服自动回复「I wasn't able to find an answer... a member of the team will follow up」，非人工；顶栏 0 未读 |
+| PixVerse | Impact | ❓ 今天没读到 | Cloudflare「请验证您是真人」复选框挡住 login.user，25s 自动挂起失败；程序点必被 Turnstile 拒（既有实测），等用户人工勾一次 |
+| Colossyan | Impact | ❓ 今天没读到 | 同上 |
+| Hailuo | Impact | ❓ 今天没读到 | 同上 |
+| Kling | Impact | ❓ 今天没读到 | 同上 |
+
+## 结论与动作
+- 无新批准 → affiliate_url 无新增，站点内容不变；已接线 1/11。
+- 催审：0 条。ElevenLabs 昨日刚催，同一家不连催；Impact 侧要登录后可见再判。
+- products.yaml 定点回填两处（murf / elevenlabs 的 applied_at），行数未变。
+- 新发现：PartnerStack 首页有 SurveyMonkey 计划邀请横幅（Earn up to 20% / up to $300 per qualified lead）。加入=新申请，未擅自点，等用户点头。
+- 需要用户动手：在 DSphere 窗口里点一次 Impact 的「请验证您是真人」，我马上重读 4 家通知中心。
+- earnings.csv 仍只有表头 = $0（本次未改动）。
