@@ -104,7 +104,7 @@ WEAK_LEADS = [
 
 
 def fact_table(items, key, label):
-    rows = [(p["name"], p["facts"].get(key, "not verified")) for p in items]
+    rows = [(p["name"], cell_value(p["facts"].get(key, ""))) for p in items]
     return rows
 
 
@@ -121,7 +121,9 @@ def build_comparison(topic, products, cfg, seed):
 
     parts.append("<h2>Side-by-side</h2>")
     parts.append('<table><caption>Short answers only. The long version of each measurement sits in the '
-                 'sections below, and the raw readings sit in the receipts.</caption>'
+                 'sections below, and the raw readings sit in the receipts. <b>' + DASH + '</b> means we have '
+                 'no confirmed number for it: we did not run that tool, or the vendor page does not state '
+                 'it. We do not invent one.</caption>'
                  '<thead><tr><th></th>%s</tr></thead><tbody>' %
                  "".join("<th scope=col>%s</th>" % n for n in names))
     for key, label in [("free_tier", "Free tier"), ("watermark_on_free", "Watermark on free exports"),
@@ -136,7 +138,7 @@ def build_comparison(topic, products, cfg, seed):
     parts.append("<h2>%s</h2>" % (" vs ".join(names)))
     for p in products:
         parts.append("<h3>%s</h3>" % p["name"])
-        parts.append("<p>%s</p>" % p["facts"].get("signature", "not verified"))
+        parts.append("<p>%s</p>" % unconfirmed_text(p["facts"].get("signature", ""), p.get("fetched_at")))
         parts.append('<p class="lead"><b>%s</b> %s.</p>' %
                      (pick(VERDICT_LEADS, seed + 20 + sum(ord(ch) for ch in p["id"]) % 7),
                       lc(p["verdict"]["best_for"])))
@@ -167,10 +169,11 @@ def build_best(topic, products, cfg, seed):
             p["verdict"]["best_for"]))
     parts.append("</ol>")
     parts.append("<h2>Comparison table</h2><table><caption>Watermark column read off our own exported "
-                 "files where we ran the tool, and off the vendor&#39;s pages otherwise.</caption>"
+                 "files where we ran the tool, and off the vendor&#39;s pages otherwise. <b>" + DASH +
+                 "</b> means we have no confirmed number and we are not going to guess one.</caption>"
                  "<thead><tr><th></th><th>Watermark on free</th><th>Paid from</th><th>Best for</th></tr></thead><tbody>")
     for p in products:
-        w = p["facts"].get("watermark_on_free", "not verified")
+        w = cell_value(p["facts"].get("watermark_on_free", ""))
         w = "No" if w is False else ("Yes" if w is True else w)
         parts.append('<tr><th scope=row>%s</th><td data-col="Watermark on free">%s</td>'
                      '<td data-col="Paid from">%s</td><td data-col="Best for">%s</td></tr>' % (
@@ -179,7 +182,7 @@ def build_best(topic, products, cfg, seed):
     for p in products:
         parts.append("<h2>%s in detail</h2>" % p["name"])
         parts.append("<p>%s</p>" % p["facts"].get("signature", "not verified"))
-        parts.append("<p>%s</p>" % p["facts"].get("free_tier", "not verified"))
+        parts.append("<p>%s</p>" % unconfirmed_text(p["facts"].get("free_tier", ""), p.get("fetched_at")))
         parts.append(affiliate_block(p, cfg))
     parts.append("<p>%s</p>" % pick(CLOSERS, seed + 3))
     return "\n".join(parts)
@@ -226,7 +229,10 @@ def build_review(topic, products, cfg, seed):
     parts.append("<p>Single-tool review: what %s gives you before you pay, what it costs once you do, "
                  "and the one job it is genuinely good at. Numbers below were read off the vendor's own plan "
                  "pages.</p>" % p["name"])
-    parts.append("<h2>At a glance</h2><table><tbody>")
+    parts.append("<h2>At a glance</h2><table>"
+                 '<caption>Short answers only, read off the vendor&#39;s own plan pages. <b>'
+                 + DASH + '</b> means we have no confirmed number for it: we did not run that check, '
+                 "or the page does not state it. We do not invent one.</caption><tbody>")
     for key, label in [("free_tier", "Free tier"), ("paid_from", "Paid from"),
                        ("max_clip", "Generation limits"), ("watermark_on_free", "Watermark on free exports"),
                        ("commercial_use", "Commercial use"), ("signature", "Known strength")]:
@@ -281,7 +287,7 @@ def affiliate_block(p, cfg):
             '<div class="as">%s</div></div>'
             '<div class="ap">%s</div>'
             '<a class="go" href="%s" rel="sponsored nofollow noopener" target="_blank">Open %s</a></div>'
-            % (p["name"], p.get("affiliate_terms", ""),
+            % (p["name"], unconfirmed_text(p.get("affiliate_terms", ""), p.get("fetched_at")),
                short(p, "paid_from"), href, p["name"]))
 
 
@@ -386,16 +392,59 @@ def checked_span(products):
     return fmt_date(d), fmt_date(d, short=True)
 
 
-def short(p, key):
-    u"""表格只准用短结论(facts_short); 长段实测记录留在正文, 不许倒进单元格。"""
-    fs = p.get("facts_short") or {}
-    if key in fs:
-        return fs[key]
-    v = (p.get("facts") or {}).get(key, "not verified")
+DASH = "&#8212;"          # 表格里"没有可确认数据"的呈现
+UNCONFIRMED_RE = re.compile(r"not verified|needs_signup|\bunconfirmed\b", re.I)
+
+
+# 注意：这里只做"换词"，绝不做"删句"。
+# 曾经写法是删掉 not verified 再补日期，那会把 Synthesia 的
+# "...report around 25% via Rewardful - not verified on official pages"
+# 变成 "...report around 25% via Rewardful on official pages" —— 意思正好反过来，属于造假。
+UNCONFIRMED_SWAP = (
+    (re.compile(r"\bnot verified\b", re.I), "unconfirmed"),
+    (re.compile(r"\bneeds_signup\b", re.I), "not yet confirmed in a partner dashboard"),
+)
+
+
+def unconfirmed_text(v, fetched=""):
+    u"""渲染层兜底：任何用户可见文本都不许出现占位词（合规闸门 G 段）。
+       只换词不改语义，也不动数据文件 —— 自动端辖区的 affiliate_terms 由这里兜住，
+       网页端辖区的 facts 则已在 data/products.yaml 里改成带日期的正式说法（T-004②）。"""
+    if not isinstance(v, str) or not UNCONFIRMED_RE.search(v):
+        return v
+    out = v
+    for pat, sub in UNCONFIRMED_SWAP:
+        out = pat.sub(sub, out)
+    return out
+
+
+def cell_value(v):
+    u"""表格单元格：未核实一律渲染成破折号，含义由表注说明（T-004①）。
+
+    但只有整格都没有信息才画破折号。像 Free tier exists, limits not verified
+    这种半已知半未知的，把整格涂成 — 会连带抹掉「确实有免费档」这条真事实，
+    那是另一种不准确。所以先剥掉占位词看还剩不剩下信息，剩下就保留句子只换词。"""
     if isinstance(v, bool):
         return "Yes" if v else "No"
-    v = str(v)
-    return v if len(v) <= 46 else "see below"
+    t = str(v or "").strip()
+    if not t or t.lower() in ("n/a", "none", "see below"):
+        return DASH
+    if UNCONFIRMED_RE.search(t):
+        rest = re.sub(r"[-,]?\s*\(?\b(?:not verified|unconfirmed|needs_signup)\b\s*\)?", "", t, flags=re.I)
+        rest = re.sub(r"\bas of \d{1,2} \w{3} \d{4}", "", rest, flags=re.I)
+        rest = re.sub(r"\s+", " ", rest).strip(" -,.()")
+        return DASH if not rest else unconfirmed_text(t)
+    return t
+
+def short(p, key):
+    u"""表格只准用短结论(facts_short); 长段实测记录留在正文, 不许倒进单元格。
+       未核实的值一律渲染成破折号(T-004①), 含义由表注说明, 不拿占位词糊用户。"""
+    fs = p.get("facts_short") or {}
+    v = fs[key] if key in fs else (p.get("facts") or {}).get(key, "")
+    out = cell_value(v)
+    if out != DASH and not fs and len(str(v)) > 46:
+        return "see below"
+    return out
 
 
 def run_items(products):
@@ -621,11 +670,32 @@ def build_stage(hero):
             '<div class="stage-copy">%s</div></div>') % (cells, "".join(blocks))
 
 
+def site_fingerprint():
+    u"""site/ 下每个文件的 路径 -> 字节数:内容哈希。
+       用来判断这次生成到底动没动产物（T-004③，断掉重渲染刷日志的老毛病）。"""
+    if not SITE.exists():
+        return {}
+    out = {}
+    for f in SITE.rglob("*"):
+        if f.is_file():
+            b = f.read_bytes()
+            out[f.relative_to(SITE).as_posix()] = "%d:%s" % (len(b), hashlib.sha256(b).hexdigest()[:12])
+    return out
+
+
+def diff_fingerprints(before, after):
+    added = sorted(set(after) - set(before))
+    removed = sorted(set(before) - set(after))
+    changed = sorted(k for k in set(before) & set(after) if before[k] != after[k])
+    return added, changed, removed
+
+
 def main():
     limit = None
     if "--limit" in sys.argv:
         limit = int(sys.argv[sys.argv.index("--limit") + 1])
 
+    before = site_fingerprint()
     cfg = load_cfg()
     # 域名邮箱: 留空则 about.html 不展示联系方式(合规检查会告警提醒)
     contact_email = (cfg.get("contact_email") or "").strip()
@@ -699,6 +769,25 @@ def main():
         made.append((slug, word_count(html)))
         entries.append({"title": t["title"], "url": "/%s/" % slug, "date": today.isoformat(),
                         "desc": desc})
+
+    # 撤出排产的旧页面必须从 site/ 清掉，否则它变成一个没有入口、
+    # 但 URL 仍然 200 的孤儿页：sitemap/rss/首页都不提它，可它还挂在站上，
+    # 而且内容停留在撤单前的旧措辞（2026-12-03 实测：合规闸门 G 段 7 处
+    # 未核实占位词全部来自这一个孤儿页）。
+    # Cloudflare Pages 的 _redirects 只支持 301/302/303/307/308，给不了 410，
+    # 所以这里直接删目录 —— URL 回 404，对主动撤下的页面语义是对的。
+    # 护栏：只有排产表非空时才清理，防止 topics.yaml 读坏了把整站删掉。
+    kept = {slug for slug, _ in made}
+    if kept:
+        for d in sorted(SITE.iterdir()):
+            if not d.is_dir() or d.name in kept:
+                continue
+            if not (d / "index.html").exists():
+                continue
+            if (d.name.startswith((".", "_"))):
+                continue
+            shutil.rmtree(d)
+            print("   [下线] 撤出排产的页面已删除: %s/" % d.name)
 
     out = cfg["site_domain"].rstrip("/")
     # 首页证据带顺序 = products.yaml 的书写顺序, 不临时编一个排名出来
@@ -777,12 +866,24 @@ def main():
     tags = cfg.get("affiliate_tags") or {}
     live = sum(1 for p in prods.values() if aff_configured(p, cfg))
     LOGS.mkdir(exist_ok=True)
-    line = "%s 生成 %d 篇, 累计 %d 词, 联盟链接已配置 %d/%d 个产品\n" % (
+    # T-004③：产物字节真变了才写日志。以前每次跑都追加一行，
+    # 哪怕生成器输出与上一轮逐字节相同 —— 定时任务一多，日志就成了噪音流水账。
+    added, changed, removed = diff_fingerprints(before, site_fingerprint())
+    touched = added + changed + removed
+    line = "%s 生成 %d 篇, 累计 %d 词, 联盟链接已配置 %d/%d 个产品" % (
         dt.datetime.now().isoformat(timespec="seconds"), len(made), sum(w for _, w in made), live, len(prods))
-    with open(LOGS / "生成日志.txt", "a", encoding="utf-8") as f:
-        f.write(line)
-
-    print(line.strip())
+    if touched:
+        line += " | 产物变动 %d 个文件" % len(touched)
+        with open(LOGS / "生成日志.txt", "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    else:
+        line += " | 产物无变化, 本次不写日志"
+    print(line)
+    if touched:
+        for n in touched[:8]:
+            print("      改:", n)
+        if len(touched) > 8:
+            print("      ...另 %d 个" % (len(touched) - 8))
     for s, w in made:
         print("   %-42s %5d words" % (s + "/", w))
     if live == 0:

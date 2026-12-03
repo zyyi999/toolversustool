@@ -207,7 +207,7 @@ products:
       paid_from: "Basic $29/mo monthly ($19/mo yearly); Pro $39/mo ($26/mo yearly); Enterprise $147.76/mo"
       max_clip: "Voice time per user per month: Basic 2 h, Pro 4 h, Enterprise unlimited"
       watermark_on_free: "not verified"
-      commercial_use: "not verified - check the plan page before publishing commercial work"
+      commercial_use: "unconfirmed as of 30 Nov 2026 - check the plan page before publishing commercial work"
       signature: "Voiceover studio plus voice APIs, AI dubbing and voice-agent products (all listed in its own nav)"
     facts_short:
       free_tier: "$0, 10 minutes of generation"
@@ -260,7 +260,7 @@ products:
       paid_from: "Starter $19/mo monthly ($14/mo at $168/yr); Pro $89/mo monthly ($59/mo at $708/yr); Team $99/mo per member"
       max_clip: "Credit-metered, not clip-length-metered: Starter 1,250 credits/mo (15,000/yr), Pro 6,000 credits/mo (72,000/yr)"
       watermark_on_free: "not verified"
-      commercial_use: "not verified - check the current plan page for licence terms"
+      commercial_use: "unconfirmed as of 30 Nov 2026 - check the current plan page for licence terms"
       signature: "Presenter-style avatar video for training and onboarding; Syren voice models on every plan, seat-based workspaces above the individual tiers"
     facts_short:
       free_tier: "$0, 500 credits per month"
@@ -289,7 +289,7 @@ products:
       paid_from: "Professional $59/mo; each extra editor seat +$30/mo"
       max_clip: "Credit-metered rather than clip-length-metered"
       watermark_on_free: "not verified"
-      commercial_use: "not verified - check the plan page before commercial publishing"
+      commercial_use: "unconfirmed as of 30 Nov 2026 - check the plan page before commercial publishing"
       signature: "Business training and internal-comms videos; 300+ avatars, multilingual dubbing, brand kits"
     facts_short:
       free_tier: "14-day trial, no card required"
@@ -311,14 +311,14 @@ products:
     fetched_at: "2026-11-30"
     verify_status: needs_signup
     facts:
-      free_tier: "Free tier exists with limited voices (details not verified)"
+      free_tier: "Free tier exists with limited voices (details unconfirmed as of 30 Nov 2026)"
       paid_from: "Premium $29/mo monthly or $139/yr"
       max_clip: "n/a - consumer listening app, not a generation studio"
       watermark_on_free: "n/a"
       commercial_use: "not verified"
       signature: "400+ voices in 60+ languages, built for listening to articles and documents rather than producing videos"
     facts_short:
-      free_tier: "Free tier exists, limits not verified"
+      free_tier: "Free tier exists, limits unconfirmed as of 30 Nov 2026"
       max_clip: "n/a - a listening app"
       watermark_on_free: "n/a"
       paid_from: "$29/mo or $139/yr"
