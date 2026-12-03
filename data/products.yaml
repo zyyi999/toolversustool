@@ -192,6 +192,29 @@ products:
       best_for: "Creators promoting drama clips for revenue share"
       weak_at: "Free full-series watching"
 
+  - id: dramabox
+    name: DramaBox
+    category: short_drama
+    site: https://www.dramabox.com
+    fetched_at: "2026-12-03"
+    facts:
+      free_tier: "unconfirmed as of 3 Dec 2026 - dramabox.com documents no episode gating on any page reachable that day; its Terms of Use name virtual coins and credits but do not describe a free tier"
+      paid_from: "Virtual coins and credits, named in the Terms of Use; no price list is published on dramabox.com"
+      max_clip: "n/a - a viewing app, not a generation studio"
+      watermark_on_free: "n/a"
+      commercial_use: "unconfirmed as of 3 Dec 2026 - the site publishes no licence terms for re-using clips off-platform"
+      signature: "Vertical paid drama from STORYMATRIX PTE. LTD. (Singapore). The Terms describe a platform for writers and publishers to monetise works; the Business Cooperation page lists four email-only collaboration teams - distribution, script and subtitle adaptation, English-language production, and IP licensing or brand partnerships - and no creator programme"
+    facts_short:
+      free_tier: "unconfirmed as of 3 Dec 2026"
+      max_clip: "n/a - a viewing app"
+      watermark_on_free: "n/a"
+      paid_from: "Coins and credits, no public price list"
+      commercial_use: "unconfirmed as of 3 Dec 2026"
+      signature: "Vertical paid drama, STORYMATRIX (Singapore)"
+    verdict:
+      best_for: "Pitching finished drama content to its four collaboration mailboxes"
+      weak_at: "Creator payouts - no revenue-share rate is published anywhere on dramabox.com"
+
   - id: murf
     name: Murf
     category: ai_voice

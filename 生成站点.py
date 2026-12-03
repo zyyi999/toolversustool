@@ -108,6 +108,35 @@ def fact_table(items, key, label):
     return rows
 
 
+WORD = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}
+
+
+def pull_statement(products):
+    u"""首屏那句大字只许说真做过的事(法律红线 2: 禁止写没真实执行过的实测)。
+
+    2026-12-03 实测: 这里原先钉死一句 "Same prompt, same day, same free account.
+    Three different films.", 六个对比页里五个一家都没跑过, 两家产品的页面也照写
+    "Three"。改成按 run 证据分四种说法, 没跑过就明说没跑过。"""
+    n = len(products)
+    ran = len(run_items(products))
+    word = WORD.get(n, str(n))
+    if ran == n and all(p.get("category") == "ai_video" for p in products):
+        return ('<div class="pull"><p>Same prompt, same day, same free account.'
+                '<br><em>%s different films.</em></p></div>' % WORD.get(ran, str(ran)))
+    if ran == n:
+        return ('<div class="pull"><p>Same brief, same day, same free account.'
+                '<br><em>%s different results.</em></p></div>' % WORD.get(ran, str(ran)))
+    if ran:
+        lead = "We ran one of the %s named here." % word.lower() if ran == 1 else \
+               ("We ran %d of the %s named here." % (ran, word.lower()))
+        return ('<div class="pull"><p>%s<br><em>The rest is read off their own pages.'
+                '</em></p></div>' % lead)
+    which = "either one" if n == 2 else "any of these"
+    return ('<div class="pull"><p>Nobody here has opened %s.'
+            '<br><em>Everything below is read off their own pages, and dated.'
+            '</em></p></div>' % which)
+
+
 def build_comparison(topic, products, cfg, seed):
     names = [p["name"] for p in products]
     parts = []
@@ -116,8 +145,7 @@ def build_comparison(topic, products, cfg, seed):
                  "We compared them on the four things people actually get stuck on: what you get for free, "
                  "whether the export carries a logo, how long a single generation runs, and what you pay "
                  "the first time you want to sell the result.</p>" % natjoin(names))
-    parts.append('<div class="pull"><p>Same prompt, same day, '
-                 'same free account.<br><em>Three different films.</em></p></div>')
+    parts.append(pull_statement(products))
 
     parts.append("<h2>Side-by-side</h2>")
     parts.append('<table><caption>Short answers only. The long version of each measurement sits in the '
@@ -794,7 +822,13 @@ def main():
         faq = build_faq(t, items, seed)
 
         url = "%s/%s/" % (cfg["site_domain"].rstrip("/"), slug)
-        desc = (t["title"][:150] + ".") if len(t["title"]) < 152 else t["title"][:150]
+        # 订阅摘要与 JSON-LD 描述: 用排产表的 blurb(首页台账那行用的也是它)。
+        # 以前这里直接拿标题再拼一个点, 结果九条 RSS 摘要全是标题复读,
+        # 还产出 "Which App Actually Pays?." 这种问号后面跟句号的重复标点。
+        base = str(t.get("blurb") or t["title"]).strip()
+        desc = base[:150].rstrip()
+        if not desc.endswith((".", "?", "!")):
+            desc += "."
         ld = [jsonld_article(t["title"], desc, url, today.isoformat()), jsonld_faq(faq)]
         jsonld = "<script type=\"application/ld+json\">%s</script>\n" \
                  "<script type=\"application/ld+json\">%s</script>" % (

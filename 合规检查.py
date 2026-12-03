@@ -145,6 +145,39 @@ def main():
                      % (len(unv), ", ".join(unv[:8]) + (" ..." if len(unv) > 8 else "")))
 
 
+    # H. 首屏大字不许说没做过的实测(法律红线 2)。
+    #    只管 .pull 那一块: build_slabs 里的数字是从真跑过的条目算出来的, 结构上
+    #    安全; 2026-12-03 实测出问题的是 pull 里钉死的"同一天同一个免费账号跑了
+    #    三条"—— 六个对比页里五个一家都没跑过, 两家的页面也照写 Three。
+    #    B 段只认字面 "hands-on verified", 抓不到这种句子, 所以单独立一段。
+    topics_raw = yaml.safe_load((DATA / "topics.yaml").read_text(encoding="utf-8")) or {}
+    topic_by_slug = {t["slug"]: t for t in topics_raw.get("topics", []) if t.get("slug")}
+    NUMWORD = {"two": 2, "three": 3, "four": 4, "five": 5}
+    weak = []
+    for f in pages:
+        slug = f.parent.name
+        t = topic_by_slug.get(slug)
+        if not t:
+            continue
+        m = re.search(r'<div class="pull">(.*?)</div>',
+                      f.read_text(encoding="utf-8"), re.S)
+        if not m:
+            continue
+        pull = m.group(1).lower()
+        claims_test = any(k in pull for k in ("same free account", "same prompt", "same brief"))
+        if not claims_test:
+            continue
+        by_id = {p["id"]: p for p in prods}
+        its = [by_id[i] for i in t.get("products", []) if i in by_id]
+        ran = [p for p in its if p.get("run")]
+        if len(ran) != len(its):
+            weak.append("%s: pull 声称同一账号实测, 实际只有 %d/%d 真跑过" % (slug, len(ran), len(its)))
+        for w, num in NUMWORD.items():
+            if (w + " different") in pull and num != len(its):
+                weak.append("%s: pull 写 %s different, 本页实际 %d 家" % (slug, w, len(its)))
+    if weak:
+        fails.append("首屏大字与实测证据不符(红线 2): %s" % "; ".join(weak[:6]))
+
 main()
 
 print("合规检查: 扫描 %d 个页面" % (len(list(SITE.rglob('*.html'))) if SITE.exists() else 0))
@@ -155,4 +188,4 @@ if fails:
         print("  [FAIL] %s" % m)
     print("结论: 不通过, %d 项" % len(fails))
     sys.exit(1)
-print("结论: 通过  无虚假实测声明/无收益承诺/无禁区类目/披露齐全/无空头配置/无裸奔未核实值")
+print("结论: 通过  无虚假实测声明/无收益承诺/无禁区类目/披露齐全/无空头配置/无裸奔未核实值/实测声明有证据")

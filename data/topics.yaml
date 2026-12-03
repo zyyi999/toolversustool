@@ -30,8 +30,8 @@ topics:
     type: comparison
     title: "ReelShort vs DramaBox for Creators: Which Short Drama App Actually Pays?"
     target_keyword: "reelshort vs dramabox"
-    products: [reelshort]
-    blurb: "ReelShort's creator terms, read off its own pages. DramaBox is not covered yet."
+    products: [reelshort, dramabox]
+    blurb: "Neither app publishes a creator payout rate on its own site. Here is what each does publish, with the date we checked."
     priority: 4
 
   - slug: how-to-make-ai-video-for-tiktok
