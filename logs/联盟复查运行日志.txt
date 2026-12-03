@@ -121,3 +121,64 @@ git -c "http.https://github.com.proxy=" -c http.proxy= push
 - 新发现：PartnerStack 首页有 SurveyMonkey 计划邀请横幅（Earn up to 20% / up to $300 per qualified lead）。加入=新申请，未擅自点，等用户点头。
 - 需要用户动手：在 DSphere 窗口里点一次 Impact 的「请验证您是真人」，我马上重读 4 家通知中心。
 - earnings.csv 仍只有表头 = $0（本次未改动）。
+Push succeeded (`e77cacd..37169c5 main -> main`), all work that can be done today is complete.
+System.Management.Automation.RemoteException
+---
+System.Management.Automation.RemoteException
+## Today's Re-verification Report (12-03)
+System.Management.Automation.RemoteException
+**Status of 6 applications: 1 connected, 1 waiting for review, 4 couldn't be read.**
+System.Management.Automation.RemoteException
+| Brand | Platform | Status | Basis |
+|---|---|---|---|
+| Murf | PartnerStack | 鉁?Approved + connected, **Links page already unlocked** | Today read /home=enabled (1 click); default link = `get.murf.ai/9py8hi1r0y6e`, completely matches the connected one; the two links Pricing/text-to-speech are still "generating", will check again next time |
+| ElevenLabs | PartnerStack | 鈴?Application pending | /home status unchanged, a line "Please read the plan's terms of service" was added; the follow-up sent yesterday was **only auto-replied by their AI customer service** ("couldn't find the answer, human will follow up later"), no human response yet |
+| PixVerse / Colossyan / Hailuo / Kling | Impact | 鉂?Couldn't read today | Blocked by Cloudflare's "Please verify you are human" checkbox, hung for 25s without auto-passing. Programmatic clicks will definitely be rejected鈥?*only you can click it** |
+System.Management.Automation.RemoteException
+**No new approvals** 鈫?no affiliate_url added, site content unchanged. Backfilled the 2 records in products.yaml (exact replacements, comments untouched), all 4 gates green (link test/generation/compliance/design), already pushed: commit `37169c5`. Revenue still **$0** (earnings.csv only has headers, and Murf's commission is $0鈥攖hough it has generated 1 click).
+System.Management.Automation.RemoteException
+## The 1 thing I need you to do
+System.Management.Automation.RemoteException
+In the DSphere browser window (Impact tab is open, currently stuck on the "Please verify you are human" screen), **manually tick that checkbox**. Once ticked let me know, I'll immediately re-read the notification centers of the 4 Impact brands and fill in the table.
+System.Management.Automation.RemoteException
+## 2 things for you to decide
+System.Management.Automation.RemoteException
+1. **A SurveyMonkey plan invitation popped up on PartnerStack's homepage** (up to 20% commission / up to $300 per valid lead). Joining = new application, I didn't click without authorization. Want to accept it?
+2. DSphere has a new version (2.0.8 鈫?2.0.10), it doesn't affect today's work, just upgrade it when convenient.
+mcp: dsphere-agent/dsagent_invoke started
+mcp: dsphere-agent/dsagent_invoke (failed)
+the parameter structure is wrong. The correct format is: {pageContextId, expectedRevision, entries: [{kind, fields, method, name, needs, note, pagination, purpose, region, signedInOnly, ...}]}. Follow the contract and resubmit, recording two sites (the pages for partnerstack and impact respectively). It should be fine to just submit the entries for the partnerstack page; impact also has one page entry (p5prhc), but the revision is still the old one (frames-95v4xg4lz5ye). Submit once first for partnerstack; submit impact separately.
+System.Management.Automation.RemoteException
+Follow the corrected structure.
+mcp: dsphere-agent/dsagent_invoke started
+mcp: dsphere-agent/dsagent_invoke (failed)
+The fields of the entries are strict: method must be an enum value (wizard-collect/wizard-start/page-markdown/page-find/agent-read/script-read), pagination must be an enum value (none/next-button/numbered/infinite-scroll/load-more), reading requires a fields array, and name is not permitted (for the reading type). Redo it following the modified structure. Don't get too hung up on this鈥攖he report has already been delivered, so if I make it correct in this one call, that'll do.
+System.Management.Automation.RemoteException
+mcp: dsphere-agent/dsagent_invoke started
+mcp: dsphere-agent/dsagent_invoke (failed)
+The reading-type entries don't have a "needs" field. The error message presented the exact corrected arguments. I'll use those as-is in another call (the 4th attempt, but the corrected args have been provided, so it's not a meaningless repetition).
+mcp: dsphere-agent/dsagent_invoke started
+mcp: dsphere-agent/dsagent_invoke (failed)
+The purpose field of agent-read-type reading items is not accepted, but the page-markdown-type ones are accepted. Since the schema is too strict, I'll use the corrected args exactly as instructed (in the corrected args, entries[0] has no purpose). Going to try once more, and give up if refused again (since this is an incidental operation, it won't affect the main task).
+mcp: dsphere-agent/dsagent_invoke started
+mcp: dsphere-agent/dsagent_invoke (completed)
+Successfully registered 1 entry (the /home read method), 2 entries rejected (field schema differs slightly for each kind). This is incidental work so that's enough鈥攕ite knowledge is already recorded, no more attempts (avoid being flagged as no-progress).
+System.Management.Automation.RemoteException
+The main task is already complete and the report has already been submitted. Should I briefly add a closing line? The report has already been fully delivered above. Just add a one-liner mentioning that the knowledge base entry succeeded. Actually, the last item was just a tool call for incidental work, so the user is waiting for a response. To briefly summarize the state: site knowledge entry is already recorded (1 entry succeeded), no impact on the main conclusion.
+System.Management.Automation.RemoteException
+Keep it short鈥攋ust add one line, or explain directly that the earlier call was a supplementary action.
+codex
+琛ヨ瀹屾垚锛氭妸 PartnerStack 鍚庡彴鐨勮娉曪紙绛?SPA 娓叉煋绾?5 绉掑啀璇汇€?home 琛ㄦ牸甯︾姸鎬佸垪锛夊瓨杩涗簡 DSphere 鐨勭珯鐐圭煡璇嗗簱锛屼笅娆″鏌ヤ細鏇村揩銆備袱鏉¤ schema 鎷掔殑鏉＄洰涓嶅奖鍝嶄富璁板綍銆?
+涓讳换鍔℃敹灏剧姸鎬佷笉鍙橈細
+System.Management.Automation.RemoteException
+- **澶嶆煡 6 鏉?*锛歁urf 鉁咃紙Links 宸茶В閿侊紝閾炬帴涓庣嚎涓婁竴鑷达級銆丒levenLabs 鈴筹紙鍙湁瀵规柟 AI 瀹㈡湇鑷姩鍥炲锛夈€両mpact 4 瀹?鉂擄紙Cloudflare 鎸＄湡浜洪獙璇侊級
+- **鍙拌处**锛歱roducts.yaml 瀹氱偣鍥炲～ 2 澶勶紱鏃ュ織宸茶拷鍔?- **闂搁棬**锛氬洓閬撳叏缁匡紱绔欑偣浜х墿鏃犲彉鍖?- **鎺ㄩ€?*锛歚37169c5` 宸蹭笂 GitHub 鉁?
+绛変綘涓や欢浜嬶細**鈶?鍘?DSphere 绐楀彛鐐?Impact 閭ｄ釜銆岃楠岃瘉鎮ㄦ槸鐪熶汉銆?*锛堢偣瀹屽彨鎴戯紝鎴戠珛鍒婚噸璇?PixVerse/Colossyan/Hailuo/Kling 鐨勯€氱煡涓績锛夛紱**鈶?瑕佷笉瑕佹帴鍙?SurveyMonkey 鐨勮鍒掗個璇?*锛?0% 浣ｉ噾涓婇檺锛屽姞鍏ョ畻鏂扮敵璇凤紝鎴戞病鎿呭姩锛夈€?tokens used
+180,154
+琛ヨ瀹屾垚锛氭妸 PartnerStack 鍚庡彴鐨勮娉曪紙绛?SPA 娓叉煋绾?5 绉掑啀璇汇€?home 琛ㄦ牸甯︾姸鎬佸垪锛夊瓨杩涗簡 DSphere 鐨勭珯鐐圭煡璇嗗簱锛屼笅娆″鏌ヤ細鏇村揩銆備袱鏉¤ schema 鎷掔殑鏉＄洰涓嶅奖鍝嶄富璁板綍銆?
+涓讳换鍔℃敹灏剧姸鎬佷笉鍙橈細
+
+- **澶嶆煡 6 鏉?*锛歁urf 鉁咃紙Links 宸茶В閿侊紝閾炬帴涓庣嚎涓婁竴鑷达級銆丒levenLabs 鈴筹紙鍙湁瀵规柟 AI 瀹㈡湇鑷姩鍥炲锛夈€両mpact 4 瀹?鉂擄紙Cloudflare 鎸＄湡浜洪獙璇侊級
+- **鍙拌处**锛歱roducts.yaml 瀹氱偣鍥炲～ 2 澶勶紱鏃ュ織宸茶拷鍔?- **闂搁棬**锛氬洓閬撳叏缁匡紱绔欑偣浜х墿鏃犲彉鍖?- **鎺ㄩ€?*锛歚37169c5` 宸蹭笂 GitHub 鉁?
+绛変綘涓や欢浜嬶細**鈶?鍘?DSphere 绐楀彛鐐?Impact 閭ｄ釜銆岃楠岃瘉鎮ㄦ槸鐪熶汉銆?*锛堢偣瀹屽彨鎴戯紝鎴戠珛鍒婚噸璇?PixVerse/Colossyan/Hailuo/Kling 鐨勯€氱煡涓績锛夛紱**鈶?瑕佷笉瑕佹帴鍙?SurveyMonkey 鐨勮鍒掗個璇?*锛?0% 浣ｉ噾涓婇檺锛屽姞鍏ョ畻鏂扮敵璇凤紝鎴戞病鎿呭姩锛夈€?
+[2026-12-03 11:20] END exit=0
