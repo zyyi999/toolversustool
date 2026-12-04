@@ -180,15 +180,17 @@ products:
       paid_from: "Coins / subscription top-ups"
       max_clip: "n/a"
       watermark_on_free: false
-      commercial_use: "n/a"
+      commercial_use: "unconfirmed as of 4 Dec 2026 - no licence terms for re-using episodes are published on reelshort.com"
       signature: "Vertical English-language paid drama"
+      creator_payout: "No creator terms are published on reelshort.com itself - checked 3 Dec 2026, the site links no creator or affiliate page"
     facts_short:
       free_tier: "First episodes free, then coin-gated"
       max_clip: "n/a"
       watermark_on_free: "n/a"
       paid_from: "Coins and top-ups"
-      commercial_use: "n/a"
+      commercial_use: "unconfirmed as of 4 Dec 2026"
       signature: "Vertical English paid drama"
+      creator_payout: "Not published on its site (checked 3 Dec 2026)"
     verdict:
       best_for: "Creators promoting drama clips for revenue share"
       weak_at: "Free full-series watching"
@@ -205,6 +207,7 @@ products:
       watermark_on_free: "n/a"
       commercial_use: "unconfirmed as of 3 Dec 2026 - the site publishes no licence terms for re-using clips off-platform"
       signature: "Vertical paid drama from STORYMATRIX PTE. LTD. (Singapore). The Terms describe a platform for writers and publishers to monetise works; the Business Cooperation page lists four email-only collaboration teams - distribution, script and subtitle adaptation, English-language production, and IP licensing or brand partnerships - and no creator programme"
+      creator_payout: "No creator programme is published on dramabox.com - its Business Cooperation page lists four email-only collaboration teams and no rate; checked 3 Dec 2026"
     facts_short:
       free_tier: "unconfirmed as of 3 Dec 2026"
       max_clip: "n/a - a viewing app"
@@ -212,6 +215,7 @@ products:
       paid_from: "Coins and credits, no public price list"
       commercial_use: "unconfirmed as of 3 Dec 2026"
       signature: "Vertical paid drama, STORYMATRIX (Singapore)"
+      creator_payout: "Not published on its site (checked 3 Dec 2026)"
     verdict:
       best_for: "Pitching finished drama content to its four collaboration mailboxes"
       weak_at: "Creator payouts - no revenue-share rate is published anywhere on dramabox.com"

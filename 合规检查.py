@@ -178,6 +178,28 @@ def main():
     if weak:
         fails.append("首屏大字与实测证据不符(红线 2): %s" % "; ".join(weak[:6]))
 
+    # H2. 整页范围再查一遍"我们做了文件/渲染队列/第二条片子"这类说法。
+    #     OPENERS/CLOSERS 已按证据分池, 这条是兜底: 以后谁改了池子或加了新句式,
+    #     没跑过的页面再说这种话就红。招牌页(3/3 真跑)允许。
+    FILE_CLAIMS = ("came out of a file", "a file we made", "files we made",
+                   "in a file explorer", "the render queue", "usually on clip two",
+                   "identical in a screenshot")
+    by_id2 = {p["id"]: p for p in prods}
+    over = []
+    for f in pages:
+        t = topic_by_slug.get(f.parent.name)
+        if not t:
+            continue
+        low = f.read_text(encoding="utf-8").lower()
+        hits = [k for k in FILE_CLAIMS if k in low]
+        if not hits:
+            continue
+        its = [by_id2[i] for i in t.get("products", []) if i in by_id2]
+        if not its or len([p for p in its if p.get("run")]) != len(its):
+            over.append("%s -> %s" % (f.relative_to(SITE).as_posix(), ", ".join(hits)))
+    if over:
+        fails.append("未全部实测的页面使用了「我们做了文件」类说法(红线 2): %s" % "; ".join(over[:6]))
+
 main()
 
 print("合规检查: 扫描 %d 个页面" % (len(list(SITE.rglob('*.html'))) if SITE.exists() else 0))

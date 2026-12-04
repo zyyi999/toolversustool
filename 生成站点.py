@@ -44,12 +44,16 @@ def lc(s):
 
 def natjoin(names):
     """三个以上用逗号并列, 最后一项前用 and。'A and B and C' 是机器味最重的一种写法。"""
-    names = [n for n in names if n]
+    u"""三个以上用逗号并列, 最后一项前用 and。'A and B and C' 是机器味最重的一种写法。
+
+    2026-12-04 修: 原来 >3 项那条分支把倒数第二项既塞进前半段的 join、又当成第二个
+    占位符再插一遍, 于是 "a, b, c, c and d"。以前全站最多传 2~3 个名字, 这条分支是死代码;
+    正文问句改成按轴生成后一次传 5~6 条, 才把它激活。"""""
     if len(names) <= 1:
         return names[0] if names else ""
     if len(names) == 2:
         return "%s and %s" % (names[0], names[1])
-    return "%s, %s and %s" % (", ".join(names[:-2] + [names[-2]]), names[-2], names[-1]) if len(names) > 3 else "%s, %s and %s" % (names[0], names[1], names[2])
+    return "%s and %s" % (", ".join(names[:-1]), names[-1])
 
 
 def pick(seq, seed):
@@ -137,30 +141,94 @@ def pull_statement(products):
             '</em></p></div>' % which)
 
 
+# 轴按品类定。同一个 facts 字段在不同品类里回答的根本不是同一个问题:
+#   max_clip 在 ai_video 是"单条时长上限", 在 ai_voice 是"每月语音分钟数"
+#   或"单次字符数", 在 ai_avatar_video 是"按积分计费不看时长", 在 short_drama 是 n/a。
+# 以前所有品类共用一句"Clip length", 等于有一半页面在拿错的问句问数据。
+AXES = {
+    "ai_video": [("free_tier", "Free tier"), ("watermark_on_free", "Watermark on free exports"),
+                 ("max_clip", "Clip length"), ("paid_from", "Paid from"),
+                 ("commercial_use", "Commercial use"), ("signature", "Known strength")],
+    "editor": [("free_tier", "Free tier"), ("watermark_on_free", "Watermark on free exports"),
+               ("max_clip", "Usage limit"), ("paid_from", "Paid from"),
+               ("commercial_use", "Commercial use"), ("signature", "Known strength")],
+    "ai_voice": [("free_tier", "Free tier"), ("max_clip", "How usage is metered"),
+                 ("paid_from", "Paid from"), ("commercial_use", "Commercial use"),
+                 ("signature", "Known strength")],
+    "ai_avatar_video": [("free_tier", "Free tier"),
+                        ("watermark_on_free", "Watermark on free exports"),
+                        ("max_clip", "How usage is metered"), ("paid_from", "Paid from"),
+                        ("commercial_use", "Commercial use"), ("signature", "Known strength")],
+    "short_drama": [("free_tier", "Free tier"), ("creator_payout", "Creator payout published?"),
+                    ("paid_from", "Paid from"),
+                    ("commercial_use", "Licence to re-use clips"),
+                    ("signature", "Known strength")],
+}
+
+# 同一批轴在正文里要用问句说一遍。短语和轴一一对应, 所以正文永远不会和表格打架
+# (以前正文硬写"whether the export carries a logo", 语音页和短剧页也在说这句)。
+AXIS_PHRASE = {
+    "free_tier": "what you get for free",
+    "watermark_on_free": "whether the export carries a logo",
+    "max_clip": "how the usage meter is drawn",
+    "creator_payout": "whether a creator payout is published at all",
+    "paid_from": "what you pay the first time you want more",
+    "commercial_use": "what you are allowed to publish",
+    "signature": "what it is genuinely for",
+}
+
+
+def axes_for(products):
+    u"""行的取舍看这一页出现过的所有品类, 标签看第一个产品的品类。
+
+    这样 pixverse-vs-hailuo-vs-kling 那面招牌页一个字不动, 语音页不再出现
+    "水印"这一行(这个概念对 TTS 不存在, 画个破折号等于假装它存在但我们没查),
+    混合页(capcut+pixverse)取两家轴的并集, 标签按主页品类。"""
+    cats = []
+    for p in products:
+        c = p.get("category") or "ai_video"
+        if c not in cats:
+            cats.append(c)
+    labels = dict(AXES.get(cats[0], AXES["ai_video"]))
+    keys = [k for k, _ in AXES.get(cats[0], AXES["ai_video"])]
+    for c in cats[1:]:
+        for k, lab in AXES.get(c, []):
+            if k not in keys:
+                keys.append(k)
+                labels.setdefault(k, lab)
+    return [(k, labels[k]) for k in keys]
+
+
 def build_comparison(topic, products, cfg, seed):
     names = [p["name"] for p in products]
     parts = []
-    parts.append("<p>%s</p>" % pick(OPENERS, seed + 1))
+    parts.append("<p>%s</p>" % opener(products, seed))
+    ax = axes_for(products)
     parts.append("<p>%s are the names that come up most often, and they are not the same tool. "
-                 "We compared them on the four things people actually get stuck on: what you get for free, "
-                 "whether the export carries a logo, how long a single generation runs, and what you pay "
-                 "the first time you want to sell the result.</p>" % natjoin(names))
+                 "We compared them on the %d things people actually get stuck on: %s.</p>"
+                 % (natjoin(names), len(ax), natjoin([AXIS_PHRASE[k] for k, _ in ax])))
     parts.append(pull_statement(products))
 
     parts.append("<h2>Side-by-side</h2>")
-    parts.append('<table><caption>Short answers only. The long version of each measurement sits in the '
-                 'sections below, and the raw readings sit in the receipts. <b>' + DASH + '</b> means we have '
-                 'no confirmed number for it: we did not run that tool, or the vendor page does not state '
-                 'it. We do not invent one.</caption>'
-                 '<thead><tr><th></th>%s</tr></thead><tbody>' %
-                 "".join("<th scope=col>%s</th>" % n for n in names))
-    for key, label in [("free_tier", "Free tier"), ("watermark_on_free", "Watermark on free exports"),
-                       ("max_clip", "Clip length"), ("paid_from", "Paid from"),
-                       ("commercial_use", "Commercial use"), ("signature", "Known strength")]:
+    rows = []
+    for key, label in ax:
         cells = []
         for p in products:
             cells.append('<td data-col="%s">%s</td>' % (p["name"], short(p, key)))
-        parts.append("<tr><th scope=row>%s</th>%s</tr>" % (label, "".join(cells)))
+        rows.append("<tr><th scope=row>%s</th>%s</tr>" % (label, "".join(cells)))
+    # 图例只解释这一页真出现过的标记。没有 Not applicable 的页面(招牌页)不该
+    # 花一整句去解释读者永远不会看到的符号 —— 表注也是版面。
+    legend = ""
+    if any('class="na"' in r for r in rows):
+        legend = (" <b>" + NA_TEXT + "</b> is a different answer: that question "
+                  "does not exist for this kind of tool.")
+    parts.append('<table><caption>Short answers only. The long version of each measurement sits in the '
+                 'sections below, and the raw readings sit in the receipts. <b>' + DASH + '</b> means we have '
+                 'no confirmed number for it: we did not run that tool, or the vendor page does not state '
+                 'it. We do not invent one.' + legend + '</caption>'
+                 '<thead><tr><th></th>%s</tr></thead><tbody>' %
+                 "".join("<th scope=col>%s</th>" % n for n in names))
+    parts.extend(rows)
     parts.append("</tbody></table>")
 
     parts.append("<h2>%s</h2>" % (" vs ".join(names)))
@@ -179,13 +247,13 @@ def build_comparison(topic, products, cfg, seed):
     parts.append("<p>%s</p>" % pick(TRANSITIONS, seed + 2))
     for p in products:
         parts.append("<ul><li><b>%s</b> &mdash; %s</li></ul>" % (p["name"], p["verdict"]["best_for"]))
-    parts.append("<p>%s</p>" % pick(CLOSERS, seed + 3))
+    parts.append("<p>%s</p>" % closer(products, seed))
     return "\n".join(parts)
 
 
 def build_best(topic, products, cfg, seed):
     parts = []
-    parts.append("<p>%s</p>" % pick(OPENERS, seed + 1))
+    parts.append("<p>%s</p>" % opener(products, seed))
     parts.append("<p>We ranked these on one narrow question: can you export something usable without paying. "
                  "Everything else is a tiebreaker.</p>")
     parts.append("<h2>The short list</h2><ol>")
@@ -212,13 +280,13 @@ def build_best(topic, products, cfg, seed):
         parts.append("<p>%s</p>" % p["facts"].get("signature", "not verified"))
         parts.append("<p>%s</p>" % unconfirmed_text(p["facts"].get("free_tier", ""), p.get("fetched_at")))
         parts.append(affiliate_block(p, cfg))
-    parts.append("<p>%s</p>" % pick(CLOSERS, seed + 3))
+    parts.append("<p>%s</p>" % closer(products, seed))
     return "\n".join(parts)
 
 
 def build_howto(topic, products, cfg, seed):
     parts = []
-    parts.append("<p>%s</p>" % pick(OPENERS, seed + 1))
+    parts.append("<p>%s</p>" % opener(products, seed))
     steps = [
         "Write the hook first. You have about 1.5 seconds before a thumb moves on, so the first line of your script decides everything else.",
         "Generate three or four short clips. Vertical audiences forgive a weak story; they do not forgive a slow opening.",
@@ -234,7 +302,7 @@ def build_howto(topic, products, cfg, seed):
     for p in products:
         parts.append("<p><b>%s</b> &mdash; %s</p>" % (p["name"], p["verdict"]["best_for"]))
         parts.append(affiliate_block(p, cfg))
-    parts.append("<p>%s</p>" % pick(CLOSERS, seed + 3))
+    parts.append("<p>%s</p>" % closer(products, seed))
     return "\n".join(parts)
 
 
@@ -257,14 +325,17 @@ def build_review(topic, products, cfg, seed):
     parts.append("<p>Single-tool review: what %s gives you before you pay, what it costs once you do, "
                  "and the one job it is genuinely good at. Numbers below were read off the vendor's own plan "
                  "pages.</p>" % p["name"])
+    rows = []
+    for key, label in axes_for(products):
+        rows.append('<tr><th scope=row>%s</th><td data-col="%s">%s</td></tr>' % (label, label, short(p, key)))
+    legend = ""
+    if any('class="na"' in r for r in rows):
+        legend = " <b>" + NA_TEXT + "</b> means that question does not exist for this kind of tool."
     parts.append("<h2>At a glance</h2><table>"
                  '<caption>Short answers only, read off the vendor&#39;s own plan pages. <b>'
                  + DASH + '</b> means we have no confirmed number for it: we did not run that check, '
-                 "or the page does not state it. We do not invent one.</caption><tbody>")
-    for key, label in [("free_tier", "Free tier"), ("paid_from", "Paid from"),
-                       ("max_clip", "Generation limits"), ("watermark_on_free", "Watermark on free exports"),
-                       ("commercial_use", "Commercial use"), ("signature", "Known strength")]:
-        parts.append('<tr><th scope=row>%s</th><td data-col="%s">%s</td></tr>' % (label, label, short(p, key)))
+                 'or the page does not state it. We do not invent one.' + legend + '</caption><tbody>')
+    parts.extend(rows)
     parts.append("</tbody></table>")
     parts.append("<h2>Who it is for</h2>")
     parts.append('<p class="lead"><b>%s</b> %s.</p>' %
@@ -277,7 +348,7 @@ def build_review(topic, products, cfg, seed):
     parts.append("<p>Prices move, especially around promotional windows - this page marks its own review date, "
                  "so re-check the vendor's plan page before committing to a year.</p>")
     parts.append(affiliate_block(p, cfg))
-    parts.append("<p>%s</p>" % pick(CLOSERS, seed + 3))
+    parts.append("<p>%s</p>" % closer(products, seed))
     return "\n".join(parts)
 
 
@@ -462,7 +533,39 @@ def checked_span(products):
     return fmt_date(d), fmt_date(d, short=True)
 
 
+
+# 没真跑过全部产品的页面, 不许用上面那批"文件/渲染"口吻的开场与收尾。
+# 理由同 D-153: OPENERS 里第 2、4 条("file explorer 里才住着真相" /
+# "每一行都出自我们自己做的文件")对没跑过的产品就是虚假实测声明(红线 2)。
+# 今天实测只是没抽中, 而抽取按 slug 哈希确定, 以后新增页面完全可能抽中 —— 所以分池堵洞。
+OPENERS_TERMS = [
+    "Every company in this category publishes a pricing page. Far fewer publish what you are allowed to do with what you make, and that is the line worth reading twice.",
+    "The ads all reach for the same three words: effortless, unlimited, professional. What decides your month is the small print none of those ads is quoting.",
+    "Screenshots flatter everyone. What a vendor writes down about its own limits is the less flattering and considerably more useful document.",
+    "Before you compare a single output, compare the answers each company is willing to put in writing. That gap is usually the whole product.",
+]
+
+CLOSERS_TERMS = [
+    "One answer, if you want it: buy the one that tells you what you may publish, and treat the other as a negotiation you will have to win by email.",
+    "Do not commit to a year. Take one month, hit the meter on purpose, and see what the company says when you ask it a direct question.",
+    "They are all good at something. The tiebreaker is which answer you can get in writing before you pay.",
+    "Ask each one the same two questions before a dollar moves: what am I allowed to publish, and what happens when the free meter runs out. Not every vendor will answer both.",
+]
+
+
+def opener(products, seed):
+    u"""开场句按证据选池: 只有整页产品都真跑过, 才可以说"我们自己做的文件"。"""
+    pool = OPENERS if len(run_items(products)) == len(products) else OPENERS_TERMS
+    return pick(pool, seed + 1)
+
+
+def closer(products, seed):
+    pool = CLOSERS if len(run_items(products)) == len(products) else CLOSERS_TERMS
+    return pick(pool, seed + 3)
+
+
 DASH = "&#8212;"          # 表格里"没有可确认数据"的呈现
+NA_TEXT = "Not applicable"   # 与破折号不同: 这类工具根本没有这个概念
 UNCONFIRMED_RE = re.compile(r"not verified|needs_signup|\bunconfirmed\b", re.I)
 
 
@@ -497,8 +600,12 @@ def cell_value(v):
     if isinstance(v, bool):
         return "Yes" if v else "No"
     t = str(v or "").strip()
-    if not t or t.lower() in ("n/a", "none", "see below"):
+    if not t or t.lower() in ("none", "see below"):
         return DASH
+    # "n/a" 不是"我们没查到", 是"这类工具没有这个概念"。以前两者都画破折号,
+    # 等于对用户假装问题存在、只是我们没答案 —— 那是另一种不诚实。
+    if t.lower() in ("n/a", "na", "not applicable"):
+        return '<span class="na">%s</span>' % NA_TEXT
     if UNCONFIRMED_RE.search(t):
         rest = re.sub(r"[-,]?\s*\(?\b(?:not verified|unconfirmed|needs_signup)\b\s*\)?", "", t, flags=re.I)
         rest = re.sub(r"\bas of \d{1,2} \w{3} \d{4}", "", rest, flags=re.I)
@@ -615,10 +722,22 @@ def build_slabs(items):
 
 
 
-def _sha(b):
+def _sha(b, path=None):
+    u"""内容哈希。文本资源先归一行尾再算。
+
+    同一份文件在 Windows 工作副本里是 CRLF、在 CI 的 Linux 检出里是 LF,
+    直接哈希会让两台机器算出两个 ?v=: 本地跑一次全站 HTML 翻一遍, CI 跑一次又翻回来。
+    自动端 D-160 记的"本地重跑只有日期+哈希噪声"就是这个根因。噪声一大,
+    真改了 CSS 也埋在里面看不出来, 缓存键形同虚设。
+
+    只对文本扩展名归一: 字体/图片/视频是二进制, 里面偶然出现的 0D0A 不是换行,
+    一并 replace 会改坏字节、哈希反而更飘(2026-12-04 我自己踩过一次)。"""
+    if path is not None and str(path).lower().endswith(TEXT_EXT):
+        b = b.replace(b"\r\n", b"\n")
     return hashlib.sha256(b).hexdigest()[:12]
 
 
+TEXT_EXT = (".css", ".js", ".svg", ".html", ".txt", ".xml", ".json", ".map")
 def version_assets(site_dir):
     u"""给 /assets 与 /media 下每个文件算内容哈希, 再把 HTML/CSS 里指向它们的 URL 加上 ?v=。
 
@@ -634,7 +753,7 @@ def version_assets(site_dir):
         def sub_url(m):
             rel = m.group(1)
             f = site_dir / rel.lstrip("/")
-            return "url('%s?v=%s')" % (rel, _sha(f.read_bytes())) if f.exists() else m.group(0)
+            return "url('%s?v=%s')" % (rel, _sha(f.read_bytes(), f)) if f.exists() else m.group(0)
         css = re.sub(r"url\('(/assets/[^']+?)'\)", sub_url, css)
         css_p.write_text(css, encoding="utf-8")
 
@@ -645,7 +764,7 @@ def version_assets(site_dir):
             continue
         for f in sorted(d.rglob("*")):
             if f.is_file():
-                ver["/" + f.relative_to(site_dir).as_posix()] = _sha(f.read_bytes())
+                ver["/" + f.relative_to(site_dir).as_posix()] = _sha(f.read_bytes(), f)
     return ver
 
 
@@ -1014,11 +1133,22 @@ def body_tldr(t, items):
         return "%s is the one to reach for when you need %s. Its free tier is a trial, not a plan." % (
             items[0]["name"], items[0]["verdict"]["best_for"])
     # 注意: tldr 经 autoescape, 写 &mdash; 会原样显示成字面文本, 所以用真破折号字符
-    return "If you want %s, pay for %s. If you want %s, pay for %s. Everything else in this page is " \
-           "supporting detail \u2014 and none of them will hand you a clean frame until you do." % (
-        lc(items[0]["verdict"]["best_for"]), items[0]["name"],
-        lc(items[1]["verdict"]["best_for"]), items[1]["name"])
-
+    #
+    # 这句以前对全站一律写 "pay for X ... none of them will hand you a clean frame":
+    # 对看剧平台不是"付钱买它"的意思, "干净的画面"更是只有生成工具才有的东西。
+    # 现在动词按品类、收尾按证据: 没全部真跑过就不提"画面", 只提表里那两个真问题。
+    view_only = all(p.get("category") == "short_drama" for p in items)
+    verb = "the pick is" if view_only else "pay for"
+    if len(run_items(items)) == len(items):
+        tail = ("Everything else in this page is supporting detail \u2014 and none of them "
+                "will hand you a clean frame until you do.")
+    else:
+        tail = ("Everything else is supporting detail \u2014 and the two answers that decide it "
+                "are in the table below: what you may publish, and what it costs when the free "
+                "meter runs out.")
+    return "If you want %s, %s %s. If you want %s, %s %s. %s" % (
+        lc(items[0]["verdict"]["best_for"]), verb, items[0]["name"],
+        lc(items[1]["verdict"]["best_for"]), verb, items[1]["name"], tail)
 
 def xml_esc(s):
     return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
