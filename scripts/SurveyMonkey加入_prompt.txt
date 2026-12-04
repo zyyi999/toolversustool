@@ -1,0 +1,11 @@
+任务：加入 SurveyMonkey 计划（用户 12-04 已批准，D-157；真实条款见 D-158：up to 20% / up to $300 per qualified lead）。
+
+步骤：
+1. 在 DSphere 浏览器打开 https://partner.partnerstack.com/home，等 SPA 渲染约 5 秒再读。
+2. 若出现占位页（标题=Partner、官网=undefined、favicon 空）：说明当前会话不是账户邮箱（139.com 那个）的登录态。去 PartnerStack 登录页用该邮箱重新登录；验证码会发到 139 邮箱，浏览器里已开着 139 邮箱网页版（appmail.mail.10086.cn），去收件箱/境外邮件里找。
+3. 登录正确后，在 /home 找到 SurveyMonkey 计划入口（横幅或列表行），点 Join/加入，按流程确认条款，完成加入。
+4. 加入成功后，进入该计划页拿到 referral 链接，抄录下来。**只抄不挂**：禁止把链接写进站点任何文件（D-157：没有承接文章，不接线）。
+5. 把结果写入 logs\SurveyMonkey加入.txt（UTF-8）：成功或失败、referral 链接原文、加入时看到的佣金条款原文、页面状态一句话。失败也要写，写清卡在哪。
+
+硬性禁止：改 site/、templates/、生成站点.py、products.yaml、topics.yaml；禁止 git add/commit/push；禁止加入 SurveyMonkey 以外的任何计划；禁止对外发送任何消息。
+报告文件是唯一交付物。

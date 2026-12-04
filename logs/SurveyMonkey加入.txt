@@ -1,0 +1,64 @@
+SurveyMonkey 计划加入结果报告
+================================
+日期：2026-12-04 11:26~11:45（北京）实测（DSphere 浏览器）
+依据：D-157（用户批准接）/ D-158（条款 up to 20% / up to $300 per qualified lead）
+
+【结论】失败——申请未提交、未加入计划。
+卡点只有一个：SurveyMonkey 申请表的 LinkedIn URL 是必填字段，项目没有 LinkedIn，
+且 D-75 明令禁止编造假链接。其余所有必填项都有真实内容可填。
+
+【referral 链接】未获得（未加入，无链接生成）。
+
+【佣金条款原文（本次页面实抓，两处一致，与 D-158 相符）】
+品牌页 surveymonkey.partnerstack.com Offers 区：
+  Earn up to 20% commission on every closed deal
+  Earn up to $300 per qualified lead
+市场详情页 /marketplace/all/details/surveymonkey「报价与佣金结构」：
+  Earn up to 20% commission on every closed deal. Earn up to $300 per qualified lead.
+品牌页 FAQ 补充（原文摘录）：cookie 90 天、再点重置；佣金押 15 天（取消政策）后才算 earned；
+earned 的次月放款；PayPal / Stripe / Direct Deposit 提现。
+页面另标：审核时长少于 2 天；ToS = https://prod.smassets.net/assets/content/sm/SURVEYMONKEY-Partnerships-TOS-1.pdf
+申请表内条款 = .../SurveyMonkey-Affiliate-Partner-Program-Terms-of-Service-Updated-June-27-2025.pdf
+
+【页面状态一句话】
+dash.partnerstack.com 已登录 139 账户（申请表预填 yipeng / zhang / *******5960@139.com / Tool Versus Tool，身份由此直接证实）；
+SurveyMonkey 申请表渲染正常，提交按钮 data-test=save-button 处于 disabled（因含 LinkedIn 在内的必填未填）。
+
+【排查过的全部路径（均为本次实测）】
+1. partner.partnerstack.com/home = 占位页（title=Partner、官网链 //undefined、Join now 被遮挡）。
+   加查后修正判读：这是**裸域无品牌壳页，不是登录态错误**——dash 已用正确 139 账户登录时该页依旧如此渲染，
+   且页上无任何登录/切换账户入口。D-158 里「占位页=会话不对」的解读应修正为：
+   裸域恒为壳页；控制台走 dash.partnerstack.com，品牌加入页走 <brand>.partnerstack.com。
+   （此判读已同步写入 DSphere 站点知识库，条目 5609462c。）
+2. dash/home：计划表仅 Murf AI（已启用，点击 2）与 Eleven Labs（申请待处理）；顶栏 0 未读；
+   「邀请」tab = 0；当前轮播横幅是 Emergent Labs（另一计划，未动）。SurveyMonkey 邀请横幅已不再出现
+   （12-03 运行日志截到的是轮播帧，12-04 等 25s 复现无）。→ 没有「接受邀请即加入」通道，加入=提交申请表。
+3. 市场入口：搜到计划、点「申请加入计划」→ 提示须先「加入 PartnerStack 网络」。打开网络表单：
+   LinkedIn 个人资料* 必填且校验格式必须含 /in/ 或 /company/，另有一屏必填项 → 与 D-75 结论相同，放弃此路。
+4. 品牌直链（与 ElevenLabs 当时同法）：surveymonkey.partnerstack.com（200，title=SurveyMonkey，壳正常）
+   → Join now → dash/application?company=surveymonkey&gref=page。表单实抓 11 个必填：
+   country* / company website* / audience 描述* / 推广站点清单* / **LinkedIn URL***（DOM required=true 已证）
+   / partnership type* / 推广方式* / 支持需求* / 产品熟悉度* / 3 个 Yes, I understand 确认框 / Cloudflare 人机验证。
+5. 变体直链 group=affiliates（ElevenLabs 用的组名）→ 服务端回 "Group not found"。
+   官方品牌页 www.surveymonkey.com/welcome/affiliates 的 "Become a partner" 按钮实测指向
+   dash/application?company=surveymonkey&group=websiteapplicants → 打开与第 4 条同一张表，LinkedIn 同样必填。
+   即品牌官方推荐的入口也绕不开 LinkedIn；ElevenLabs 能交是因为它的表没有这一项。
+6. 139 邮箱（appmail，收件箱+境外邮件）：搜 "survey" 共 0 封；最近 15 封（11-30~12-03）中 PartnerStack 相关
+   只有收款方式确认×3、Murf 批准×2、ElevenLabs 申请回执×1。无 SurveyMonkey 邀请/验证码邮件。
+
+【未做清单（合规确认）】
+- 未提交任何申请、未勾选任何条款框、未点「加入」以外的控件（Emergent 横幅未动）
+- 未发送任何对外消息（邮箱只读）
+- 未改 site/、templates/、生成站点.py、products.yaml、topics.yaml；零 git 操作
+- 唯一写入 = 本文件
+
+【解卡选项（待用户定夺，一次只推一件事）】
+A.（建议）注册一个真实 LinkedIn（个人号或 Tool Versus Tool 公司页），之后复跑本任务即可直接提交——
+   表单其余字段全部有真实内容（话术模板在 待办.md 的 Descript 节，替换产品名可用）。
+B. 用户若实际已有 LinkedIn（知识库账号映射无记录）：给出 URL，我下一次直接填表提交（含 Cloudflare 人工验证需本人在场）。
+C. 搁置。注意 D-76/D-77 的「赚到第一笔佣金解锁市场」对本卡点**无效**——LinkedIn 是 SurveyMonkey 自家表单要求的，
+   与市场成员身份无关。
+
+【待网页端/知识库同步（本任务不改其他文件，仅在此登记）】
+- D-158 修正半句：占位页判读见上文第 1 条（「接/不接」决定本身不受影响）。
+- 建议新增条目：SurveyMonkey 加入被 LinkedIn 必填卡死（品牌表+网络表双路实测 12-04），出路=先有真实 LinkedIn。

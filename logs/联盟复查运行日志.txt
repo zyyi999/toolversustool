@@ -215,3 +215,64 @@ System.Management.Automation.RemoteException
 - 处置：site 保持 CI 版，本地重跑产物 checkout 还原，本次只推数据文件。
 - 生成日志冲突已合（CI 行 + 本地行并存）。
 [2026-12-04 11:35] END exit=0
+   - Participating in SurveyMonkey is your decision (D-157), the 11:1x session is currently running (2 new untracked files were added to the tree). I have not touched it a second time.
+   - Recommend dispatching the datePublished/v= hash fix to the web side (next time you look at the T list).
+   - The 4 companies' review is still pending, per platform pace; no review reminders (don't push things that were already pushed yesterday, and don't touch Impact yet either).
+System.Management.Automation.RemoteException
+Also: the report format requested in the message: "each item XX / review progress N/11?" 鈥斺€?review progress: 1 approved connection (Murf), 1 rejected (CapCut), 5 pending review (4 Impact + ElevenLabs), the rest not yet applied. Total 12 products, 2 connected to the alliance... hmm "review progress N/11" 鈫?ledger of 12 companies: 1 approved, 1 rejected, 5 under review, 5 not yet applied (descript production withdrawn, synthesia/speechify/reelshort/capcut? no capcut is rejected). Not-yet-applied: synthesia, speechify, reelshort, descript (production withdrawn) = 4. 1+1+5+4=11 + DramaBox? DramaBox has no affiliate fields. Alright 鈥斺€?I'll write "1 approved / 5 under review / 1 rejected / 4 not yet applied".
+System.Management.Automation.RemoteException
+Keep the report concise. In Simplified Chinese, ELI5-style short sentences.
+System.Management.Automation.RemoteException
+codex
+push 鎴愬姛锛坄5748c0c` 宸蹭笂 GitHub锛夈€備笅闈㈡槸杩欐鐨勫畬鏁翠氦浠ｃ€?
+---
+System.Management.Automation.RemoteException
+## 鍏堣涓€鍙ワ細浣犵殑娲惧崟娑堟伅涓枃鍏ㄤ涪浜?
+姣忎釜姹夊瓧閮藉彉鎴?`?`锛屾垜鍙兘鎸?缁撴瀯 + 鏄ㄥぉ 12-03 鐨勪氦鎺?鎵ц銆傛垜鐞嗚В鐨勪换鍔?= **姣忔棩鑱旂洘澶嶆煡锛? 鏉★級鈫?鏈夋壒鍑嗗氨濉?affiliate_url 鈫?璺戦椄闂?鈫?鎻愪氦鎺ㄩ€?鈫?璁版棩蹇?*銆傝鏄綘鍘熸枃閲岃繕鏈夊埆鐨勮姹傦紙灏ゅ叾绗?3 鑺傚姞绮楅偅鍙ユ病鐚滃锛夛紝楹荤儲閲嶅彂涓€娆￠偅鏉°€?
+## 澶嶆煡缁撴灉锛? 鏉″叏璇诲埌锛屾棤鏂版壒鍑?
+| 鍝佺墝 | 骞冲彴 | 鐘舵€?| 渚濇嵁 |
+|---|---|---|---|
+| Murf | PartnerStack | 鉁?宸叉壒鍑嗭紝鎺ョ嚎涓€鑷?| /home 宸插惎鐢紱Links 榛樿閾炬帴浠?宸叉帴绾?|
+| ElevenLabs | PartnerStack | 鈴?寰呭 | /home 浠?鐢宠寰呭鐞?锛涙秷鎭粛鍙湁 12-02 AI 瀹㈡湇鑷姩鍥炲锛屾棤浜哄伐 |
+| PixVerse | Impact | 鈴?寰呭 | 閫氱煡涓績浠?30 Nov 鍥炴墽 |
+| Hailuo | Impact | 鈴?寰呭 | 浠?1 Dec "has been received" |
+| Kling | Impact | 鈴?寰呭 | 浠?2 Dec "reviewed shortly" |
+| Colossyan | Impact | 鈴?寰呭 | 浠?30 Nov 鍥炴墽 |
+System.Management.Automation.RemoteException
+- **鏄ㄥぉ鍗′綘鐨?Cloudflare 鐪熶汉楠岃瘉锛氫粖澶╂病鍑虹幇**锛孖mpact 鐩存帴杩涘幓浜嗭紝涓嶇敤浣犵偣銆?- **鏂板彂鐜帮細CapCut 鍦?12-03 琚?Impact 鎷掍簡**锛?declined your application"锛夈€備箣鍓嶅彴璐﹂噷杩炵敵璇烽兘娌¤锛岃繖娆¤ˉ璁板叆鍐岋紙`verify_status: declined`锛夈€?- 鏃犳柊鎵瑰噯 鈫?**affiliate_url 涓€鏉℃病鏂板**锛岀珯鐐归浂瀹炶川鍙樺寲锛涙帴绾夸粛鏄?**1/12**銆?- 閭€璇风=0锛屾病鏈夊緟鎺ュ彈鐨勮鍒掗個璇枫€?
+## 閽辩殑鍙ｅ緞
+System.Management.Automation.RemoteException
+- 浣ｉ噾浠?**$0**銆備絾 **Murf 鍚庡彴棣栬鐐瑰嚮锛氳繎 90 澶?2 娆?*锛?2-03 鏄?1 娆★級锛? 娉ㄥ唽銆傚凡鍦?`earnings.csv` 璁颁簡杩欒蹇収銆?
+## Git锛氫袱涓潙锛岄兘澶勭悊鎺変簡
+System.Management.Automation.RemoteException
+1. **CI 浠婂ぉ鐪熻窇鎴愪簡**锛坄634a8c5`锛?2-04 10:27 鑷姩鏋勫缓锛夆€斺€擠-134"0/2 浠庢病璺戣繃"浣滃簾銆?2. 鎴戦噸璺戠敓鎴愬櫒鍚?`site\` 鍑虹幇 13 涓枃浠跺彉鍔紝閫愯鏌ヨ繃锛?*鍏ㄦ槸鍋囩炕鍔?*鈥斺€旀瀯寤烘棩鏈熻鍒?+ 涓変釜 `?v=` 璧勬簮鍝堝笇鍜?CI 鐗堝涓嶄笂锛圕I 鐢?UTC/LF锛屾湰鏈哄寳浜椂闂?CRLF锛夈€傛墍浠?**`site` 淇濇寔 CI 鐗堝師鏍疯繕鍘燂紝鍙彁浜や簡鏁版嵁鏂囦欢**銆傝繖灏辨槸鐭ヨ瘑搴?**D-159/D-160** 鏂拌鐨勬潯鐩細CI 鍜屾湰鍦颁骇鐗╀簰鍒囧繀鏁寸珯缈诲姩锛屾牴淇紙鏃ユ湡鍙栨暟鎹淳鐢熴€佸搱甯屾寜褰掍竴瀛楄妭绠楋級寤鸿涓嬭疆娲剧粰缃戦〉绔€?
+鎻愪氦鍐呭锛堝彧 add 鑷繁鏀圭殑 4 涓枃浠讹級锛歚data/products.yaml`锛堝洖濉?7 澶勶紝瀹氱偣鎻掑叆鏈噸鎺掞級銆乣earnings.csv`锛? 琛岋級銆乣logs/鑱旂洘澶嶆煡杩愯鏃ュ織.txt`锛圫TART鈫扙ND锛夈€乣logs/鐢熸垚鏃ュ織.txt`锛堜笌 CI 琛屾寜鏃堕棿鍚堝苟锛夈€傚洓閬撻椄闂ㄥ叏缁裤€?
+## 娌″姩鐨?/ 绛変綘鐨?
+- **SurveyMonkey**锛氫綘涓婂崍宸叉媿鏉?鎺?锛圖-157锛夛紝浣嗘垜鐪嬪埌 11:1x 閭ｄ釜浼氳瘽**姝ｅ湪鍋?*锛堟爲閲屽垰鍐掑嚭瀹冪殑涓や釜鏈窡韪枃浠讹級鈥斺€旀垜娌￠噸澶嶆墽琛岋紝閬垮厤涓よ竟鍚屾椂鐐广€?- 鍌 0 鏉★細ElevenLabs 鏄ㄥぉ鍒氬偓杩囷紱Impact 鍥涘绛夊洖鎵у嵆鍙紝鎸?涓€澶╀竴瀹?鐨勮鐭╀篃娌℃湁鍙柊浜ょ殑銆?tokens used
+297,274
+push 鎴愬姛锛坄5748c0c` 宸蹭笂 GitHub锛夈€備笅闈㈡槸杩欐鐨勫畬鏁翠氦浠ｃ€?
+---
+
+## 鍏堣涓€鍙ワ細浣犵殑娲惧崟娑堟伅涓枃鍏ㄤ涪浜?
+姣忎釜姹夊瓧閮藉彉鎴?`?`锛屾垜鍙兘鎸?缁撴瀯 + 鏄ㄥぉ 12-03 鐨勪氦鎺?鎵ц銆傛垜鐞嗚В鐨勪换鍔?= **姣忔棩鑱旂洘澶嶆煡锛? 鏉★級鈫?鏈夋壒鍑嗗氨濉?affiliate_url 鈫?璺戦椄闂?鈫?鎻愪氦鎺ㄩ€?鈫?璁版棩蹇?*銆傝鏄綘鍘熸枃閲岃繕鏈夊埆鐨勮姹傦紙灏ゅ叾绗?3 鑺傚姞绮楅偅鍙ユ病鐚滃锛夛紝楹荤儲閲嶅彂涓€娆￠偅鏉°€?
+## 澶嶆煡缁撴灉锛? 鏉″叏璇诲埌锛屾棤鏂版壒鍑?
+| 鍝佺墝 | 骞冲彴 | 鐘舵€?| 渚濇嵁 |
+|---|---|---|---|
+| Murf | PartnerStack | 鉁?宸叉壒鍑嗭紝鎺ョ嚎涓€鑷?| /home 宸插惎鐢紱Links 榛樿閾炬帴浠?宸叉帴绾?|
+| ElevenLabs | PartnerStack | 鈴?寰呭 | /home 浠?鐢宠寰呭鐞?锛涙秷鎭粛鍙湁 12-02 AI 瀹㈡湇鑷姩鍥炲锛屾棤浜哄伐 |
+| PixVerse | Impact | 鈴?寰呭 | 閫氱煡涓績浠?30 Nov 鍥炴墽 |
+| Hailuo | Impact | 鈴?寰呭 | 浠?1 Dec "has been received" |
+| Kling | Impact | 鈴?寰呭 | 浠?2 Dec "reviewed shortly" |
+| Colossyan | Impact | 鈴?寰呭 | 浠?30 Nov 鍥炴墽 |
+
+- **鏄ㄥぉ鍗′綘鐨?Cloudflare 鐪熶汉楠岃瘉锛氫粖澶╂病鍑虹幇**锛孖mpact 鐩存帴杩涘幓浜嗭紝涓嶇敤浣犵偣銆?- **鏂板彂鐜帮細CapCut 鍦?12-03 琚?Impact 鎷掍簡**锛?declined your application"锛夈€備箣鍓嶅彴璐﹂噷杩炵敵璇烽兘娌¤锛岃繖娆¤ˉ璁板叆鍐岋紙`verify_status: declined`锛夈€?- 鏃犳柊鎵瑰噯 鈫?**affiliate_url 涓€鏉℃病鏂板**锛岀珯鐐归浂瀹炶川鍙樺寲锛涙帴绾夸粛鏄?**1/12**銆?- 閭€璇风=0锛屾病鏈夊緟鎺ュ彈鐨勮鍒掗個璇枫€?
+## 閽辩殑鍙ｅ緞
+
+- 浣ｉ噾浠?**$0**銆備絾 **Murf 鍚庡彴棣栬鐐瑰嚮锛氳繎 90 澶?2 娆?*锛?2-03 鏄?1 娆★級锛? 娉ㄥ唽銆傚凡鍦?`earnings.csv` 璁颁簡杩欒蹇収銆?
+## Git锛氫袱涓潙锛岄兘澶勭悊鎺変簡
+
+1. **CI 浠婂ぉ鐪熻窇鎴愪簡**锛坄634a8c5`锛?2-04 10:27 鑷姩鏋勫缓锛夆€斺€擠-134"0/2 浠庢病璺戣繃"浣滃簾銆?2. 鎴戦噸璺戠敓鎴愬櫒鍚?`site\` 鍑虹幇 13 涓枃浠跺彉鍔紝閫愯鏌ヨ繃锛?*鍏ㄦ槸鍋囩炕鍔?*鈥斺€旀瀯寤烘棩鏈熻鍒?+ 涓変釜 `?v=` 璧勬簮鍝堝笇鍜?CI 鐗堝涓嶄笂锛圕I 鐢?UTC/LF锛屾湰鏈哄寳浜椂闂?CRLF锛夈€傛墍浠?**`site` 淇濇寔 CI 鐗堝師鏍疯繕鍘燂紝鍙彁浜や簡鏁版嵁鏂囦欢**銆傝繖灏辨槸鐭ヨ瘑搴?**D-159/D-160** 鏂拌鐨勬潯鐩細CI 鍜屾湰鍦颁骇鐗╀簰鍒囧繀鏁寸珯缈诲姩锛屾牴淇紙鏃ユ湡鍙栨暟鎹淳鐢熴€佸搱甯屾寜褰掍竴瀛楄妭绠楋級寤鸿涓嬭疆娲剧粰缃戦〉绔€?
+鎻愪氦鍐呭锛堝彧 add 鑷繁鏀圭殑 4 涓枃浠讹級锛歚data/products.yaml`锛堝洖濉?7 澶勶紝瀹氱偣鎻掑叆鏈噸鎺掞級銆乣earnings.csv`锛? 琛岋級銆乣logs/鑱旂洘澶嶆煡杩愯鏃ュ織.txt`锛圫TART鈫扙ND锛夈€乣logs/鐢熸垚鏃ュ織.txt`锛堜笌 CI 琛屾寜鏃堕棿鍚堝苟锛夈€傚洓閬撻椄闂ㄥ叏缁裤€?
+## 娌″姩鐨?/ 绛変綘鐨?
+- **SurveyMonkey**锛氫綘涓婂崍宸叉媿鏉?鎺?锛圖-157锛夛紝浣嗘垜鐪嬪埌 11:1x 閭ｄ釜浼氳瘽**姝ｅ湪鍋?*锛堟爲閲屽垰鍐掑嚭瀹冪殑涓や釜鏈窡韪枃浠讹級鈥斺€旀垜娌￠噸澶嶆墽琛岋紝閬垮厤涓よ竟鍚屾椂鐐广€?- 鍌 0 鏉★細ElevenLabs 鏄ㄥぉ鍒氬偓杩囷紱Impact 鍥涘绛夊洖鎵у嵆鍙紝鎸?涓€澶╀竴瀹?鐨勮鐭╀篃娌℃湁鍙柊浜ょ殑銆?
+[2026-12-04 11:27] END exit=0
