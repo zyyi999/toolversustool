@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-01, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-04, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -35,6 +35,9 @@ candidates:
   - keyword: "kling ai pricing"
     intent: "pricing"
     source: google-suggest
+  - keyword: "kling ai reviews"
+    intent: "review"
+    source: google-suggest
   - keyword: "reelshort reviews"
     intent: "review"
     source: google-suggest
@@ -50,16 +53,10 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free unlimited"
-    intent: "free"
-    source: google-suggest
-  - keyword: "ai video generator free no restrictions"
+  - keyword: "hailuo ai video generator free"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
-    intent: "free"
-    source: google-suggest
-  - keyword: "capcut ai video generator free"
     intent: "free"
     source: google-suggest
   - keyword: "reelshorts for free"
@@ -82,6 +79,3 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Show HN: Velorn – Open-source video editor with AI generation built in"
-  - "Show HN: Velorn – Open-source video editor with AI generation built in"
-  - "Show HN: Pages CMS 3.0 – Your repository is a CMS"
