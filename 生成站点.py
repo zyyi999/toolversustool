@@ -432,23 +432,74 @@ def affiliate_block(p, cfg):
                short(p, "paid_from"), href, p["name"]))
 
 
+# FAQ 也按品类组走。以前四条里三条是视频腔: 语音工具没有"水印"也不产出 clips,
+# 看剧平台既不是 credit 也不是"商用这些片段", 而"cinematic"那套说法对听书 App
+# 完全不成立。分组: video(生成/剪辑类) / voice(语音类) / drama(看剧类)。
+FAQ_GROUPS = {
+    "ai_video": "video", "ai_avatar_video": "video", "editor": "video",
+    "ai_voice": "voice", "short_drama": "drama",
+}
+
+
 def build_faq(topic, products, seed):
+    u"""问答按品类组取, 日期从 fetched_at 算, 不写死。
+
+    最后一问(作者是否拿钱)全站共用: 它讲的是我们的做法, 与被测品类无关。
+    """
     first = products[0]["name"]
-    faq = [
-        ("Is %s free to use?" % first,
-         "There is a free tier on %s, but it is credit-limited. Check the licence terms before publishing commercial work; "
-         "Treat the free tier as a trial." % first),
-        ("Can I use these clips commercially?",
-         "Not on a free account in most cases. Watermark and licence terms both bite. "
-         "Check the current plan page before you sell anything made with it - these terms move."),
-        ("Which one should a beginner start with?",
-         "Whichever matches the look you keep failing to get. A tool that nails a style you do not want is still the wrong tool."),
-        ("Do the authors get paid for recommending one?",
-         "Every spec on this page is taken from the vendor's own published pages, and the date at the top shows when that check last happened. We only describe hands-on use for a tool that has actually been run here. If affiliate tracking is switched on for a product, the button under that product is a tracked link; the ranking is not for sale either way."),
-    ]
-    return faq
+    pair = natjoin([p["name"] for p in products]) if len(products) > 1 else first
+    checked = checked_span(products)[1]
+    group = FAQ_GROUPS.get(products[0].get("category"), "video")
 
+    if group == "voice":
+        qa = [
+            ("Is %s free to use?" % first,
+             "%s has a free tier, but it is metered by characters or by voice minutes rather than by "
+             "clips. Treat it as a trial: the question that decides your month is how much you can "
+             "generate, not how good the first sample sounds." % first),
+            ("Can I use the audio commercially?",
+             "That depends on the plan, not on the voice. Some tiers include a commercial licence from "
+             "the cheapest paid plan upward; others require attribution on the free tier. Where the "
+             "check could not confirm it, the table above shows a dash instead of a guess."),
+            ("Which one should a beginner start with?",
+             "The one whose default voices you can accept without rewriting the script. More controls "
+             "is not the same as easier - it is usually more to learn before the first usable file."),
+        ]
+    elif group == "drama":
+        qa = [
+            ("Is %s free to watch?" % first,
+             "The first episodes are free and the rest sit behind coins or a subscription. The real "
+             "cost only becomes visible inside the app, which is why this page does not quote a coin "
+             "price: we have not run them on a paid account, and we do not repeat numbers we could "
+             "not read off a vendor page."),
+            ("Can I re-use episodes in my own posts?",
+             "%s publish no re-use licence terms on their own sites - the table above marks that row "
+             "as unconfirmed instead of guessing one. If you plan to cut clips for promotion, get the "
+             "answer in writing from the programme before you post, not from a blog about it." % pair),
+            ("Which one should a beginner start with?",
+             "Neither, if you are here to earn money. Start with whichever one tells you what a creator "
+             "gets paid - on this pair neither does, so treat any percentage you read elsewhere as "
+             "unconfirmed until the company itself says it."),
+        ]
+    else:
+        qa = [
+            ("Is %s free to use?" % first,
+             "There is a free tier on %s, but it is metered: credits run out and the export usually "
+             "carries a logo. Treat the free tier as a trial, not a plan." % first),
+            ("Can I use these clips commercially?",
+             "Not on a free account in most cases. Watermark and licence terms both bite. Check the "
+             "current plan page before you sell anything made with it - these terms move."),
+            ("Which one should a beginner start with?",
+             "Whichever matches the look you keep failing to get. A tool that nails a style you do not "
+             "want is still the wrong tool."),
+        ]
 
+    qa.append(("Do the authors get paid for recommending one?",
+               "Every spec on this page is taken from the vendor's own published pages, and the date at "
+               "the top shows when that check last happened. We only describe hands-on use for a tool "
+               "that has actually been run here. If affiliate tracking is switched on for a product, "
+               "the button under that product is a tracked link; the ranking is not for sale either way."))
+    return qa
 def evidence(products, cfg, today):
     u"""页面证据类型与事实年龄。
 
@@ -868,6 +919,11 @@ def site_fingerprint():
     for f in SITE.rglob("*"):
         if f.is_file():
             b = f.read_bytes()
+            # 仓库里 *.html 是 eol=lf, 但 Windows 上写出来是 CRLF。归一后再算,
+            # 否则每次本地重生成都会把行尾翻转当成"产物变了", 日志跟着说谎
+            # (2026-12-04 实测: 报"产物变动 9 个文件", 而 git numstat 显示内容零差异)。
+            if f.suffix.lower() in TEXT_EXT:
+                b = b.replace(b"\r\n", b"\n")
             out[f.relative_to(SITE).as_posix()] = "%d:%s" % (len(b), hashlib.sha256(b).hexdigest()[:12])
     return out
 
@@ -915,7 +971,7 @@ def main():
                   contact=contact_email, checked=fmt_date(today), checked_short=fmt_date(today, short=True),
                   stale_limit=int(cfg.get("facts_stale_days") or 90),
                   counts={"posts": len(topics), "run": len([p for p in prods.values() if p.get("run")])})
-    (SITE / "about.html").write_text(apply_versions(_about, _ver), encoding="utf-8")
+    (SITE / "about.html").write_text(apply_versions(_about, _ver), encoding="utf-8", newline="\n")
 
     # 404 页归生成器所有（T-005）。之前它是手放进去的静态文件，
     # 一旦哪天重生成被人当垃圾清了，Pages 就会退回 SPA 兜底，全站又变 soft 404
@@ -927,7 +983,7 @@ def main():
                           checked=fmt_date(today), checked_short=fmt_date(today, short=True),
                           counts={"posts": len(topics),
                                   "run": len([p for p in prods.values() if p.get("run")])})
-    (SITE / "404.html").write_text(apply_versions(_notfound, _ver), encoding="utf-8")
+    (SITE / "404.html").write_text(apply_versions(_notfound, _ver), encoding="utf-8", newline="\n")
 
     made, entries = [], []
     for t in topics:
@@ -972,7 +1028,7 @@ def main():
                          evidence_label=ev_label, stale_days=ev_stale, stale_limit=ev_limit)
         d = SITE / slug
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(apply_versions(html, _ver), encoding="utf-8")
+        (d / "index.html").write_text(apply_versions(html, _ver), encoding="utf-8", newline="\n")
         made.append((slug, word_count(html)))
         entries.append({"title": t["title"], "url": "/%s/" % slug, "date": today.isoformat(),
                         "desc": desc})
@@ -1016,7 +1072,7 @@ def main():
         gd = SITE / "go" / pid
         gd.mkdir(parents=True, exist_ok=True)
         (gd / "index.html").write_text(apply_versions(build_go_page(p, outbound), _ver),
-                                       encoding="utf-8")
+                                       encoding="utf-8", newline="\n")
         go_made.append(pid)
     if go_made:
         print("   [跳转层] /go/ 已生成: %s" % ", ".join(go_made))
@@ -1060,7 +1116,7 @@ def main():
                           diagram=build_diagram(hero),
                           checked=fmt_date(today), checked_short=fmt_date(today, short=True),
                           counts={"posts": len(topics), "run": len(hero)})
-    (SITE / "index.html").write_text(apply_versions(idx_html, _ver), encoding="utf-8")
+    (SITE / "index.html").write_text(apply_versions(idx_html, _ver), encoding="utf-8", newline="\n")
 
     # Cloudflare Pages 读站根的 _headers。带版本号的资源可以放心 immutable;
     # HTML 必须每次回源, 否则版式改动要等缓存过期才生效。
