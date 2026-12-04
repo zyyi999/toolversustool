@@ -182,3 +182,36 @@ System.Management.Automation.RemoteException
 - **鍙拌处**锛歱roducts.yaml 瀹氱偣鍥炲～ 2 澶勶紱鏃ュ織宸茶拷鍔?- **闂搁棬**锛氬洓閬撳叏缁匡紱绔欑偣浜х墿鏃犲彉鍖?- **鎺ㄩ€?*锛歚37169c5` 宸蹭笂 GitHub 鉁?
 绛変綘涓や欢浜嬶細**鈶?鍘?DSphere 绐楀彛鐐?Impact 閭ｄ釜銆岃楠岃瘉鎮ㄦ槸鐪熶汉銆?*锛堢偣瀹屽彨鎴戯紝鎴戠珛鍒婚噸璇?PixVerse/Colossyan/Hailuo/Kling 鐨勯€氱煡涓績锛夛紱**鈶?瑕佷笉瑕佹帴鍙?SurveyMonkey 鐨勮鍒掗個璇?*锛?0% 浣ｉ噾涓婇檺锛屽姞鍏ョ畻鏂扮敵璇凤紝鎴戞病鎿呭姩锛夈€?
 [2026-12-03 11:20] END exit=0
+[2026-12-04 11:15] START
+12-04 11:20 联盟复查（对话端手动跑，非定时）
+## 6+1 条申请现状
+| 品牌 | 平台 | 状态 | 依据 |
+|---|---|---|---|
+| Murf | PartnerStack | ✅ 已批准+已接线 | 12-04 11:20 /home 已启用；近90天 点击2/注册0/收入$0（较 12-03 +1 次点击）；/murfai/messages 无新消息；默认链接 get.murf.ai/9py8hi1r0y6e 与接线一致 |
+| ElevenLabs | PartnerStack | ⏳ 申请待处理 | /home 仍=申请待处理+「请阅读计划的服务条款」；消息线程无新回复（仍只有 12-02 AI 客服自动回复，非人工） |
+| PixVerse | Impact | ⏳ 待审 | 通知中心仍为 30 Nov「Thank you for applying to be a partner of MOTIVAI PRIVATE LIMITED…」，无新回执；本次登录态正常，未被 Cloudflare 挡 |
+| Hailuo | Impact | ⏳ 待审 | 通知中心仍为 1 Dec「Your application to join Hailuo AI has been received」 |
+| Kling | Impact | ⏳ 待审 | 通知中心仍为 2 Dec「applying to be a partner of Lohas Games Pte. Ltd.… reviewed shortly」 |
+| Colossyan | Impact | ⏳ 待审 | 通知中心仍为 30 Nov「Thank you for applying to be a partner of Colossyan」 |
+| CapCut | Impact | ❌ 已拒（新） | 3 Dec 通知「CapCut Affiliate Program declined your application.」；原申请提交时间此前未入台账，已补记 declined |
+
+## 结论与动作
+- 无新批准 → affiliate_url 无新增，站点内容不变；已接线仍 1/12。
+- products.yaml 定点回填 7 处（6 条复查记录 + capcut 拒绝/插入 applied_at），yaml 未整体重排。
+- earnings.csv 记 1 行状态快照：Murf 首次出现 2 次点击（$0 佣金，未发生转化）。
+- PartnerStack 顶栏 邀请=0，无待接受邀请；SurveyMonkey 计划入口仍在（加入=新申请，仍未擅动，等用户点头）。
+- 催审：0 条。Impact 四家按平台节奏继续等；ElevenLabs 昨日已催不连催。
+- 闸门：见下方四连跑结果。
+## 四闸门 12-04 11:2x
+- 联盟链接测试：全部通过（接线仍 Murf 1/12）
+- 生成站点：exit0，但 site 产物差异=构建日期翻新（13 文件 ±36 行，零内容）→ git checkout -- site 还原，不推（D-159②）
+- 合规检查：通过（13 页）
+- 设计检查：通过（13 页 FAIL 0 STYLE 0）
+- 台账动作：products.yaml 定点回填 7 处（6 条复查 + CapCut 拒绝入册），未整体重排；earnings.csv 记 1 行点击快照
+- 移交：datePublished/Checked 应改由数据日期派生（网页端辖区）；SurveyMonkey 加入归 11:1x 会话线（D-157），本线未执行
+## push 前复核（rebase 到 CI 之后）
+- 今天 CI 真跑了一次：634a8c5「build: 2026-12-04 自动生成」（UTC 02:27=北京 10:27，动 site 15 文件+选题候选）。D-134「0/2 没跑过」要记一笔：它跑成了。
+- 本地重跑 vs CI 产物：差异=日期（CI 按 UTC 标 3 Dec）+ **favicon/site.css/site.js 的 ?v= 内容哈希全不同**（疑换行符 CRLF/LF 参与哈希）→ CI 与本地产物永不一致，互相重跑必整站翻动（D-160）。
+- 处置：site 保持 CI 版，本地重跑产物 checkout 还原，本次只推数据文件。
+- 生成日志冲突已合（CI 行 + 本地行并存）。
+[2026-12-04 11:35] END exit=0
