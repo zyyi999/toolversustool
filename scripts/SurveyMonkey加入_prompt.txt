@@ -1,4 +1,7 @@
-任务：加入 SurveyMonkey 计划（用户 12-04 已批准，D-157；真实条款见 D-158：up to 20% / up to $300 per qualified lead）。
+任务：加入 SurveyMonkey 计划（用户 12-04 已批准，D-157；条款 D-158：up to 20% / up to $300 per qualified lead）。
+第二轮（D-162）：上一轮卡在 LinkedIn 必填（D-161）。现在用户已有真实 LinkedIn 档案：
+https://www.linkedin.com/in/yipeng-zhang-55a296454/
+（实名 Zhang Yipeng / 太原理工大学 / 山西 / 头衔 Publisher of Tool Versus Tool / 英文简介已填）。此链接可原样填入申请表。
 
 步骤：
 1. 在 DSphere 浏览器打开 https://partner.partnerstack.com/home，等 SPA 渲染约 5 秒再读。
@@ -9,3 +12,5 @@
 
 硬性禁止：改 site/、templates/、生成站点.py、products.yaml、topics.yaml；禁止 git add/commit/push；禁止加入 SurveyMonkey 以外的任何计划；禁止对外发送任何消息。
 报告文件是唯一交付物。
+
+第二轮补充：申请表其余必填按真实内容填（country=China；company website=https://toolversustool.com；audience 描述=独立站英文读者、AI 视频/语音工具对比、Google/Bing 自然流量为主；partnership type/推广方式/支持需求/产品熟悉度按表单选项如实勾）；Cloudflare 人机验证若挡住，停下写报告说明需要用户点勾，不要绕。

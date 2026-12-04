@@ -62,3 +62,76 @@ C. 搁置。注意 D-76/D-77 的「赚到第一笔佣金解锁市场」对本卡
 【待网页端/知识库同步（本任务不改其他文件，仅在此登记）】
 - D-158 修正半句：占位页判读见上文第 1 条（「接/不接」决定本身不受影响）。
 - 建议新增条目：SurveyMonkey 加入被 LinkedIn 必填卡死（品牌表+网络表双路实测 12-04），出路=先有真实 LinkedIn。
+
+================================
+第二轮补充（2026-12-04 12:55~13:05 北京实测，DSphere 浏览器）
+依据：D-162（用户已建真实 LinkedIn 档案）
+================================
+
+【结论】差一步即成——申请表全部必填项已填完并通过表单校验（提交按钮已解锁），
+但 Cloudflare「请验证您是真人」点勾后返回**验证失败**，按用户指令停止：
+未重试、未绕过、未提交。申请未提交、未加入、referral 链接未获得。
+
+【用户只需做一步】
+回到 DSphere 里那个已打开的标签页
+（https://dash.partnerstack.com/application?company=surveymonkey，表单内容仍在、未丢失），
+手动点 Cloudflare 勾选框；验证通过后直接点「提交申请」。
+
+【登录态核实（本轮实测）】
+dash.partnerstack.com/home：顶栏「欢迎，yipeng！」；计划表 = Murf AI（已启用，点击2）
++ Eleven Labs Inc.（申请待处理）——与第一轮 139 账户完全一致，登录态正确。
+申请表预填：First name=yipeng / Last name=zhang / Email=*******5960@139.com（均 disabled 锁死），
+身份直接证实。partner.partnerstack.com/home 仍为裸域壳页（第一轮判读成立，未再走该入口）。
+SurveyMonkey 未出现在计划列表/横幅（横幅是 Emergent Labs，未动）。
+
+【本轮已填入表单的全部内容（原文）】
+- Business name: Tool Versus Tool（账户预填，未改）
+- Country: China
+- Company website: https://toolversustool.com
+- Audience 描述: Readers of my independent English-language website Tool Versus Tool
+  (toolversustool.com), which compares AI video and voice tools side by side. Traffic comes
+  mainly from organic search on Google and Bing. Audience: English-speaking creators, students,
+  marketers and small-business owners researching online tools before buying. The site is new
+  and growing, so visitor volume is currently modest but real and search-driven.
+- 流量渠道清单: Website: https://toolversustool.com (primary traffic source).
+  LinkedIn: https://www.linkedin.com/in/yipeng-zhang-55a296454/
+- LinkedIn URL: https://www.linkedin.com/in/yipeng-zhang-55a296454/
+- Partnership type（下拉四选：Yes-直接提交线索 / No-仅联盟链接导流 / Both）:
+  选了 "No — I will only drive traffic via my affiliate link"（与项目实际一致，本站只挂链接导流）
+- 推广方式: Publish detailed English comparison and review articles (e.g. SurveyMonkey vs
+  Typeform vs Google Forms, best survey tools for small business) on toolversustool.com, with
+  referral links placed inside honest, evidence-based comparisons and roundups. Traffic is
+  driven mainly by Google/Bing organic search. No paid, fake or incentivized clicks; all
+  traffic is genuine readers.
+- 支持需求: Reliable affiliate creatives and tracking links, clear commission terms and payout
+  schedule, product documentation or training materials so my reviews stay accurate, and a
+  contact channel for attribution or tracking questions.
+- 产品熟悉度（守"不虚称实测"红线，未写 hands-on）: I research the tools I write about. I have
+  studied SurveyMonkey's public product pages, pricing and feature set while preparing English
+  comparison content against Typeform and Google Forms, and I understand its survey, form and
+  audience products. I have not yet completed a paid hands-on trial, so my articles will state
+  verifiable facts with sources rather than claim untested experience.
+- 三个确认框全部勾选（与事实相符）：
+  1) "Please confirm you have read and agreed to SurveyMonkey's affiliate program terms and
+     conditions: https://prod.smassets.net/assets/content/sm/SurveyMonkey-Affil…"
+  2) "REMINDER: It is completely forbidden for our affiliates to bid on SurveyMonkey brand
+     keywords, including negatives. Please confirm:" —— 本站不做 SEM 投放，属实
+  3) "REMINDER: Any instance of Ad impersonation on search engines will result in immediate
+     exclusion. Please confirm." —— 同上，属实
+
+【卡点详情】
+Turnstile 组件（iframe）点「请验证您是真人」勾选框一次，等待约 10 秒后组件返回
+「验证失败」（附「故障排除」链接）。自动端不重试、不绕。此为 DSphere 浏览器环境
+被 Cloudflare 风控判定，真人手动点通常可过；若手动也失败，考虑换网络出口再点。
+
+【佣金条款】本轮申请表页头与第一轮实抓一致（up to 20% commission on every closed deal /
+up to $300 per qualified lead，ToS 两个 PDF 链接见第一轮记录），未发现变化，不重复抄录。
+
+【页面状态一句话】
+dash 正确 139 账户登录、SurveyMonkey 申请表 11 项必填全部填完校验通过、提交按钮已解锁，
+唯 Cloudflare 自动点勾返回"验证失败"，停在提交前一步。
+
+【合规确认（本轮）】
+- 未提交申请（点勾失败即停）；未加入任何计划；未点 Emergent 横幅等其它入口
+- 未发送任何对外消息；未改 site/、templates/、生成站点.py、products.yaml、topics.yaml；零 git 操作
+- 唯一写入 = 本文件
