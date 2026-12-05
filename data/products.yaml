@@ -10,9 +10,10 @@ products:
     site: https://pixverse.ai
     affiliate: https://pixverse.ai/en/affiliate
     affiliate_terms: "30% recurring commission, 12 months, 90-day cookie, no cap"
-    applied_at: "2026-11-30T16:36 提交（Impact）；12-04 16:33 通知中心「PixVerse Affiliate accepted your proposed contract terms」= 已批准（Impact 首家，市场门随之解锁 D-180）；待办：明日取追踪链接接 affiliate_url + 向 Sylvia 要 25% 促销码"
+    applied_at: "2026-11-30T16:36 提交（Impact）；12-04 16:33 通知中心「PixVerse Affiliate accepted your proposed contract terms」= 已批准（Impact 首家，市场门随之解锁 D-180）；12-05 11:22 后台链接生成器取默认追踪链接 motivaiprivatelimited.sjv.io/7Xzojy，浏览器实测 302 落到 pixverse.ai 且带 im_ref=0jJzNdSxDxyZUBcWXd2RU3qxUkrRvk1UVXBCSk0 与 irpid=8349742（本账号），已接 affiliate_url；同一 campaign 页核对条款=Online Sale 30%（月流水 USD17,000+ 升 35%）、末次点击归因、90 天点击窗口、订单锁定 27 天、12 行为/客户；待办：向 Sylvia 要 25% 观众折扣码（D-179）"
+    affiliate_url: "https://motivaiprivatelimited.sjv.io/7Xzojy"
     fetched_at: "2026-12-01"
-    verify_status: needs_signup
+    verify_status: rate_confirmed_in_dashboard
     facts:
       free_tier: "Measured 2026-12-01: signup grants 60 credits, then a 30-credit daily check-in. Credit price scales with resolution and length, not aspect ratio - 720P+audio 1s=10 / 5s=50, 540P 1s=8 / 5s=38 / 15s=113, 360P 1s=5 / 5s=25 / 15s=75. So the daily 30 buys one 360P 5s clip, or about 3s at 720P - it does not cover a 5s 720P generation"
       paid_from: "Starts around $9.99/month"

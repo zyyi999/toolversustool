@@ -276,3 +276,48 @@ push 鎴愬姛锛坄5748c0c` 宸蹭笂 GitHub锛夈€備笅闈㈡槸杩欐�
 ## 娌″姩鐨?/ 绛変綘鐨?
 - **SurveyMonkey**锛氫綘涓婂崍宸叉媿鏉?鎺?锛圖-157锛夛紝浣嗘垜鐪嬪埌 11:1x 閭ｄ釜浼氳瘽**姝ｅ湪鍋?*锛堟爲閲屽垰鍐掑嚭瀹冪殑涓や釜鏈窡韪枃浠讹級鈥斺€旀垜娌￠噸澶嶆墽琛岋紝閬垮厤涓よ竟鍚屾椂鐐广€?- 鍌 0 鏉★細ElevenLabs 鏄ㄥぉ鍒氬偓杩囷紱Impact 鍥涘绛夊洖鎵у嵆鍙紝鎸?涓€澶╀竴瀹?鐨勮鐭╀篃娌℃湁鍙柊浜ょ殑銆?
 [2026-12-04 11:27] END exit=0
+[2026-12-05 11:15] START
+
+## 复查结论（12-05，6 条全读到）
+
+| 品牌 | 平台 | 状态 | 依据（通知原文/时间点） |
+|---|---|---|---|
+| PixVerse | Impact | ✅ 已批准，**追踪链接已接** | 4 Dec 16:33「PixVerse Affiliate accepted your proposed contract terms」；12-05 后台链接生成器取链 |
+| Murf | PartnerStack | ✅ 已批准，接线一致 | /home 已启用；/murfai/messages 最新仍是 12-02 15:10 欢迎，无新人工回复；默认链接 get.murf.ai/9py8hi1r0y6e 未变 |
+| ElevenLabs | PartnerStack | ⏳ 待审 | /home 仍=申请待处理 +「请阅读计划的服务条款」；/elevenlabsinc/messages 无新回复（仍只有 12-02 AI 客服自动答复，非人工） |
+| Hailuo AI | Impact | ⏳ 待审 | 通知中心仍为 1 Dec「has been received」，无新回执 |
+| Kling AI | Impact | ⏳ 待审 | 通知中心仍为 2 Dec「will be reviewed shortly」，无新回执 |
+| Colossyan | Impact | ⏳ 待审 | 通知中心仍为 30 Nov「will be reviewed shortly」，无新回执 |
+| CapCut | Impact | ❌ 已拒 | 3 Dec「declined your application」 |
+
+- 登录态：Impact 与 PartnerStack 均已实测验证（Impact 停在 secure 首页且见账号 ZZhang Yipeng；PS state=signed-in），不是"应该是登录了"。
+- 邀请箱：Impact 邀请 0 / 还价 0 / 合同变更 0，已接收列表 No results found → 无待接受邀请。
+- Impact 今天（12-05）无新通知，最近一条仍是 4 Dec。
+- PartnerStack /home 推荐区出现 **Emergent Labs Inc**（20% revenue share/6 个月，emergent.sh），**不在 12 个产品台账内**，属 marketplace 推荐位而非邀请；是否申请等用户定。
+
+## 追踪链接验真（这次差点接错，记牢）
+
+- 后台链接生成器默认给的 **https://motivaiprivatelimited.sjv.io/7Xzojy 有效**：浏览器实测 302 落到 pixverse.ai，
+  落地 URL 带 im_ref=0jJzNdSxDxyZUBcWXd2RU3qxUkrRvk1UVXBCSk0、irpid=8349742（本账号）、utm_source=impact&utm_medium=affiliate，HTTP 200。
+- 我手填着陆页 https://pixverse.ai/ 后生成的 **QY74mA 是畸形链**：浏览器打开 documentStatus=404，
+  页面原文「The link you clicked on is malformed. Contact the editor of the originating page.」。原因＝未选「媒体财产」即取短码。
+  **教训：Impact 生成器给的短码必须浏览器实跑一遍再接线，光看输入框有值不算。**
+- 同页核对到 PixVerse 真实条款（比官方宣传页更权威）：Online Sale 30%，月流水 USD17,000+ 升 35%，
+  末次点击归因，90 天点击窗口，订单锁定 27 天 + Net 30/35，合同期限 12 行为/客户。
+  → verify_status 由 needs_signup 改为 rate_confirmed_in_dashboard。
+- 落地页会按访客 geo/浏览器语言本地化（本机实测落到 pixverse.ai/zh），英文访客到 /en，非我方可控，如实记录。
+
+## 钱的口径
+
+- 佣金仍 **$0**。Murf 近 90 天点击 4（+2）、注册 0、待处理 $0。已在 earnings.csv 记本次快照。
+
+## Git
+
+- 只 add 本次自己改的：data/products.yaml、earnings.csv、logs/联盟复查运行日志.txt，以及为接线必须上线的 site/ 产物。
+- 四道闸门：联盟链接测试.py 全通过 → 生成站点.py（9 篇/10452 词/联盟可追踪 2/12）→ 合规检查.py 通过（14 页）→ 设计检查.py 通过（FAIL 0/STYLE 0）。
+- 接线核对：文章页 CTA 由 https://pixverse.ai 改为 /go/pixverse/，rel="sponsored nofollow noopener" 保留；
+  /go/pixverse/ 为 noindex,nofollow + 0 秒 refresh + 带 rel 兜底链接 + 披露句。
+- 遗留隐患（未动，属网页端辖区）：本次整站重跑把 datePublished/dateModified 与「Checked」从 4 Dec 推到 5 Dec，
+  而产品事实实际仍是 12-01 核对（fetched_at 未变）。这是 D-159/D-160 已记的"构建日期顶掉核对日期"根因，需按数据派生修。
+
+[2026-12-05 11:30] END exit=0
