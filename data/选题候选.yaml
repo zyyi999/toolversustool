@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-04, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-05, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -59,6 +59,9 @@ candidates:
   - keyword: "kling ai free"
     intent: "free"
     source: google-suggest
+  - keyword: "capcut ai video generator free"
+    intent: "free"
+    source: google-suggest
   - keyword: "reelshorts for free"
     intent: "free"
     source: google-suggest
@@ -79,3 +82,8 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
+  - "Show HN: Tacit, silent speech headphones that work without calibration"
+  - "Edit Multiple Areas of an Image in a Single AI Generation [video]"
+  - "Show HN: AI tools that run in browser via WebGPU with no uploads"
+  - "Show HN: Tacit, silent speech headphones that work without calibration"
+  - "Show HN: Rent Raspberry Pi 5 and Intel N150 systems with AI accelerators hourly"
