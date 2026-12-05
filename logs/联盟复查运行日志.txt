@@ -321,3 +321,12 @@ push 鎴愬姛锛坄5748c0c` 宸蹭笂 GitHub锛夈€備笅闈㈡槸杩欐�
   而产品事实实际仍是 12-01 核对（fetched_at 未变）。这是 D-159/D-160 已记的"构建日期顶掉核对日期"根因，需按数据派生修。
 
 [2026-12-05 11:30] END exit=0
+
+## 补记（11:3x）线上已验证生效
+- push 凭据：`git ls-remote origin refs/heads/main` = d830a67（与本地 HEAD 一致）。
+  注：PowerShell 把 git 的 stderr 进度当异常显示成「Everything up-to-date」，不可据此判成败，要看 ls-remote。
+- 线上 https://toolversustool.com/go/pixverse/ = **200**，noindex,nofollow + 0 秒 refresh → motivaiprivatelimited.sjv.io/7Xzojy，兜底 a 带 rel="sponsored nofollow noopener"。
+- 线上文章页 PixVerse CTA 已由 https://pixverse.ai 改为 **/go/pixverse/**；Hailuo/Kling 仍是直链（未批准，符合预期，不假装已接）。
+- 账目核对：sitemap 10 个 url / site 内容目录 10 / html 页面 15 / go 跳转页 2（murf, pixverse）→ **联盟可追踪 2/12**，佣金仍 $0。
+- 催审发出 0 条（红线：从本人账号对外发消息需先给用户看内容拿点头）。
+- 新申请今日 0 家：D-181 已定 Speechify/Synthesia 表单顺延 12-06 早（浏览器额度＋一天一家 D-35＋D-163 教训）。
