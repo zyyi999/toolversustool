@@ -330,3 +330,39 @@ push 鎴愬姛锛坄5748c0c` 宸蹭笂 GitHub锛夈€備笅闈㈡槸杩欐�
 - 账目核对：sitemap 10 个 url / site 内容目录 10 / html 页面 15 / go 跳转页 2（murf, pixverse）→ **联盟可追踪 2/12**，佣金仍 $0。
 - 催审发出 0 条（红线：从本人账号对外发消息需先给用户看内容拿点头）。
 - 新申请今日 0 家：D-181 已定 Speechify/Synthesia 表单顺延 12-06 早（浏览器额度＋一天一家 D-35＋D-163 教训）。
+
+（12-05 会话把最终报告贴进本日志时被编码破坏：UTF-8 文本按 GBK 解码后二次写入，出现「椤哄紑」类乱码，且不可逆丢字节——63 行里仅 18 行可无损反解。已删除该损坏块，不再逐字保留。）
+（该轮结论没有丢：事实完整落在 decisions.md 的 D-182/D-183/D-184/D-185、products.yaml 各条 applied_at、earnings.csv 的 12-05 行。此处只留指针。）
+（新纪律：本项目写中文进日志一律用 C:\Anaconda3\python.exe 的 io.open(..., encoding='utf-8')，禁止 > 重定向与不带 -Encoding 的管道写入。）
+[2026-12-05 11:34] END exit=0
+[2026-12-06 12:00] START
+## 12-06 12:01~12:12 联盟复查（手动派单）
+
+### 复查结果（6 家）
+| 品牌 | 平台 | 今日状态 | 依据（读到就抄原文，没读到写 unknown） |
+|---|---|---|---|
+| PixVerse | Impact | 已批准（沿用 12-04 回执，今日后台未复核） | 12-04 16:33「accepted your proposed contract terms」；今日 CF 拦住，通知中心未读到 |
+| Murf | PartnerStack | 已批准，接线一致 | /home 状态列=已启用；/murfai/links 默认 home 链 = get.murf.ai/9py8hi1r0y6e 与站点已接线逐字一致 |
+| ElevenLabs | PartnerStack | 待审（无变化） | /home 仍=申请待处理 +「请阅读计划的服务条款」；线程最新仍是 12-02 13:12 AI 客服自动答复（非人工） |
+| Hailuo | Impact | unknown（今日未读到） | CF 挑战，通知中心未读到；上条实证=12-04 1 Dec「has been received」 |
+| Kling | Impact | unknown（今日未读到） | 同上；上条实证=12-04 读到 2 Dec「will be reviewed shortly」 |
+| Colossyan | Impact | unknown（今日未读到） | 同上；上条实证=12-04 读到 30 Nov「will be reviewed shortly」 |
+
+### 卡点（需你动手一次）
+Impact app.impact.com 403 + iframe 内「请验证您是真人」复选框（targetId 已定位）。按后台操作坑：程序化 set-checkbox 必被 Turnstile 识别拒绝，等 20~25 秒不会自动过，换节点也不解决（按出口 IP 信誉）。12:00 首访即拦、12:03 reload 仍在挑战页。
+→ 你在 DSphere 那个「请稍候…」标签里亲手点一次复选框，我立刻补读通知中心，把 Hailuo/Kling/Colossyan/PixVerse 四家的今日原文补齐。
+
+### 账目一致性核对（派单第 3 条）
+- logs\生成日志.txt 末行：2026-12-05T11:26:58 生成 9 篇 / 累计 10452 词 / 联盟链接已配置 2/12 —— 与 products.yaml 实填 affiliate_url 2 条（pixverse、murf）、site\go\ 仅 murf+pixverse 两个跳转页 **三者一致**
+- earnings.csv 最新行 12-05（Murf 点击 4）= 今日 PartnerStack /home 实测点击 4 → 无新增，一致
+- 佣金仍 $0；Murf 注册 0 / 收入 $0 / 待处理 $0 / 已支付 $0；顶栏 0 未读通知、邀请 0
+
+### 可推进的新发现（等你定，我没自作主张改）
+Murf 后台「Murf Pricing」与「text-to-speech」两条默认链接已从 12-03 的「正在生成中」变成可用码（pricing-lnpw5xbl6ee4 / text-to-speech-2e84yruw85nd）。现模型是每个产品一条 affiliate_url，要按页面类型分别接线得先让生成器支持分页面链接 = 版式/逻辑改动 → 建议派网页端，或你点头我出方案。
+
+### 今天没做的事（如实）
+- 没自点任何追踪链（D-183：验真一律 curl -sI 不带 -L，浏览器点开禁止）
+- 没发催审（红线：话术要先给你看拿点头）
+- 没交新申请：Impact 进不去；PartnerStack 侧 Speechify 仍卡 SurveyMonkey 必填 LinkedIn（D-167 系列未解），台账 applied_at 今日无变化
+
+[2026-12-06 12:12] END exit=0
