@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-05, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-06, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -47,10 +47,10 @@ candidates:
   - keyword: "ai video generator free"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free online"
+  - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free no sign up"
+  - keyword: "ai video generator from text free"
     intent: "free"
     source: google-suggest
   - keyword: "hailuo ai video generator free"
@@ -82,8 +82,5 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Show HN: Tacit, silent speech headphones that work without calibration"
-  - "Edit Multiple Areas of an Image in a Single AI Generation [video]"
+  - "Show HN: A universal CLI for image, video, and audio generation"
   - "Show HN: AI tools that run in browser via WebGPU with no uploads"
-  - "Show HN: Tacit, silent speech headphones that work without calibration"
-  - "Show HN: Rent Raspberry Pi 5 and Intel N150 systems with AI accelerators hourly"
