@@ -365,4 +365,23 @@ Murf 后台「Murf Pricing」与「text-to-speech」两条默认链接已从 12-
 - 没发催审（红线：话术要先给你看拿点头）
 - 没交新申请：Impact 进不去；PartnerStack 侧 Speechify 仍卡 SurveyMonkey 必填 LinkedIn（D-167 系列未解），台账 applied_at 今日无变化
 
-[2026-12-06 12:12] END exit=0
+### 今早第一件事：Sylvia 有没有回折扣码
+- **没有**。线程最后一条仍是我方 12-04 23:24 的回复，里面已写明「Our Impact ID is 8349742 — please send over the promo code and we'll put it front and center on both pages」，球在她那边，无需补发。
+- 她 12-04 20:12 那封（Sylvia<notifications@outreach.impact.com>）只是宣布三件事：① 「Your promo code now gives your audience 25% off」+ 原话「**If you already have a PixVerse promo code**, you can keep sharing it with the new discount」= 没有发新码，且暗示需先有码；② 媒体包已在 Impact 后台更新可直接下载；③ **Music Video 当前免费可用** = 现成的选题钩子（记下来给选题用）。
+- 复核我方回复里那句「we ran the same prompt through PixVerse, Hailuo and Kling and published the actual exported clips」：**有台账支撑**（三家 hands_on=2026-12-01、media_verified=true），不是虚称实测。
+- Impact「异常位置登录」提醒邮件仍是 12-05 11:13 那一封（东京节点），今日无新增 = 累计 1 次，未碰 D-186 的 3 次停手线。
+
+### 更正一处口径：今天 Impact 是两道墙，不只是 CF
+- ① DSphere 这个浏览器的 Impact 会话**未登录**：直连 app.impact.com/secure/member/home/mview.ihtml 直接落 login.user，authentication=sign-in-required；② 落到的页面又被 Cloudflare 拦住（403 + iframe 内「请验证您是真人」）。
+- 所以需要你做的是两步：在那个「请稍候…」标签里**点一次复选框**，然后**登录 Impact**。登录后大概率再产生一次「异常位置登录」邮件（累计第 2 次，仍在 3 次阈值内）。登好之后说一声，我立刻读通知中心把 Hailuo/Kling/Colossyan/PixVerse 四家的今日原文补齐。
+
+### 昨日「等你点头的 4 件事」承接（损坏块删掉后在此续账，避免丢项）
+1. **PixVerse 促销码文案**：码未到手（见上），D-185 已预授权——码一到即在两页 CTA 上方加 25% 折扣句并 push，不用再等一轮点头。
+2. **Emergent Labs**：你已点头"接"（D-185），但今日 PartnerStack 顶栏**邀请 0**，它仍只是首页推荐位；且 12 产品台账里还没有它的条目 = 需网页端先建条目才能接线。
+3. **催审**：今日仍发 0 条；要发我先把话术贴给你看。
+4. **datePublished/Checked 被整站重跑推日期的诚实问题**：今天我因此**没跑生成站点.py**（本轮无可追踪链接变化，跑它只会把日期推到 6 Dec 而事实仍是 12-01 核的）。根修在生成器取数逻辑=网页端辖区，建议本轮派过去。
+
+### 顺带一条新证据
+远端已存在 CI 提交 `4d26911`「build: 2026-12-05 自动生成」= D-134 记的「schedule 上线以来 0/2 按点触发」此后**至少跑成过一次**；但它只改 data\选题候选.yaml，未动 site\。CI 仍按备份看，不当主引擎。
+
+[2026-12-06 12:15] END exit=0
