@@ -125,17 +125,18 @@ def pull_statement(products):
     ran = len(run_items(products))
     word = WORD.get(n, str(n))
     if ran == n and all(p.get("category") == "ai_video" for p in products):
-        return ('<div class="pull"><p>Same prompt, same day, same free account.'
+        return ('<div class="pull"><p>Same prompt, same day, each on a free account.'
                 '<br><em>%s different films.</em></p></div>' % WORD.get(ran, str(ran)))
     if ran == n:
-        return ('<div class="pull"><p>Same brief, same day, same free account.'
+        return ('<div class="pull"><p>Same brief, same day, each on a free account.'
                 '<br><em>%s different results.</em></p></div>' % WORD.get(ran, str(ran)))
     if ran:
         lead = "We ran one of the %s named here." % word.lower() if ran == 1 else \
                ("We ran %d of the %s named here." % (ran, word.lower()))
         return ('<div class="pull"><p>%s<br><em>The rest is read off their own pages.'
                 '</em></p></div>' % lead)
-    which = "either one" if n == 2 else "any of these"
+    # 主语是 Nobody, 单数, 动词恒为 has; 只有代词随家数变。
+    which = {1: "it", 2: "either one"}.get(n, "any of these")
     return ('<div class="pull"><p>Nobody here has opened %s.'
             '<br><em>Everything below is read off their own pages, and dated.'
             '</em></p></div>' % which)
@@ -1020,6 +1021,8 @@ def main():
 
     # 但首页那枚 "We ran this" 讲的是"画面哪天跑的", 只能取有 run 数据那批的最旧日期,
     # 不能拿全台账最旧(ReelShort 的 11-29 是条款核验日, 不是跑画面的日子)。
+    # 首页的 masthead 日期与那枚章说的是同一件事(画面哪天跑的), 所以用同一个口径;
+    # 混用两个日期会让读者以为其中一个是过期的。站点级最旧日期留给 about/404 用。
     ck_run_full, ck_run_short = checked_span([p for p in prods.values() if p.get("run")])
     # about 页从内联字符串挪进模板: 之前正是那串拼接漏了 viewport, 手机端被截断
     ab = env.get_template("about.html")
@@ -1171,7 +1174,7 @@ def main():
                           hero_slug=hero_slug, hero_cta=hero_cta,
                           closing_cta=closing_cta,
                           diagram=build_diagram(hero),
-                          checked=ck_site_full, checked_short=ck_run_short,
+                          checked=ck_run_full, checked_short=ck_run_short,
                           counts={"posts": len(topics), "run": len(hero)})
     (SITE / "index.html").write_text(apply_versions(idx_html, _ver), encoding="utf-8", newline="\n")
 

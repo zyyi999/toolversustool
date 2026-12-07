@@ -164,14 +164,18 @@ def main():
         if not m:
             continue
         pull = m.group(1).lower()
-        claims_test = any(k in pull for k in ("same free account", "same prompt", "same brief"))
+        # 检测词跟着措辞走: 2026-12-07 把 "same free account" 改成
+        # "each on a free account"（三家积分 60/150/66，是三个厂商各自的账号，
+        # 不可能是同一个账号）。旧词留着是为了逮历史残留，新词加进来是为了这个闸门不瞎。
+        claims_test = any(k in pull for k in ("same free account", "each on a free account",
+                                              "same prompt", "same brief"))
         if not claims_test:
             continue
         by_id = {p["id"]: p for p in prods}
         its = [by_id[i] for i in t.get("products", []) if i in by_id]
         ran = [p for p in its if p.get("run")]
         if len(ran) != len(its):
-            weak.append("%s: pull 声称同一账号实测, 实际只有 %d/%d 真跑过" % (slug, len(ran), len(its)))
+            weak.append("%s: pull 声称同一 prompt/账号实测, 实际只有 %d/%d 真跑过" % (slug, len(ran), len(its)))
         for w, num in NUMWORD.items():
             if (w + " different") in pull and num != len(its):
                 weak.append("%s: pull 写 %s different, 本页实际 %d 家" % (slug, w, len(its)))
@@ -183,7 +187,7 @@ def main():
     #     没跑过的页面再说这种话就红。招牌页(3/3 真跑)允许。
     FILE_CLAIMS = ("came out of a file", "a file we made", "files we made",
                    "in a file explorer", "the render queue", "usually on clip two",
-                   "identical in a screenshot")
+                   "identical in a screenshot", "each on a free account")
     by_id2 = {p["id"]: p for p in prods}
     over = []
     for f in pages:
