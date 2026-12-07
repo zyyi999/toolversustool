@@ -10,7 +10,7 @@ products:
     site: https://pixverse.ai
     affiliate: https://pixverse.ai/en/affiliate
     affiliate_terms: "30% recurring commission, 12 months, 90-day cookie, no cap"
-    applied_at: "2026-11-30T16:36 提交（Impact）；12-04 16:33 通知中心「PixVerse Affiliate accepted your proposed contract terms」= 已批准（Impact 首家，市场门随之解锁 D-180）；12-05 11:22 后台链接生成器取默认追踪链接 motivaiprivatelimited.sjv.io/7Xzojy，浏览器实测 302 落到 pixverse.ai 且带 im_ref=0jJzNdSxDxyZUBcWXd2RU3qxUkrRvk1UVXBCSk0 与 irpid=8349742（本账号），已接 affiliate_url；同一 campaign 页核对条款=Online Sale 30%（月流水 USD17,000+ 升 35%）、末次点击归因、90 天点击窗口、订单锁定 27 天、12 行为/客户；待办：；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；接线链今日未复核（同因），但线上实测 toolversustool.com/go/pixverse/ =200、meta refresh 目标仍是 motivaiprivatelimited.sjv.io/7Xzojy、noindex + rel 完整；按 D-183 不再点开追踪链"
+    applied_at: "2026-11-30T16:36 提交（Impact）；12-04 16:33 通知中心「PixVerse Affiliate accepted your proposed contract terms」= 已批准（Impact 首家，市场门随之解锁 D-180）；12-05 11:22 后台链接生成器取默认追踪链接 motivaiprivatelimited.sjv.io/7Xzojy，浏览器实测 302 落到 pixverse.ai 且带 im_ref=0jJzNdSxDxyZUBcWXd2RU3qxUkrRvk1UVXBCSk0 与 irpid=8349742（本账号），已接 affiliate_url；同一 campaign 页核对条款=Online Sale 30%（月流水 USD17,000+ 升 35%）、末次点击归因、90 天点击窗口、订单锁定 27 天、12 行为/客户；待办：；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；接线链今日未复核（同因），但线上实测 toolversustool.com/go/pixverse/ =200、meta refresh 目标仍是 motivaiprivatelimited.sjv.io/7Xzojy、noindex + rel 完整；按 D-183 不再点开追踪链；12-07 11:3x Impact 本轮复查未能执行=unknown：本浏览器首访 app.impact.com/secure/member/home/mview.ihtml 即 403 + iframe 内 Turnstile「请验证您是真人」，等待 15s URL 仍停在 login.user，按 D-194 不再程序化勾选（必被拒）；接线链今日改为线上复测（curl 抓取，未点开追踪链）：toolversustool.com/go/pixverse/ =200、meta refresh 目标仍 motivaiprivatelimited.sjv.io/7Xzojy、noindex+rel 完整"
     affiliate_url: "https://motivaiprivatelimited.sjv.io/7Xzojy"
     fetched_at: "2026-12-01"
     verify_status: rate_confirmed_in_dashboard
@@ -56,7 +56,7 @@ products:
     site: https://hailuoai.video
     affiliate: https://hailuoai.video/affiliate
     affiliate_terms: "10-30% commission, tiered by volume"
-    applied_at: "2026-12-01T11:31  待审（Impact 通知：Your application to join Hailuo AI has been received）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）"
+    applied_at: "2026-12-01T11:31  待审（Impact 通知：Your application to join Hailuo AI has been received）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；12-07 11:3x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）"
     fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
@@ -103,7 +103,7 @@ products:
     # Kling 在 Impact 的品牌页 slug: Lohas-Games-Pte-Ltd.brand（2026-12-02 实测）
     affiliate: https://kling.ai/app/commission-share
     affiliate_terms: "Affiliate programme available; rates shown after signup"
-    applied_at: "2026-12-02T12:17  待审（Impact 通知：Thank you for applying to be a partner of Lohas Games Pte. Ltd.）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）"
+    applied_at: "2026-12-02T12:17  待审（Impact 通知：Thank you for applying to be a partner of Lohas Games Pte. Ltd.）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；12-07 11:3x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）"
     fetched_at: "2026-12-01"
     verify_status: needs_signup
     facts:
@@ -227,7 +227,7 @@ products:
     site: https://murf.ai
     affiliate: https://murf.ai/affiliate-program
     affiliate_terms: "20% recurring commission for up to 24 months; 90-day cookie; dashboard and payouts via PartnerStack (PayPal or Stripe)"
-    applied_at: "2026-11-30 PartnerStack 提交 待审；12-02 13:10 发站内催审；12-02 15:10 品牌回复 Welcome to the Murf AI partner program = 已批准。12-02 17:05 后台核对：/home 状态列=已启用；计划侧 绩效/链接/客户/资源 仍标 Disabled until you agree to terms of service，追踪链接取欢迎消息里的 get.murf.ai/9py8hi1r0y6e（Murf 出现在 3 篇已发布页）。12-03 11:20 复查：/murfai/links 已解锁（条款应已同意），默认链接 Murf AI home page=https://get.murf.ai/9py8hi1r0y6e 与已接线一致；Murf Pricing / text-to-speech 两条链接页面显示「正在生成中」，暂不采用；12-04 11:20 复查：/home 已启用，近90天 点击2/注册0/收入$0/待处理$0（点击较 12-03 的 1 次 +1）；/murfai/messages 无新消息；；12-06 12:04 复查：/home 已启用，近90天 点击4（与 12-04、12-05 持平，无新增）/注册0/收入$0/待处理$0/已支付$0，顶栏 0 未读通知、邀请 0；/murfai/messages 无品牌方新人工回复（最新一条 12-04 是「电子邮件营销活动」=PartnerStack 群发门户引导，非 Murf 人工）；/murfai/links 三条默认链接已全部出码：home=https://get.murf.ai/9py8hi1r0y6e（与已接线逐字一致）、Murf Pricing=https://get.murf.ai/pricing-lnpw5xbl6ee4、text-to-speech=https://get.murf.ai/text-to-speech-2e84yruw85nd（12-03 标「正在生成中」的两条现已可用，是否分页面接线待用户定）；按 D-183 未点开任何追踪链，改为线上实测 toolversustool.com/go/murf/ =200 且 noindex + rel 完整"
+    applied_at: "2026-11-30 PartnerStack 提交 待审；12-02 13:10 发站内催审；12-02 15:10 品牌回复 Welcome to the Murf AI partner program = 已批准。12-02 17:05 后台核对：/home 状态列=已启用；计划侧 绩效/链接/客户/资源 仍标 Disabled until you agree to terms of service，追踪链接取欢迎消息里的 get.murf.ai/9py8hi1r0y6e（Murf 出现在 3 篇已发布页）。12-03 11:20 复查：/murfai/links 已解锁（条款应已同意），默认链接 Murf AI home page=https://get.murf.ai/9py8hi1r0y6e 与已接线一致；Murf Pricing / text-to-speech 两条链接页面显示「正在生成中」，暂不采用；12-04 11:20 复查：/home 已启用，近90天 点击2/注册0/收入$0/待处理$0（点击较 12-03 的 1 次 +1）；/murfai/messages 无新消息；；12-06 12:04 复查：/home 已启用，近90天 点击4（与 12-04、12-05 持平，无新增）/注册0/收入$0/待处理$0/已支付$0，顶栏 0 未读通知、邀请 0；/murfai/messages 无品牌方新人工回复（最新一条 12-04 是「电子邮件营销活动」=PartnerStack 群发门户引导，非 Murf 人工）；/murfai/links 三条默认链接已全部出码：home=https://get.murf.ai/9py8hi1r0y6e（与已接线逐字一致）、Murf Pricing=https://get.murf.ai/pricing-lnpw5xbl6ee4、text-to-speech=https://get.murf.ai/text-to-speech-2e84yruw85nd（12-03 标「正在生成中」的两条现已可用，是否分页面接线待用户定）；按 D-183 未点开任何追踪链，改为线上实测 toolversustool.com/go/murf/ =200 且 noindex + rel 完整；12-07 11:3x 复查：/home 状态列=已启用，近90天 点击4（与 12-05、12-06 持平，无新增）/注册0/收入$0.00/待处理$0.00/已支付$0.00，顶栏 0 未读通知、邀请 0；/murfai/messages 无品牌方新人工回复（最新仍是 12-04 下午10:30 「电子邮件营销活动」=PartnerStack 群发门户引导）；/murfai/links 三条默认链接逐字不变，点击分布 home=4、Murf Pricing=0、text-to-speech=0（分页面尚未接线，仍待用户点头）；另 /home 顶部今日首现横幅「PartnerStack 网络审批状态：待处理 您的计划申请处于搁置状态 如果获得批准加入网络，PartnerStack 将自动为您提交此申请」，归属（账号级/计划级）未确认，不据此改判任何计划状态；今日线上复测 /go/murf/ =200、meta refresh 目标仍 get.murf.ai/9py8hi1r0y6e、noindex+rel 完整"
     affiliate_url: "https://get.murf.ai/9py8hi1r0y6e"
     fetched_at: "2026-11-30"
     verify_status: needs_signup
@@ -255,7 +255,7 @@ products:
     site: https://elevenlabs.io
     affiliate: https://elevenlabs.io/affiliates
     affiliate_terms: "Up to 22% of all payments for the first 12 months, no limits, managed via PartnerStack"
-    applied_at: "2026-11-30 PartnerStack 提交 待审；12-02 13:10 发站内催审；12-02 17:05 后台复查 /home 状态列仍=申请待处理，顶栏 0 未读通知，无品牌回复（ElevenLabs 出现在 2 篇已发布页）。12-03 11:20 复查：/home 状态列仍=申请待处理，新增提示行「请阅读计划的服务条款」（尚未批准，未见条款确认入口）；消息线程 13:12 催审的回复是品牌 AI 客服「I wasn't able to find an answer... a member of the team will follow up」，非人工答复；顶栏 0 未读通知（该行为间接证据，未逐条开通知）；12-04 11:20 复查：/home 仍=申请待处理+「请阅读计划的服务条款」提示仍在；；12-06 12:02 复查：/home 状态列仍=申请待处理，提示行「请阅读计划的服务条款」仍在，点击/注册/收入全 0，顶栏 0 未读通知；/elevenlabsinc/messages 仍无新回复（最新仍是 12-02 13:12 AI 客服自动答复 +「项目团队已接到通知」，非人工答复）"
+    applied_at: "2026-11-30 PartnerStack 提交 待审；12-02 13:10 发站内催审；12-02 17:05 后台复查 /home 状态列仍=申请待处理，顶栏 0 未读通知，无品牌回复（ElevenLabs 出现在 2 篇已发布页）。12-03 11:20 复查：/home 状态列仍=申请待处理，新增提示行「请阅读计划的服务条款」（尚未批准，未见条款确认入口）；消息线程 13:12 催审的回复是品牌 AI 客服「I wasn't able to find an answer... a member of the team will follow up」，非人工答复；顶栏 0 未读通知（该行为间接证据，未逐条开通知）；12-04 11:20 复查：/home 仍=申请待处理+「请阅读计划的服务条款」提示仍在；；12-06 12:02 复查：/home 状态列仍=申请待处理，提示行「请阅读计划的服务条款」仍在，点击/注册/收入全 0，顶栏 0 未读通知；/elevenlabsinc/messages 仍无新回复（最新仍是 12-02 13:12 AI 客服自动答复 +「项目团队已接到通知」，非人工答复）；12-07 11:3x 复查：/home 状态列仍=申请待处理，但 12-06 记录的那行「请阅读计划的服务条款」今日在 /home 已不再显示，代之以顶部横幅「PartnerStack 网络审批状态：待处理 您的计划申请处于搁置状态 如果获得批准加入网络，PartnerStack 将自动为您提交此申请」——横幅归属（账号级网络审批 vs 本计划）尚未确认，故不作「卡在平台侧」的结论；/elevenlabsinc 直跳 /application，H1=「已收到您的申请」，页面称更新将经 *******5960@139.com 邮件通知，报价结构原文=Earn 22% on every customer transaction for the first 12 months / business tier 11%；/elevenlabsinc/messages 团队消息无新回复（无品牌方人工答复）"
     fetched_at: "2026-11-30"
     verify_status: needs_signup
     facts:
@@ -308,7 +308,7 @@ products:
     site: https://www.colossyan.com
     affiliate: https://www.colossyan.com/affiliate-program
     affiliate_terms: "Starts at 25% recurring on referred subscriptions; higher sales tiers unlock up to 50%. Entry tier is 0-9 referrals (Standard Affiliate Partner, 25%). Commissions run up to a year, 90-day cookie, monthly payouts, Wise preferred with PayPal under certain conditions"
-    applied_at: "2026-11-30T19:06  待审（Impact 通知：Thank you for applying to be a partner of Colossyan）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）"
+    applied_at: "2026-11-30T19:06  待审（Impact 通知：Thank you for applying to be a partner of Colossyan）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；12-07 11:3x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）"
     fetched_at: "2026-11-30"
     # 25% 有双源: 宣传页 FAQ + Impact 后台"已发送"列表(2026-11-30 19:06 显示 Subscription 25%, 类别 B2B/学习)。
     # 50% 仍只是宣传页的高阶顶格, 后台未见, 不许当预期。

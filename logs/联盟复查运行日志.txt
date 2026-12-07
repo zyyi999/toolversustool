@@ -446,3 +446,73 @@ System.Management.Automation.RemoteException
 1. **浣犵偣 CF 澶嶉€夋 + 鐧诲綍 Impact**锛堢害 1 鍒嗛挓锛夈€傛垜鎺ョ潃琛?Hailuo/Kling/Colossyan 鍥涘浠婃棩鍘熸枃锛岄『渚跨湅 PixVerse 鐐瑰嚮鏁板拰鍚庡彴鏇存柊鐨勫獟浣撳寘銆?2. **鍌瑕佷笉瑕佸彂**锛氫粖澶╁彂 0 鏉°€傝鍙戞垜鍏堟妸璇濇湳璐寸粰浣犵湅鍐嶅姩鎵嬶紙绾㈢嚎锛夈€?3. **Emergent Labs**锛氫綘宸茬偣澶?鎺?锛屼絾瀹冧粖澶╀粛鍙槸 PartnerStack 鎺ㄨ崘浣嶏紙閭€璇?0锛夛紝涓旂珯鐐?12 浜у搧鍙拌处閲岃繕娌″畠鐨勬潯鐩?鈫?鍗″湪缃戦〉绔缓鏉＄洰锛屽缓璁偓涓€杞€?4. 鏂扮敵璇蜂粖澶?0 瀹讹細Impact 杩涗笉鍘伙紝Speechify 閭ｈ竟浠嶅崱 SurveyMonkey 蹇呭～ LinkedIn锛屽彴璐?`applied_at` 浠婃棩鏃犲彉鍖栥€?
 > 鍙﹀锛?*DSphere 鏈夋柊鐗堝彲鍗?*锛堝綋鍓?2.0.10 鈫?鏈€鏂?2.1.1锛夈€傝涓嶈鍗囦綘璇达紝鎴戜笉浼氳嚜宸卞姩銆?
 [2026-12-06 12:15] END exit=0
+[2026-12-07 11:15] START
+
+[2026-12-07 11:35] 复查正文（TT-海外 自动端）
+
+## 一句话
+今天 0 家新批准。PartnerStack 两家全部读到；Impact 四家再次被 Cloudflare 拦住 = unknown，需要你手点一次复选框。
+
+## 读到的事实（带原文）
+### PartnerStack（本浏览器 signed-in，documentStatus 200）
+- /home 顶栏：0 未读通知；邀请 0；计划只有 2 行：Murf AI=已启用、Eleven Labs Inc.=申请待处理
+- /home 绩效概览（Last 90 days）：点击次数 4（对上一周期 +100%）、注册数 0、收入 $0.00、待处理佣金 $0.00、已支付 $0.00
+  → 点击与 12-05、12-06 相同，**连续三天没涨**
+- **今日新出现横幅**（在 /home 顶部，12-06 台账里没有这条记录）：
+  「PartnerStack 网络审批状态： 待处理 您的计划申请处于搁置状态 如果获得批准加入网络，PartnerStack 将自动为您提交此申请」
+  同时 12-06 记录的那行「请阅读计划的服务条款」今天在 /home 上已不再显示。
+  → 横幅归属（账号级网络审批 vs ElevenLabs 计划级）**未确认**，所以不下「卡在平台侧」的结论；
+    但这条决定下一步该催谁，值得单独查清。
+- /murfai/messages/team 全时间线（逐条带日期，今日读到）：
+  · 12月 2 下午1:10 —— 我方催审（Hello Murf AI team - we applied to the partner programme on 30 Nov...）
+  · 12月 2 下午3:10 —— 品牌「Welcome to the Murf AI partner program 🎉」= 已批准， referral link get.murf.ai/9py8hi1r0y6e
+  · 12月 2 下午3:10 —— 同文重复一条，标签「电子邮件营销活动」
+  · 12月 4 下午10:30 —— 「Murf AI | Using our partner portal, PartnerStack!」，标签「电子邮件营销活动」
+  → **12-04 之后无任何新消息，无品牌方人工回复**
+- /murfai/links 默认链接 (3)，条数不变，逐字核对：
+  · Murf AI home page = https://get.murf.ai/9py8hi1r0y6e —— 点击 4（与站点已接线那条逐字一致）
+  · Murf Pricing = https://get.murf.ai/pricing-lnpw5xbl6ee4 —— 点击 0
+  · Murf AI text-to-speech = https://get.murf.ai/text-to-speech-2e84yruw85nd —— 点击 0
+  → 两条分页面仍未接线（等你点头）
+- /elevenlabsinc → 自动跳 /elevenlabsinc/application，H1=「已收到您的申请」，正文
+  「当 Eleven Labs Inc. 有关于您申请的更新时，我们将通过向 *******5960@139.com 发送电子邮件通知您。」
+  报价结构原文：Earn 22% on every customer transaction for the first 12 months of customers lifetime! / business tier 11%
+- /elevenlabsinc/messages/team：仍只有 12-02 我方催审 + AI 客服「I wasn't able to find an answer for you right now.
+  A member of the team will follow up with you shortly.」，visibleRecordCount=1，无品牌方人工回复
+
+### Impact（本浏览器）
+- app.impact.com/secure/member/home/mview.ihtml → documentStatus 403，URL 落 https://app.impact.com/login.user，
+  authentication.status=sign-in-required / type=BOT_PROTECTION，iframe(frameId 46) 内 checkbox「请验证您是真人」state=unchecked，
+  page_wait url-changed 等 15s 未自动放行
+- 按 D-194（程序化勾选必被 Turnstile 拒，已实测）+ skill 红线（CF 复选框只能人点），**本轮未点击**
+- 故 PixVerse 批准进度 / Hailuo / Kling / Colossyan 是否放行 / Sylvia 有无回码：今日全部 unknown，未臆断
+
+### 线上接线复测（curl -sI 与 -s，零自点击，守 D-183）
+- toolversustool.com/go/pixverse/ = 200，meta robots=noindex, nofollow，
+  http-equiv refresh 目标 https://motivaiprivatelimited.sjv.io/7Xzojy，兜底 a 带 rel="sponsored nofollow noopener" ✓
+- toolversustool.com/go/murf/ = 200，同上，目标 https://get.murf.ai/9py8hi1r0y6e，rel 完整 ✓
+- 两页 CSS 资源串均为 /assets/site.css?v=5a24e4c7803a（内容哈希一致，无新 HTML 配旧 CSS，守 D-93）
+
+## 已做的事与闸门
+- 台账：data/products.yaml 定点追加 6 处（pixverse / hailuo / kling / murf / elevenlabs / colossyan 各一条 12-07 复查记录）
+  **未整体重排**：行数 384 不变、LF 保持、10 行注释头未动、git diff = 6 insertions / 6 deletions（纯原地行替换）、yaml.safe_load 仍 12 产品
+- affiliate_url 今日未新增任何一条（无新批准，不编链接）；非空仍= pixverse + murf 共 2/12
+- earnings.csv 追加 12-07 行（点击4 / 注册0 / $0.00），并写明 Impact 未读到、不填不猜
+- 闸门：联盟链接测试.py 全通过 ／ 合规检查.py 通过（14 页）／ 设计检查.py FAIL 0 · STYLE 0（14 页，已确认真实素材产品 3 个）
+- **没跑 生成站点.py**，理由如实：本轮没有可追踪链接变化，跑它只会把页面 datePublished/Checked 推到 12-07，
+  而产品事实还是 12-01 核的 —— 这属于要你点头的那类改动，我不替你决定
+
+## 一个数据完整性问题（需要你定修不修）
+本文件 12-04 / 12-05 两轮报告的正文已经是**真乱码**（文件本身 UTF-8 可解码，但存的是「浣犵偣 CF 澶嶉€夋」这类
+UTF-8→GBK 错位串，不是显示问题）。根因是历史写入用了 PowerShell 重定向，默认按 GBK 解释管道内容。
+本轮起我改用 Python/Node 以 UTF-8 直写，新内容不会再坏；旧内容能不能找回（只能翻各次提交的旧 blob，可能不全）等你说。
+
+## 待你点头（按性价比排）
+1. **点 CF 复选框 + 登录 Impact**（约 1 分钟）→ 我接着补 Hailuo/Kling/Colossyan 今日原文，顺带看 PixVerse 点击数与后台更新的媒体包
+2. **要不要我查清那条「网络审批搁置」横幅的归属** → 若真卡在 PartnerStack 网络级，12-02 催 ElevenLabs 品牌方就是催错了对象，催审得换目标
+3. **Murf 两条分页面链接接不接** → 接了才分得清点击落在哪页；但会改 site\（属数据接线，不动版式）
+4. **催审今天发 0 条** → 按红线，要发我先把话术贴给你看再动手
+
+> 另：**DSphere 有新版可升**（当前 2.0.10 → 最新 2.1.1）。要不要升你说，我不会自己动。
+
+[2026-12-07 11:35] END exit=0
