@@ -619,5 +619,8 @@ header.nav{background:var(--paper);}
 .prov .prow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 .prov .prow.two .pc img{height:auto;}
 @media (max-width:860px){
+  /* 窄屏必须连列数一起覆盖: 只改 img 高度的话, 两列会一直带到手机上,
+     每格被压到 148px 宽, 画面小到看不出内容。同一个坑 D-152 记过, 又踩了。 */
+  .prov .prow.two{grid-template-columns:minmax(0,1fr);gap:14px;}
   .prov .prow.two .pc img{height:auto;}
 }
