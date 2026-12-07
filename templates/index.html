@@ -6,7 +6,7 @@
 <meta name="page-type" content="tech">
 <meta name="site-kind" content="tech">
 <title>{{ site_name }} - {{ tagline }}</title>
-<meta name="description" content="Same prompt, three AI video tools, our own exported files. What 60 credits actually buys, measured.">
+<meta name="description" content="Same prompt, {{ hero_word|lower }} AI video tools, our own exported files. What 60 credits actually buys, measured.">
 <link rel="canonical" href="{{ base_url }}/">
 <meta name='impact-site-verification' value='c1b8bcb3-764b-463c-be71-429a8591fe0c'>
 <link rel="alternate" type="application/rss+xml" title="{{ site_name }}" href="{{ base_url }}/rss.xml">
@@ -23,7 +23,7 @@
 
 <main>
 <div class="wrap"><div class="hero" data-enter>
-<h1 class="claim">Same prompt. Three tools.<br><u>Three different films.</u></h1>
+<h1 class="claim">Same prompt. {{ hero_word }} tools.<br><u>{{ hero_word }} different films.</u></h1>
 
 <div class="prompt">
   <div class="lab">The prompt</div>
@@ -37,7 +37,7 @@
   </div>
 </div>
 
-<section class="strip grab" id="sheet" data-visual tabindex="0" role="slider"
+<section class="strip grab" id="sheet" data-visual tabindex="0" role="slider" style="--n:{{ hero|length }}"
          aria-label="{{ hero|length }} real clips made from one prompt. Drag, or use arrow keys, to scrub every clip in sync."
          aria-valuemin="0" aria-valuemax="{{ hero_dur }}" aria-valuenow="2" aria-valuetext="2.0 seconds">
   {% for c in hero %}<figure class="cell">
@@ -56,14 +56,10 @@
   </figure>{% endfor %}
 </section>
 <div class="rail" aria-hidden="true"><div class="head" id="head"></div></div>
-<div class="hintwrap"><p class="hint" id="hint"><b>drag</b> the three frames &mdash; they are the three exported files</p></div>
+<div class="hintwrap"><p class="hint" id="hint"><b>drag</b> the {{ hero_word|lower }} frames &mdash; they are the {{ hero_word|lower }} exported files</p></div>
 </div></div>
 <div class="wrap">
-<div class="slabs">
-  <div class="slab"><div class="big">50</div><div class="lab"><b>credits for one five-second clip</b> at 720P. PixVerse and Kling both charge it; Hailuo charges 60.</div></div>
-  <div class="slab"><div class="big">3</div><div class="lab">different films from one sentence. PixVerse dropped the crowd; Kling took &ldquo;drone&rdquo; literally.</div></div>
-  <div class="slab hot"><div class="big">0</div><div class="lab"><b>clean frames.</b> All three stamp a logo on the free export &mdash; read off the exported pixels.</div></div>
-</div>
+{{ slabs_html | safe }}
 
 <div class="pull"><p>The free tier is one clip,<br><em>and then a decision.</em></p></div>
 
@@ -99,7 +95,7 @@
 
 <div class="band valley"><div class="in">
   <div class="bh"><h2>Start with the one that argues</h2><div class="bd">{{ hero|length }} exports, one sentence, raw readings attached</div></div>
-  <p>The three-way page carries the frames, the credit arithmetic and the ffprobe output for each tool. Read it, then run the same prompt yourself and see whether you land on the same three films.</p>
+  <p>The {{ way_word|lower }}-way page carries the frames, the credit arithmetic and the ffprobe output for each tool. Read it, then run the same prompt yourself and see whether you land on the same {{ way_word|lower }} films.</p>
   <div class="actions">
     <a class="btn" href="{{ base_url }}/{{ hero_slug }}/">{{ closing_cta }}</a>
     <a class="tlink" href="{{ base_url }}/about.html">How we check</a>
