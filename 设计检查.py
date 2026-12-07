@@ -68,6 +68,15 @@ def scan_css(label, css):
             add_style("%s CSS 等宽字体: %s" % (label, sel[:45]))
 
 
+def check_div_balance(label, html, fails):
+    u"""整页 <div 与 </div> 计数必须相等。12-07 自查抓到: 凭证带模板行被多加了一个
+    </div>——浏览器宽容, 渲染图看不出来, 但结构已经坏了。渲染图看不见的错, 交给闸门。"""
+    opens = len(re.findall(r"<div\b", html))
+    closes = html.count("</div>")
+    if opens != closes:
+        fails.append("%s: div 开闭不平 (开 %d / 闭 %d)" % (label, opens, closes))
+
+
 def scan_html(label, html, verified, base_dir):
     urls = re.findall(r"(?:src|href|poster)=[\"\']([^\"\']+)[\"\']", html, re.I)
     urls += re.findall(r"url\(([^)]+)\)", html, re.I)
@@ -101,7 +110,9 @@ def scan_html(label, html, verified, base_dir):
 
     for m in re.finditer(r"(?:src|href|poster)=[\"'](/media/[^\"']+)", html):
         path = m.group(1).split("?")[0]
-        pid = re.sub(r"\.(mp4|jpg|jpeg|png|webp)$", "", path.rsplit("/", 1)[-1]).lower()
+        # 以前只剥 .mp4/.jpg/.jpeg/.png/.webp, 音频文件(12-07 上线的 elevenlabs.mp3)
+        # 剥不掉扩展名, 于是被当成"未确认有真实素材的产品"误报。改成剥任意扩展名。
+        pid = re.sub(r"\.[a-z0-9]+$", "", path.rsplit("/", 1)[-1]).lower()
         if pid not in verified:
             add_fail("%s 给未确认有真实素材的产品挂了画面: %s (需标 %s: true)"
                      % (label, path, REAL_MEDIA_KEY))
@@ -156,7 +167,9 @@ def main():
 
     pages = sorted(SITE.rglob("*.html"))
     for f in pages:
-        scan_html(f.relative_to(SITE).as_posix(), f.read_text(encoding="utf-8"), verified, f.parent)
+        _html = f.read_text(encoding="utf-8")
+        scan_html(f.relative_to(SITE).as_posix(), _html, verified, f.parent)
+        check_div_balance(f.relative_to(SITE).as_posix(), _html, fails)
 
     for f in sorted(SITE.rglob("*.css")):
         scan_css(f.relative_to(SITE).as_posix(), f.read_text(encoding="utf-8"))

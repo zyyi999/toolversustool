@@ -57,9 +57,9 @@
 {{ body | safe }}
   </div>
 
-  {% if run %}<div class="band topo"><div class="in">
+  {% if run or audio_html %}<div class="band topo"><div class="in">
     <div class="bh"><h2>What we actually did</h2><div class="bd">Receipts &middot; click any line to check our arithmetic</div></div>
-    <div class="recs">{% for c in run %}<div class="rec"><b>{{ c.name }}</b><ul>{% for r in c.receipts %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+    <div class="recs">{% for c in run %}<div class="rec"><b>{{ c.name }}</b><ul>{% for r in c.receipts %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endfor %}{{ audio_html | safe }}</div>
   </div></div>{% endif %}
 
   {% if not affiliate_live %}<div class="note"><p><b>Editorial note.</b> This page links out to vendors directly. Affiliate tracking is not configured yet, so nothing here earns anything. Once the partner accounts are live this notice disappears automatically.</p></div>{% endif %}

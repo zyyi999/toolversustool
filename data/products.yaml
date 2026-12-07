@@ -261,8 +261,9 @@ products:
     verify_status: needs_signup
     fetched_at: "2026-12-07"
     hands_on: "2026-12-07"
+    media_verified: true
     facts:
-      free_tier: "Measured 7 Dec 2026: 10 minutes of generation on signup, and the fixed script produced 27.6 s that plays in the editor - but Export is blocked. The dialog reads: You are on free plan. Upgrade to one of the paid plans to export your projects and much more"
+      free_tier: "Measured 7 Dec 2026: the fixed script produced 27.6 s that plays in the editor, and the account shows 00:09:32 of 10 mins still available - so the run cost 28 seconds. But Export is blocked. The dialog reads: You are on free plan. Upgrade to one of the paid plans to export your projects and much more"
       paid_from: "Pricing dialog, 7 Dec 2026: Creator $19/mo ($228/yr), Business $66/mo ($792/yr), Enterprise custom"
       max_clip: "Free plan measured at 10 minutes of generation; the pricing dialog meters paid plans by year (Creator 24 hrs, Business 96 hrs)"
       watermark_on_free: "unconfirmed as of 7 Dec 2026 - the free plan would not export, so there is no file of ours to inspect"
@@ -275,6 +276,21 @@ products:
       paid_from: "$19/mo Creator"
       commercial_use: "From Creator upward"
       signature: "200+ voices, preview all free"
+    run:
+      prompt: "Every tool on this site was checked the same way: same prompt, same settings, same day. Where the numbers come from matters more than how they look. So we keep the exports, record the dates, and show you exactly what each tool produced - including the parts that did not go well. If a claim cannot be checked, it does not get published. That is the whole method. Simple, boring, and hard to argue with."
+      poster: /media/murf.png
+      alt: "Screenshot of Murf's Select Export Format dialog on our own free account: Video, Voice Only, Voice + Music and Script tabs, .MP3 .WAV .FLAC a-LAW mu-LAW .OGG formats and Low/Medium/High quality all listed, above the line You are on free plan. Upgrade to one of the paid plans to export your projects and much more"
+      spec: "27.6 s audio / 9:32 of 10 min left / no file exported"
+      heard: "Ruby (F), Angry, Pitch 0% and Speed 0% - 27.6 s, playing in the editor at 00:05.5"
+      cost: "28 seconds of the 10-minute free allowance consumed; no download was possible at any point"
+      watermark: "unconfirmed as of 7 Dec 2026 - the free plan would not export, so there is no file of ours to inspect"
+      receipts:
+        - "Generated 27.6 s on the free plan in one pass. The editor screenshot shows the transport reading 00:05.5 / 00:27.6 while playing, so the audio is real and audible - the block header shows Ruby (F), Angry, Pitch 0%, Speed 0%"
+        - "Free balance after the run: 00:09:32 of 10 mins available, top-right of both screenshots. That is 28 seconds consumed, which matches the 27.6 s output - and it corrects the 10:00 to 09:59 figure in the run notes"
+        - "Export refused. The dialog still lists everything it will not give you for free: Video / Voice Only / Voice + Music / Script, MP3 WAV FLAC a-LAW mu-LAW OGG, Low Medium High (48KHz 16bit), Stereo Mono - above the line You are on free plan. Upgrade to one of the paid plans to export your projects and much more"
+        - "Frame published at /media/murf.png (227,544 bytes, SHA256 1917C1FC1D444B1FDE79C469BA57E75EE77601804BE4BEE7C0AF8FCD4D889B27) - the export dialog itself"
+        - "Second screenshot at /media/murf_editor.png (218,476 bytes, SHA256 47A87C2E686A2F46FB52279853116565F08C2D0CADF13154B4D0B7D53FE15194) - the same project with the fixed 72-word script visible in the block and the preview playing"
+        - "No file to play: the free plan would not export anything. The frame above is the dialog that stopped us"
     verdict:
       best_for: "Auditioning the whole voice library before paying, then exporting on a paid plan"
       weak_at: "free downloads - the wall sits at Export, not at generation"
@@ -441,6 +457,18 @@ products:
       paid_from: "¥19,999/yr shown (CNY page)"
       commercial_use: "unconfirmed as of 7 Dec 2026"
       signature: "Listening app; premium voices paid"
+    run:
+      prompt: "Every tool on this site was checked the same way: same prompt, same settings, same day. Where the numbers come from matters more than how they look. So we keep the exports, record the dates, and show you exactly what each tool produced - including the parts that did not go well. If a claim cannot be checked, it does not get published. That is the whole method. Simple, boring, and hard to argue with."
+      spec: "Whole 72-word script read on the free basic tier"
+      heard: "Cliff (US) reading the fixed script end to end - no truncation, no upgrade prompt mid-playback"
+      cost: "Free basic tier; the 200+ voice library, AI podcasts and summaries are on the paid side"
+      watermark: "n/a"
+      receipts:
+        - "Pasted the 72-word script into the free basic account and listened to it read in full by the default Cliff voice, with the transport running to the end"
+        - "No file to keep: this is a player, not an export tool - the thing it produces is listening, not a deliverable"
+        - "Upgrade dialog shown while clicking a locked voice: ¥19,999/yr (page displayed CNY; USD equivalent unconfirmed, not converted)"
+        - "Browser trap found during this run: with Edge automatic page translation on, Speechify read the Chinese translation of the English script. Turn page translation off before testing"
+        - "Only the paste-and-listen flow was tested. Document upload, the web-page extension and multi-device sync were not touched, so this page makes no claim about them"
     verdict:
       best_for: "Listening to a whole document in the browser without paying"
       weak_at: "the voice library and anything generative - 200+ voices, AI podcasts and summaries are behind the paid tier"

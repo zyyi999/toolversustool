@@ -10,6 +10,7 @@ r"""生成站点.py —— TT-海外 的主执行体。
   C:\Anaconda3\python.exe 生成站点.py --limit 3   # 只出前 3 篇(按 priority)
 """
 import hashlib, json, re, shutil, sys, random, datetime as dt
+from html import escape as hesc
 from pathlib import Path
 
 import yaml
@@ -618,7 +619,7 @@ def evidence(products, cfg, today):
             ages.append(max(0, (today - dt.date.fromisoformat(raw)).days))
         except ValueError:
             ages.append(9999)
-    n = sum(1 for p in products if p.get("hands_on"))
+    n = len(ran_products(products))
     if products and n == len(products):
         label = "hands-on verified"
     elif n:
@@ -796,8 +797,11 @@ def run_items(products):
             # 说明行只放方位; 完整标识(如 "MINIMAX | Hailuo AI")留在凭证读数里
             "wm": (str(r.get("watermark", "")).split(",")[-1].strip() if r.get("watermark") else ""),
             "heard": r.get("heard", ""), "receipts": r.get("receipts", []),
-            "alt": "Frame from our own %s export: %s. Measured %s." % (
-                p["name"], r.get("heard", "not described"), r.get("spec", "")),
+            # alt 默认按"我们自己的导出成品"写；但有些图不是成品(例如 Murf 那张是
+            # 拒绝导出的弹窗)。成品之外的图必须在 run 里自带 alt, 否则模板会替它
+            # 撒一个更漂亮的谎。
+            "alt": (r.get("alt") or "Frame from our own %s export: %s. Measured %s."
+                    % (p["name"], r.get("heard", "not described"), r.get("spec", ""))),
             "prompt": r.get("prompt", ""),
             # 账本条由这两个实测整数算出来, 模板里不许手写百分比
             "credits_start": r.get("credits_start"),
@@ -807,15 +811,17 @@ def run_items(products):
 
 
 def evidence_state(products):
-    n, tot = len(run_items(products)), len(products)
-    if tot and n == tot:
+    u"""首页行标签。"跑没跑"只许用 ran_products（唯一判据）——12-07 的教训就是
+    这个判据被接到 run_items(要求画面)上，把两家都跑过的语音页标成 "1 of 2 run"。
+    "Real clips" 则要求每家都有真 clip 才许说，画面/文件的事不混进跑没跑。"""
+    n, tot = len(ran_products(products)), len(products)
+    if tot and all((p.get("run") or {}).get("clip") for p in products):
         return "Real clips", True
+    if tot and n == tot:
+        return "All run by us", True
     if n:
         return "%d of %d run" % (n, tot), True
     return "Vendor pages only", False
-
-
-
 def meter_rows(runs):
     u"""把"免费额度到底能跑几条"算成可画的数据。只有 run 里写了实测整数才算,
        缺任何一个就整行不出现 —— 宁可不画, 不猜。"""
@@ -1005,25 +1011,69 @@ def build_diagram(hero):
         hero[0]["prompt"], "".join(lanes), " ".join(legend))
 
 
-def evidence_headline(runs):
-    u"""出处条那行标题不许一律说 "one prompt"。
+def audio_rows(products):
+    u"""语音类的文件凭证，塞进凭证带同一个 .recs 网格里。
+
+    为什么不塞出处条：出处条的语义是"画面"，而 run_items 要求 poster 才算有画面 ——
+    为放音频去放宽那个门槛，会连带打穿 slabs / diagram / stage 三处对画面的假设
+    （12-07 已经因为判据混用踩过一次，别再犯）。所以音频回到它该在的地方：凭证。
+
+    去重规则（12-07 渲染图抓到的 bug：Murf 出现两列）：有画面的产品由 run_items
+    出列，它"没有文件可播"的空态写进自己的 receipts（数据里，不是模板里——模板
+    全站共用，把"拦住我们的那个弹窗"焊死在模板里，等于替没有弹窗的产品造证据）。
+    本函数只接没画面的语音产品：有 clip 给播放器+receipts，没 clip 只给 receipts。
+
+    三个决定按自动端 12-07 拍的：preload="none" 点了才载；Murf 给"没有文件"的空态
+    对照（两家免费墙位置相反，这条不并排放就看不出来）；播放器先用浏览器原生控件，
+    不做皮肤（自定义控件属版式，要另出渲染图）。audio_html 走 |safe 注入，
+    模板的 autoescape 帮不到它，数据值在这里自己转义。"""
+    out = []
+    for p in products:
+        if p.get("category") != "ai_voice":
+            continue
+        r = p.get("run") or {}
+        if r.get("poster"):
+            continue
+        lis = "".join("<li>%s</li>" % hesc(str(x)) for x in r.get("receipts", []))
+        if not lis:
+            continue
+        if r.get("clip"):
+            out.append('<div class="rec"><b>%s</b><p><audio preload="none" controls src="%s"></audio></p>'
+                       '<ul><li>What you can play here is the file we downloaded, not a sample the vendor '
+                       'supplied: %s</li>%s</ul></div>'
+                       % (hesc(p["name"]), r["clip"], hesc(str(r.get("spec", ""))), lis))
+        else:
+            out.append('<div class="rec"><b>%s</b><ul>%s</ul></div>' % (hesc(p["name"]), lis))
+    return "".join(out)
+def evidence_headline(runs, products):
+    u"""出处条那行标题: 输入是否同源、生成了几次、保住了几个文件, 三件事分开说。
 
     12-07 之后同页可能出现: 逐字贴稿(Colossyan)、加指令的同一段稿(Syren 那句
-    "do not rewrite")、以及我方旧素材再剪辑(CapCut)。把三种输入说成"一条 prompt"
-    就是假话。判据用数据本身: 全同 / 最短那条是其余的子串(同一稿子不同指令) / 真不同。"""
-    n = len(runs)
-    ps = [str(r.get("prompt") or "") for r in runs]
-    uniq = list(dict.fromkeys([p for p in ps if p]))
+    "do not rewrite")、我方旧素材再剪辑(CapCut) —— 说成"一条 prompt"就是假话。
+    更要命的是文件数: murf-vs-elevenlabs 是 2 次生成、只有 ElevenLabs 那 1 个文件
+    能带走(Murf 被免费墙的 Export 弹窗拦下)。以前按"有画面的条数"写 N exports,
+    既少说了真文件, 又把没导出的说成导出了。
+
+    判据全部来自数据: 全同 / 最短那条是其余的子串(同稿不同指令) / 真不同。"""
+    gens = [p for p in products if p.get("run")]
+    files = [p for p in gens if (p.get("run") or {}).get("clip")]
+    ps = [str((p.get("run") or {}).get("prompt") or "") for p in gens]
+    uniq = list(dict.fromkeys([x for x in ps if x]))
     if len(uniq) <= 1:
         head = "one prompt"
     else:
         core = min(uniq, key=len)
-        if core and all(core in p for p in uniq):
+        if core and all(core in x for x in uniq):
             head = "the same script, given differently"
         else:
             head = "%d different inputs" % len(uniq)
-    return "Evidence &mdash; %s, %d export%s, no re-rolls" % (
-        head, n, "" if n == 1 else "s")
+    g, fc = len(gens), len(files)
+    if fc == g:
+        mid = "%d export%s" % (g, "" if g == 1 else "s")
+    else:
+        mid = "%d file%s kept out of %d generation%s" % (
+            fc, "" if fc == 1 else "s", g, "" if g == 1 else "s")
+    return "Evidence &mdash; %s, %s, no re-rolls" % (head, mid)
 
 
 def prompt_block(runs):
@@ -1133,7 +1183,7 @@ def main():
     _about = ab.render(site_name=cfg["site_name"], tagline=cfg["site_tagline"], base_url=cfg["site_domain"].rstrip("/"),
                   contact=contact_email, checked=ck_site_full, checked_short=ck_site_short,
                   stale_limit=int(cfg.get("facts_stale_days") or 90),
-                  counts={"posts": len(topics), "run": len([p for p in prods.values() if p.get("run")])})
+                  counts={"posts": len(topics), "run": len(ran_products(list(prods.values())))})
     (SITE / "about.html").write_text(apply_versions(_about, _ver), encoding="utf-8", newline="\n")
 
     # 404 页归生成器所有（T-005）。之前它是手放进去的静态文件，
@@ -1145,7 +1195,7 @@ def main():
                           base_url=cfg["site_domain"].rstrip("/"),
                           checked=ck_site_full, checked_short=ck_site_short,
                           counts={"posts": len(topics),
-                                  "run": len([p for p in prods.values() if p.get("run")])})
+                                  "run": len(ran_products(list(prods.values())))})
     (SITE / "404.html").write_text(apply_versions(_notfound, _ver), encoding="utf-8", newline="\n")
 
     made, entries = [], []
@@ -1176,7 +1226,8 @@ def main():
         runs = run_items(items)
         ck_full, ck_short = checked_span(items)
         prompt = runs[0]["prompt"] if runs else ""
-        heard = [{"name": r["name"], "heard": r["heard"]} for r in runs if r["heard"]]
+        heard = [{"name": p["name"], "heard": (p.get("run") or {}).get("heard", "")}
+                 for p in items if (p.get("run") or {}).get("heard")]
         slabs = build_slabs(items)
         stage = build_stage(runs)
         html = art.render(title=t["title"], meta_desc=desc, canonical=url, base_url=cfg["site_domain"].rstrip("/"),
@@ -1185,10 +1236,11 @@ def main():
                          body=body, faq=faq, jsonld=jsonld,
                          affiliate_live=any(aff_configured(x, cfg) for x in items),
                          run=runs, prompt=prompt, heard=heard, slabs=slabs,
-                         headline=evidence_headline(runs) if runs else "",
+                         headline=evidence_headline(runs, items) if runs else "",
+                         audio_html=audio_rows(items),
                          prompt_html=prompt_block(runs) if runs else "",
                          stage=stage,
-                         counts={"posts": len(topics), "run": len(run_items(list(prods.values())))},
+                         counts={"posts": len(topics), "run": len(ran_products(list(prods.values())))},
                          checked=ck_full, checked_short=ck_short,
                          evidence_label=ev_label, stale_days=ev_stale, stale_limit=ev_limit)
         d = SITE / slug
@@ -1286,7 +1338,7 @@ def main():
                           closing_cta=closing_cta,
                           diagram=build_diagram(hero),
                           checked=ck_run_full, checked_short=ck_run_short,
-                          counts={"posts": len(topics), "run": len(run_items(list(prods.values())))})
+                          counts={"posts": len(topics), "run": len(ran_products(list(prods.values())))})
     (SITE / "index.html").write_text(apply_versions(idx_html, _ver), encoding="utf-8", newline="\n")
 
     # Cloudflare Pages 读站根的 _headers。带版本号的资源可以放心 immutable;
