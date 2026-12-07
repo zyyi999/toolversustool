@@ -376,13 +376,14 @@ button.stamp[aria-expanded=true]::after{transform:rotate(225deg) translateY(-2px
 .mast-r a:hover{color:var(--ink);border-bottom-color:var(--ink);}
 
 /* 出处条里"同一句话三种理解"那一行: 这是全站最值钱的一行字 */
-.heard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:18px;}
+/* 条目数随本页产品数变化, 单品页只有一条时不该空掉 2/3; 纯文本, 铺满没有裁图问题 */
+.heard{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;margin-top:18px;}
 .heard div{background:#141820;padding:12px 14px;font-size:15px;line-height:1.45;color:#C9CFD6;}
 .heard div b{display:block;font-family:var(--display);font-weight:700;font-size:13px;color:#EDEFF2;
   letter-spacing:-.01em;margin-bottom:5px;}
 
 /* 凭证带: 每个工具一列原始读数 */
-.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:20px;}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;margin-top:20px;}
 .rec{background:#141820;padding:14px 16px 16px;}
 .rec b{display:block;font-family:var(--display);font-weight:700;font-size:13.5px;color:#EDEFF2;
   letter-spacing:-.01em;margin-bottom:9px;}
