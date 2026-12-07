@@ -800,6 +800,7 @@ def run_items(products):
             # alt 默认按"我们自己的导出成品"写；但有些图不是成品(例如 Murf 那张是
             # 拒绝导出的弹窗)。成品之外的图必须在 run 里自带 alt, 否则模板会替它
             # 撒一个更漂亮的谎。
+            "slab_name": r.get("slab_name", ""),
             "alt": (r.get("alt") or "Frame from our own %s export: %s. Measured %s."
                     % (p["name"], r.get("heard", "not described"), r.get("spec", ""))),
             "prompt": r.get("prompt", ""),
@@ -958,22 +959,144 @@ def apply_versions(html, ver):
 
 
 
-def hero_topic(topics, prods):
-    u"""首屏按钮指向哪一篇: 挑真跑过的产品最多的那篇, 并列时按 priority。
-       不硬编码 slug, 以后新增实测对比文会自动跟过去。"""
+def hero_topic(topics, prods, hero):
+    u"""首屏按钮指向哪一篇: 优先指向与 hero 组恰好同家的对比页(首屏说 N-way,
+       链接页必须真是那 N 家); 没有恰好页时取覆盖 hero 组的页; 再没有就退回
+       "真跑过的产品最多、并列按 priority"。
+       12-07 泛化时抓到的旧账: 旧规则只看谁最多, 把 3-way 文案指向了 4 家的
+       去水印页——文案与链接目标各说各话。"""
+    hids = {c["id"] for c in hero}
+    ordered = sorted(topics, key=lambda x: x.get("priority", 99))
+    def tids(t):
+        return {i for i in t.get("products", []) if i in prods}
+    if hids:
+        exact = [t for t in ordered if tids(t) == hids]
+        if exact:
+            return exact[0]
+        cover = [t for t in ordered if hids <= tids(t)]
+        if cover:
+            return cover[0]
     best, score = None, 0
-    for t in sorted(topics, key=lambda x: x.get("priority", 99)):
-        n = len(run_items([prods[i] for i in t["products"] if i in prods]))
+    for t in ordered:
+        n = len(run_items([prods[i] for i in t.get("products", []) if i in prods]))
         if n > score:
             best, score = t, n
     return best if best else (topics[0] if topics else None)
+def _clip_seconds(c):
+    u"""从 run.spec 解析时长("5.04 s"→5.04)。解析不出返回 None。"""
+    for x in c.get("spec") or []:
+        m = re.match(r"^(\d+(?:\.\d+)?)\s?s$", str(x).strip())
+        if m:
+            return float(m.group(1))
+    return None
+
+
+def hero_products(prods):
+    u"""首屏只收"跑过、有画面、且用的是同一条 prompt"的 ai_video 产品——取最大同-prompt
+    组(并列取先出现的), 不足两家不配当首屏(没有对比可言)。第四个 ai_video 工具若用
+    不同 prompt 跑, 它进不了首屏: "ONE PROMPT, TYPED IDENTICALLY" 和
+    "typed identically into every tool" 必须对首屏每一家都成立。
+    时长不许做分组键: 现有三家是 5.04/5.17/5.04——差 0.13 秒是导出抖动, 不是不同实验;
+    滑杆量程另由 hero_duration 取整下界, 保证擦洗区间对所有 clip 都有效。"""
+    shown = run_items([p for p in prods.values() if p.get("category") == "ai_video"])
+    groups = {}
+    for c in shown:
+        key = str(c.get("prompt") or "")
+        if key:
+            groups.setdefault(key, []).append(c)
+    best = max(groups.values(), key=len) if groups else []
+    return best if len(best) >= 2 else []
+
+
+def hero_duration(hero):
+    u"""滑杆量程 = 所有 hero clip 时长的最小值取整(今天 5.04/5.17/5.04 -> 5)。
+    解析不出时退回 5 并说明: 那是现行站点的既有量程, 不是新造事实。"""
+    ds = [_clip_seconds(c) for c in hero]
+    if ds and all(d is not None for d in ds):
+        return int(min(ds))
+    return 5
+
+
+def hero_slabs(hero):
+    u"""首屏三块数字牌, 数字全由 hero 数据算, 模板不手写:
+    牌1 = 单价多数派与各家收费(缺实测整数就不画, 与 meter_rows 同纪律);
+    牌2 = 家数; 牌3 = 干净帧数(水印判据, 0 时句式是"全部盖章")。
+    注意: 牌2 后半句的点名观察("PixVerse dropped the crowd...")是编辑内容,
+    hero 换人时它不会自动跟——那是文案决定, 闸门拦不住, 已记台账。"""
+    if not hero:
+        return ""
+    n = len(hero)
+    word = WORD.get(n, str(n)).lower()
+    by_cost = {}
+    for c in hero:
+        co = c.get("credits_cost")
+        if co is None:
+            return ""
+        by_cost.setdefault(co, []).append(c)
+    maj = max(by_cost, key=lambda k: len(by_cost[k]))
+    mg = by_cost[maj]
+
+    def joined(lst):
+        ns = [x.get("slab_name") or x["name"] for x in lst]
+        if len(ns) == 1:
+            return ns[0]
+        if len(ns) == 2:
+            return " and ".join(ns)
+        return ", ".join(ns[:-1]) + " and " + ns[-1]
+
+    if len(mg) == 1:
+        sent = "%s charges it" % joined(mg)
+    elif len(mg) == 2:
+        sent = "%s both charge it" % joined(mg)
+    else:
+        sent = "%s all charge it" % joined(mg)
+    for co in sorted(k for k in by_cost if k != maj):
+        g = by_cost[co]
+        sent += "; %s %s %d" % (joined(g), "charges" if len(g) == 1 else "charge", co)
+
+    durs = [_clip_seconds(c) for c in mg]
+    secs = int(min(durs)) if durs and all(d is not None for d in durs) else None
+    res = None
+    for x in mg[0].get("spec") or []:
+        m = re.match(r"^\d+x(\d+)$", str(x).strip())
+        if m:
+            res = "%sP" % m.group(1)
+            break
+    if secs and res:
+        lead = "<b>credits for one %s clip</b> at %s. %s." % (
+            WORD.get(secs, str(secs)).lower() + "-second", res, sent)
+    elif secs:
+        lead = "<b>credits for one %s clip</b>. %s." % (
+            WORD.get(secs, str(secs)).lower() + "-second", sent)
+    elif res:
+        lead = "<b>credits for one clip</b> at %s. %s." % (res, sent)
+    else:
+        lead = "<b>credits</b>. %s." % sent
+
+    clean = sum(1 for c in hero if not str(c.get("wm") or "").strip())
+    if clean == 0:
+        lab3 = "<b>clean frames.</b> All %s stamp a logo on the free export " \
+               "&mdash; read off the exported pixels." % word
+    else:
+        lab3 = "<b>clean frames.</b> %d of %s came out without a logo " \
+               "&mdash; read off the exported pixels." % (clean, word)
+
+    return ('<div class="slabs">\n'
+            '  <div class="slab"><div class="big">%s</div><div class="lab">%s</div></div>\n'
+            '  <div class="slab"><div class="big">%d</div><div class="lab">'
+            'different films from one sentence. PixVerse dropped the crowd; '
+            'Kling took &ldquo;drone&rdquo; literally.</div></div>\n'
+            '  <div class="slab hot"><div class="big">%d</div><div class="lab">%s</div></div>\n'
+            '</div>') % (maj, lead, n, clean, lab3)
 
 
 def build_diagram(hero):
-    u"""方法图示: 一条 prompt 进, 三个工具并行, 三种结果出。
-       文字全部来自 run 字段, 生成器不编造; 少于 2 个不画。"""
+    u"""方法图示: 一条 prompt 进, N 个工具并行, N 种结果出。
+       文字全部来自 run 字段, 生成器不编造; 少于 2 个不画。
+       分支几何由家数算出来(12-07 泛化: 以前写死三条线三个点)。"""
     if len(hero) < 2:
         return ""
+    n = len(hero)
     lanes = []
     for c in hero:
         st, co = c.get("credits_start"), c.get("credits_cost")
@@ -994,23 +1117,25 @@ def build_diagram(hero):
     legend.append("<span>clean frames <em>%d</em></span>"
                   % max(0, len(hero) - wm_yes))
     legend.append("<span>one generation each, no re-rolls</span>")
+    step = 48.0 / (n - 1)
+    ys = [8 + step * k for k in range(n)]
+    fan = "".join(
+        ('<path d="M150 32 L 400 32" stroke="#DDE1E6" stroke-width="1" fill="none"/>'
+         if abs(y - 32) < 0.01 else
+         '<path d="M150 32 C 200 32, 200 %s, 400 %s" stroke="#DDE1E6" stroke-width="1" '
+         'fill="none"/>' % ("%g" % y, "%g" % y))
+        for y in ys)
+    dots = "".join('<circle cx="330" cy="%s" r="2.5" fill="#A32E1E"/>' % ("%g" % y) for y in ys)
     return ('<div class="diagram"><div class="dbox">'
             '<div class="din"><div class="dinput"><b>ONE PROMPT, TYPED IDENTICALLY</b>'
             '<span>%s</span></div>'
             '<div class="dfan"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">'
             '<path d="M0 32 H150" stroke="#14161A" stroke-width="1" fill="none"/>'
-            '<path d="M150 32 C 200 32, 200 8, 400 8" stroke="#DDE1E6" stroke-width="1" fill="none"/>'
-            '<path d="M150 32 L 400 32" stroke="#DDE1E6" stroke-width="1" fill="none"/>'
-            '<path d="M150 32 C 200 32, 200 56, 400 56" stroke="#DDE1E6" stroke-width="1" fill="none"/>'
-            '<circle cx="150" cy="32" r="3" fill="#14161A"/>'
-            '<circle cx="330" cy="8" r="2.5" fill="#A32E1E"/>'
-            '<circle cx="330" cy="32" r="2.5" fill="#A32E1E"/>'
-            '<circle cx="330" cy="56" r="2.5" fill="#A32E1E"/></svg></div></div>'
-            '<div class="dlanes">%s</div>'
+            '%s<circle cx="150" cy="32" r="3" fill="#14161A"/>'
+            '%s</svg></div></div>'
+            '<div class="dlanes" style="--n:%d">%s</div>'
             '<div class="dlegend">%s</div></div></div>') % (
-        hero[0]["prompt"], "".join(lanes), " ".join(legend))
-
-
+        hero[0]["prompt"], fan, dots, n, "".join(lanes), " ".join(legend))
 def audio_rows(products):
     u"""语音类的文件凭证，塞进凭证带同一个 .recs 网格里。
 
@@ -1302,11 +1427,12 @@ def main():
     # 里面有两个不同输入和一个再剪辑产物 —— 前提不再成立, aria-label 会写成
     # "6 real clips made from one prompt" 这种假话。所以首屏只收同一 prompt 的视频组;
     # 新证据在文章页的出处条与凭证里, 一处没少。
-    hero = run_items([p for p in prods.values() if p.get("category") == "ai_video"])
-    ht = hero_topic(topics, prods)
+    hero = hero_products(prods)
+    ht = hero_topic(topics, prods, hero)
     hero_slug = ht["slug"] if ht else ""
-    hero_cta = ("Read the %d-way test" % len(hero)) if hero else "Browse all checks"
-    closing_cta = ("Open the %d-way comparison" % len(hero)) if hero else "Browse all checks"
+    way_n = len(run_items([prods[i] for i in ht["products"] if i in prods])) if ht else len(hero)
+    hero_cta = ("Read the %d-way test" % way_n) if hero else "Browse all checks"
+    closing_cta = ("Open the %d-way comparison" % way_n) if hero else "Browse all checks"
     rows = []
     for t in topics:
         its = [prods[i] for i in t["products"] if i in prods]
@@ -1332,7 +1458,11 @@ def main():
     idx_html = idx.render(site_name=cfg["site_name"], tagline=cfg["site_tagline"], base_url=out,
                           posts=sorted(topics, key=lambda x: x.get("priority")), prods=prods,
                           today=today.isoformat(), hero=hero, rows=rows,
-                          hero_prompt=hero[0]["prompt"] if hero else "", hero_dur=5,
+                          hero_prompt=hero[0]["prompt"] if hero else "",
+                          hero_dur=hero_duration(hero),
+                          hero_word=WORD.get(len(hero), str(len(hero))),
+                          way_word=WORD.get(way_n, str(way_n)),
+                          slabs_html=hero_slabs(hero),
                           meter=meter_rows(hero),
                           hero_slug=hero_slug, hero_cta=hero_cta,
                           closing_cta=closing_cta,

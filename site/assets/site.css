@@ -74,7 +74,7 @@ a{color:inherit;text-decoration:none;}
 /* 不要给首屏套 display:flex;flex-direction:column —— 那会让每个子元素变成 flex item，
    margin:0 auto 在交叉轴上压过 stretch，把它们缩成内容宽度居中，
    实测报头 622px / 标题 747px / prompt 872px，四条左边缘各不相同(container-edges 的病根)。 */
-.strip{max-width:var(--col);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
+.strip{max-width:var(--col);margin:0 auto;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2px;}
 .cell{margin:0;background:var(--paper);}
 .well{position:relative;background:var(--frame);height:380px;overflow:hidden;}
 .well img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;}
@@ -216,7 +216,7 @@ footer.foot .f b{font-weight:600;}
 .tool-block dl{margin:12px 0 0;}
 .tool-block dt{font-family:var(--display);font-weight:600;font-size:12px;color:var(--muted);padding-top:11px;}
 .tool-block dd{margin:2px 0 0;font-size:16px;line-height:1.5;}
-.strip.mobile{grid-template-columns:repeat(3,84vw);gap:10px;overflow-x:auto;
+.strip.mobile{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84vw;gap:10px;overflow-x:auto;
   scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
 .strip.mobile .cell{scroll-snap-align:center;}
 .strip.mobile .well{height:47vw;}
@@ -227,7 +227,7 @@ footer.foot .f b{font-weight:600;}
   body{font-size:17px;}
   .claim{font-size:31px;padding:30px 0 18px;}
   .art h1{font-size:32px;}
-  .strip{grid-template-columns:repeat(3,calc(100vw - 44px));gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
+  .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc(100vw - 44px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
   .cell{scroll-snap-align:center;}
   .well{height:calc((100vw - 44px) * 0.5625);}
   .strip.solo{grid-template-columns:minmax(0,1fr);gap:18px;}
@@ -507,7 +507,7 @@ button.stamp[aria-expanded=true]::after{transform:rotate(225deg) translateY(-2px
 .dinput span{font-style:italic;font-size:16px;line-height:1.45;}
 .dfan{height:64px;position:relative;}
 .dfan svg{position:absolute;inset:0;width:100%;height:100%;}
-.dlanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;}
+.dlanes{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px;margin-top:22px;}
 .dlane{border-top:1px solid var(--rule);padding-top:13px;min-width:0;}
 .dhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;}
 .dhead i{white-space:nowrap;}
