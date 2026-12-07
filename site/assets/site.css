@@ -429,8 +429,10 @@ button.stamp[aria-expanded=true]::after{transform:rotate(225deg) translateY(-2px
 
 /* ══ 大字量块: 关键数字必须跳出来 ═══════════════════
    正文宽度锁在 68ch, 这块故意铺满栏宽 —— 数字比句子宽, 读的时候眼睛会先撞到它。 */
+/* 块数自适应: 1 块铺满、2 块两列、3 块三列。以前写死 repeat(3,...),
+   单品页只有一块时右边空三分之二, 看着像版式坏了(2026-12-07 用户抓到)。 */
 .slabs{max-width:var(--col);margin:var(--gap) auto 0;display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;}
 .slab{padding:20px 0 24px;border-top:1px solid var(--ink);}
 .slab .big{font-family:var(--display);font-weight:700;font-size:56px;line-height:.86;
   letter-spacing:-.045em;font-variant-numeric:tabular-nums;}

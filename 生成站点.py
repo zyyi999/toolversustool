@@ -248,6 +248,14 @@ def build_comparison(topic, products, cfg, seed):
                       lc(p["verdict"]["weak_at"]).rstrip(".")))
         parts.append(affiliate_block(p, cfg))
 
+    # 两两对撞的意图（如 "elevenlabs vs speechify"）常常落在三向页上。
+    # 与其为它开一页跟现有页 90% 重复（自我蚕食），不如在现有页里给一段
+    # 只回答这两家的话。内容来自 topics.yaml, 生成器不写死任何产品名。
+    note = (topic.get("pair_note") or {}) if isinstance(topic.get("pair_note"), dict) else {}
+    if note:
+        parts.append("<h2>%s</h2>" % note["h2"])
+        for para in note.get("body") or []:
+            parts.append("<p>%s</p>" % para)
     parts.append("<h2>So which one?</h2>")
     parts.append("<p>%s</p>" % pick(TRANSITIONS, seed + 2))
     for p in products:
@@ -542,6 +550,9 @@ def build_faq(topic, products, seed):
              "want is still the wrong tool."),
         ]
 
+    # 可选的两两问答: 直接接住 "X vs Y" 这种只提两家的问法, 也进 JSON-LD
+    for q, a in (topic.get("pair_faq") or []):
+        qa.append((q, a))
     qa.append(("Do the authors get paid for recommending one?",
                "Every spec on this page is taken from the vendor's own published pages, and the date at "
                "the top shows when that check last happened. We only describe hands-on use for a tool "
@@ -798,17 +809,27 @@ def build_slabs(items):
         parts.append('<div class="slab"><div class="big">%d</div><div class="lab">%s</div></div>' % (lo, line))
     heard = [r for r in runs if r["heard"]]
     if len(heard) > 1:
+        # "Not three versions" 的 three 以前写死, 两家的页面也会说"不是三个版本"。
+        # 数量词一律跟着实际家数走(与 pull_statement 同一口径)。
+        w = {2: "two", 3: "three", 4: "four", 5: "five"}.get(len(heard), str(len(heard)))
         parts.append('<div class="slab"><div class="big">%d</div><div class="lab">'
-                     'different films from one sentence. Not three versions of the same shot &#8212; '
-                     'different shots.</div></div>' % len(heard))
+                     'different films from one sentence. Not %s versions of the same shot &#8212; '
+                     'different shots.</div></div>' % (len(heard), w))
     # 只有真的会生成画面的产品才配进"干净导出"这一格。
     # CapCut 这类剪辑器不产帧, 把它算成"一条干净导出"数字没错但说法误导。
     gen = [p for p in items if p.get("category") == "ai_video"]
     other = [p for p in items if p.get("category") != "ai_video"]
-    if len(gen) > 1:
+    # 以前要求 len(gen) > 1, 于是单品页(含 PixVerse 定价页)整块消失。
+    # 但"免费导出干不干净"对一家工具同样是可实测的事实, 没有理由不说。
+    if gen:
         clean = sum(1 for p in gen if p["facts"].get("watermark_on_free") is False)
-        tail = "All %d of the generators stamp a logo." % len(gen) if clean == 0 else \
-               "%d of %d generators ship without one." % (clean, len(gen))
+        n = len(gen)
+        if n == 1:
+            tail = ("The generator here stamps a logo." if clean == 0 else
+                    "The generator here ships without one.")
+        else:
+            tail = ("All %d of the generators stamp a logo." % n if clean == 0 else
+                    "%d of %d generators ship without one." % (clean, n))
         if other:
             tail += " %s here %s an editor, so there is no frame to stamp." % (
                 natjoin([p["name"] for p in other]), "is" if len(other) == 1 else "are")

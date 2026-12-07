@@ -72,6 +72,14 @@ topics:
     target_keyword: "speechify vs elevenlabs"
     products: [speechify, elevenlabs, murf]
     blurb: "A listening app and two voiceover studios are not the same purchase."
+    pair_note:
+      h2: "If it is only ElevenLabs and Speechify"
+      body:
+        - "Most people searching this pair are not asking which voice is nicer. They are asking a different question without naming it: am I buying something to listen to, or something to publish with. Speechify is the first. ElevenLabs is the second."
+        - "That distinction wrecks the obvious price comparison. Speechify Premium is $29 a month, or $139 a year. ElevenLabs Starter is $6 a month. Reading those two numbers side by side makes Speechify look five times as expensive, but they do not buy the same thing: one is a personal listening subscription, the other is a credit allowance you convert into files you are allowed to ship."
+        - "So if the job is narration inside your own video, ElevenLabs answers it and its licence comes from the cheapest paid plan upward - the free tier is explicitly not licensed for commercial use. For Speechify we could not confirm any publishing licence as of 30 Nov 2026, which is why the table shows a dash in that row rather than a guess. Where ElevenLabs does bite back is length: one generation caps at 10,000 characters on v4, so a long script gets chunked and stitched."
+    pair_faq:
+      - ["ElevenLabs vs Speechify - which one do I actually need?", "Decide by what happens to the audio afterwards. If you want text read back to you - articles, PDFs, the commute - that is Speechify, at $29 a month or $139 a year for Premium. If you want files you can publish, that is ElevenLabs: a commercial licence comes with Starter at $6 a month, while its free tier is not licensed for commercial use. We could not confirm a publishing licence for Speechify as of 30 Nov 2026, so the table shows a dash there instead of inventing one."]
     priority: 9
 
   - slug: kling-ai-vs-hailuo-ai
