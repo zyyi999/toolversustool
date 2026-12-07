@@ -115,37 +115,74 @@ def fact_table(items, key, label):
 WORD = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}
 
 
+def ran_products(products):
+    u"""「我们真的用过哪几个」的唯一判据 = hands_on（合同里说"实测"的唯一凭据字段）。
+
+    2026-12-07 踩的坑: 这个判据以前一律用 run_items(), 而 run_items 要求产品有
+    poster 画面。语音工具没有画面, 于是 murf-vs-elevenlabs 的首屏大字写成
+    "Nobody here has opened either one", 同页 masthead 却是 "hands-on verified" ——
+    自己跟自己打架, 而且否掉了我们真做过的运行。画面归画面, 跑没跑归跑没跑。"""
+    return [p for p in products if p.get("hands_on") or p.get("run")]
+
+
 def pull_statement(products):
-    u"""首屏那句大字只许说真做过的事(法律红线 2: 禁止写没真实执行过的实测)。
+    u"""首屏那句大字只许说真做过的事(法律红线 2), 而且每个修饰词都要有出处。
 
     2026-12-03 实测: 这里原先钉死一句 "Same prompt, same day, same free account.
-    Three different films.", 六个对比页里五个一家都没跑过, 两家产品的页面也照写
-    "Three"。改成按 run 证据分四种说法, 没跑过就明说没跑过。"""
+    Three different films.", 六个对比页里五个一家都没跑过, 两家的页面也照写 Three。
+    2026-12-07 又踩一次: 判据错用 run_items(要求画面), 语音工具被算成"没跑过",
+    与同页 hands-on verified 自相矛盾。现在按三个独立事实组句:
+    跑没跑(hands_on) / 同不同一天(hands_on 或 fetched_at) / 同不同输入(prompt)。
+    没有画面时, 就把"没有画面"这件事说出来, 不装作没跑过。"""
     n = len(products)
-    ran = len(run_items(products))
+    ran = ran_products(products)
+    shown = run_items(products)
     word = WORD.get(n, str(n))
-    if ran == n and all(p.get("category") == "ai_video" for p in products):
-        return ('<div class="pull"><p>Same prompt, same day, each on a free account.'
-                '<br><em>%s different films.</em></p></div>' % WORD.get(ran, str(ran)))
-    if ran == n:
-        return ('<div class="pull"><p>Same brief, same day, each on a free account.'
-                '<br><em>%s different results.</em></p></div>' % WORD.get(ran, str(ran)))
-    if ran:
-        lead = "We ran one of the %s named here." % word.lower() if ran == 1 else \
-               ("We ran %d of the %s named here." % (ran, word.lower()))
+    which = {1: "it", 2: "either one"}.get(n, "any of these")
+    if len(ran) != n:
+        if not ran:
+            return ('<div class="pull"><p>Nobody here has opened %s.'
+                    '<br><em>Everything below is read off their own pages, and dated.'
+                    '</em></p></div>' % which)
+        lead = ("We ran one of the %s named here." % word.lower() if len(ran) == 1
+                else "We ran %d of the %s named here." % (len(ran), word.lower()))
         return ('<div class="pull"><p>%s<br><em>The rest is read off their own pages.'
                 '</em></p></div>' % lead)
-    # 主语是 Nobody, 单数, 动词恒为 has; 只有代词随家数变。
-    which = {1: "it", 2: "either one"}.get(n, "any of these")
-    return ('<div class="pull"><p>Nobody here has opened %s.'
-            '<br><em>Everything below is read off their own pages, and dated.'
-            '</em></p></div>' % which)
+
+    days = set()
+    for p in ran:
+        d = str(p.get("hands_on") or p.get("fetched_at") or "")
+        if d:
+            days.add(d)
+    prompts = [str((p.get("run") or {}).get("prompt") or "") for p in ran]
+    prompts = [x for x in prompts if x]
+    uniq = list(dict.fromkeys(prompts))
+    same_day = len(days) == 1
+    same_input = bool(uniq) and (len(uniq) == 1 or all(min(uniq, key=len) in x for x in uniq))
+    video = all(p.get("category") == "ai_video" for p in products)
+    noun = "films" if video else "outputs"
+
+    if same_input and same_day:
+        head = "Same prompt" if (video and len(uniq) == 1) else "Same script"
+        return ('<div class="pull"><p>%s, same day, each on a free account.'
+                '<br><em>%s different %s.</em></p></div>' % (head, word, noun))
+    if same_input:
+        return ('<div class="pull"><p>Same script, run on different days.'
+                '<br><em>%s different %s - each one dated on this page.</em></p></div>'
+                % (word, noun))
+    if shown and len(shown) == n:
+        lead = "Both ran here" if n == 2 else "All %s ran here" % word.lower()
+        return ('<div class="pull"><p>%s on our own accounts.'
+                '<br><em>Different inputs, so this page never claims one shared prompt.'
+                '</em></p></div>' % lead)
+    lead = "Both ran here" if n == 2 else "All %s ran here" % word.lower()
+    tail = ("Neither hands us a frame - these tools give you sound, not pictures."
+            if n == 2 else
+            "None of them hands us a frame - these tools give you sound, not pictures.")
+    return ('<div class="pull"><p>%s on our own free accounts.<br><em>%s</em></p></div>'
+            % (lead, tail))
 
 
-# 轴按品类定。同一个 facts 字段在不同品类里回答的根本不是同一个问题:
-#   max_clip 在 ai_video 是"单条时长上限", 在 ai_voice 是"每月语音分钟数"
-#   或"单次字符数", 在 ai_avatar_video 是"按积分计费不看时长", 在 short_drama 是 n/a。
-# 以前所有品类共用一句"Clip length", 等于有一半页面在拿错的问句问数据。
 AXES = {
     "ai_video": [("free_tier", "Free tier"), ("watermark_on_free", "Watermark on free exports"),
                  ("max_clip", "Clip length"), ("paid_from", "Paid from"),
@@ -343,8 +380,12 @@ def sourcing_note(products):
     以前 build_review 一律写"下面的数字都读自厂商自己的套餐页": 对 PixVerse 这种
     我们自己花过积分的产品, 那句话把实测数据说成了二手转述; 而它的套餐网格其实是
     客户端渲染、我们根本读不到 —— 一句硬编码同时犯了贬低实测与吹嘘来源两种错。"""
-    ran = len(run_items(products))
+    ran = len(ran_products(products))
+    shown = len(run_items(products))
     if ran and ran == len(products):
+        if shown == 0:
+            return ("Every number on this page came out of an account we opened ourselves, "
+                    "or off the vendor&#39;s own pages - the page says which.")
         return ("The files below came out of our own account; the prices are read off the "
                 "vendor&#39;s own pages, and this page says which is which.")
     if ran:
@@ -354,7 +395,7 @@ def sourcing_note(products):
 
 def review_opener(products, seed):
     u"""单品页开场句同样按证据分池: 没跑过才可以说"数字都来自套餐页"。"""
-    pool = REVIEW_OPENERS_RUN if run_items(products) else REVIEW_OPENERS
+    pool = REVIEW_OPENERS_RUN if ran_products(products) else REVIEW_OPENERS
     return pick(pool, seed + 1)
 
 
@@ -665,12 +706,18 @@ CLOSERS_TERMS = [
 
 def opener(products, seed):
     u"""开场句按证据选池: 只有整页产品都真跑过, 才可以说"我们自己做的文件"。"""
-    pool = OPENERS if len(run_items(products)) == len(products) else OPENERS_TERMS
+    # 两个条件都要: 跑过(否则是假实测), 且确实是出画面的视频工具(否则"渲染队列"
+    # "第二条片子"这种说法对语音与数字人平台根本不成立)。12-07 就栽在只看前者。
+    pool = (OPENERS if len(ran_products(products)) == len(products)
+            and all(p.get("category") == "ai_video" for p in products)
+            else OPENERS_TERMS)
     return pick(pool, seed + 1)
 
 
 def closer(products, seed):
-    pool = CLOSERS if len(run_items(products)) == len(products) else CLOSERS_TERMS
+    pool = (CLOSERS if len(ran_products(products)) == len(products)
+            and all(p.get("category") == "ai_video" for p in products)
+            else CLOSERS_TERMS)
     return pick(pool, seed + 3)
 
 
@@ -958,6 +1005,41 @@ def build_diagram(hero):
         hero[0]["prompt"], "".join(lanes), " ".join(legend))
 
 
+def evidence_headline(runs):
+    u"""出处条那行标题不许一律说 "one prompt"。
+
+    12-07 之后同页可能出现: 逐字贴稿(Colossyan)、加指令的同一段稿(Syren 那句
+    "do not rewrite")、以及我方旧素材再剪辑(CapCut)。把三种输入说成"一条 prompt"
+    就是假话。判据用数据本身: 全同 / 最短那条是其余的子串(同一稿子不同指令) / 真不同。"""
+    n = len(runs)
+    ps = [str(r.get("prompt") or "") for r in runs]
+    uniq = list(dict.fromkeys([p for p in ps if p]))
+    if len(uniq) <= 1:
+        head = "one prompt"
+    else:
+        core = min(uniq, key=len)
+        if core and all(core in p for p in uniq):
+            head = "the same script, given differently"
+        else:
+            head = "%d different inputs" % len(uniq)
+    return "Evidence &mdash; %s, %d export%s, no re-rolls" % (
+        head, n, "" if n == 1 else "s")
+
+
+def prompt_block(runs):
+    u"""只有一条 prompt 时才给复制按钮; 输入不同就逐条列明, 不假装共用。
+    复制按钮是 getElementById("copy") 单例, 放多个会互相抢, 所以多输入时不放。"""
+    uniq = list(dict.fromkeys([str(r.get("prompt") or "") for r in runs]))
+    uniq = [u for u in uniq if u]
+    if len(uniq) <= 1:
+        p = uniq[0] if uniq else ""
+        return ('<p class="pp"><b>Prompt</b> &mdash; <span class="q">%s</span>'
+                '<button class="btn ghost" id="copy" type="button" data-copy="%s">Copy it</button></p>'
+                % (p, p))
+    return "".join('<p class="pp"><b>Prompt &middot; %s</b> &mdash; <span class="q">%s</span></p>'
+                   % (r["name"], r["prompt"]) for r in runs if str(r.get("prompt") or ""))
+
+
 def build_stage(hero):
     u"""文章页的钉住叙事: 三格画面钉住, 三段文字滚过去,
        滚动进度同步推三条片子的 currentTime。少于 2 条不成立。"""
@@ -1103,6 +1185,8 @@ def main():
                          body=body, faq=faq, jsonld=jsonld,
                          affiliate_live=any(aff_configured(x, cfg) for x in items),
                          run=runs, prompt=prompt, heard=heard, slabs=slabs,
+                         headline=evidence_headline(runs) if runs else "",
+                         prompt_html=prompt_block(runs) if runs else "",
                          stage=stage,
                          counts={"posts": len(topics), "run": len(run_items(list(prods.values())))},
                          checked=ck_full, checked_short=ck_short,
@@ -1160,7 +1244,13 @@ def main():
 
     out = cfg["site_domain"].rstrip("/")
     # 首页证据带顺序 = products.yaml 的书写顺序, 不临时编一个排名出来
-    hero = run_items(list(prods.values()))  # poster/clip 保持根相对路径
+    # 首屏那三格的前提是"同一条 prompt、并排比成品"(合同 3 节与 5 节): 图示写死
+    # ONE PROMPT TYPED IDENTICALLY、SVG 只画三条泳道、积分条按 credits/条 互比、
+    # 滑块 MD=min(5, 最短片长)。12-07 补进语音与数字人素材后 run_items 变成 6 条,
+    # 里面有两个不同输入和一个再剪辑产物 —— 前提不再成立, aria-label 会写成
+    # "6 real clips made from one prompt" 这种假话。所以首屏只收同一 prompt 的视频组;
+    # 新证据在文章页的出处条与凭证里, 一处没少。
+    hero = run_items([p for p in prods.values() if p.get("category") == "ai_video"])
     ht = hero_topic(topics, prods)
     hero_slug = ht["slug"] if ht else ""
     hero_cta = ("Read the %d-way test" % len(hero)) if hero else "Browse all checks"
@@ -1196,7 +1286,7 @@ def main():
                           closing_cta=closing_cta,
                           diagram=build_diagram(hero),
                           checked=ck_run_full, checked_short=ck_run_short,
-                          counts={"posts": len(topics), "run": len(hero)})
+                          counts={"posts": len(topics), "run": len(run_items(list(prods.values())))})
     (SITE / "index.html").write_text(apply_versions(idx_html, _ver), encoding="utf-8", newline="\n")
 
     # Cloudflare Pages 读站根的 _headers。带版本号的资源可以放心 immutable;

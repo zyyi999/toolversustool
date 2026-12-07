@@ -173,7 +173,9 @@ def main():
             continue
         by_id = {p["id"]: p for p in prods}
         its = [by_id[i] for i in t.get("products", []) if i in by_id]
-        ran = [p for p in its if p.get("run")]
+        # 判据与合同对齐: hands_on 才是「我们真的用过」的唯一凭据字段。
+        # 只看 run 会要求有画面记录才算跑过, 语音工具没画面就被误判成没跑(2026-12-07 实测)。
+        ran = [p for p in its if p.get("hands_on") or p.get("run")]
         if len(ran) != len(its):
             weak.append("%s: pull 声称同一 prompt/账号实测, 实际只有 %d/%d 真跑过" % (slug, len(ran), len(its)))
         for w, num in NUMWORD.items():
@@ -199,10 +201,40 @@ def main():
         if not hits:
             continue
         its = [by_id2[i] for i in t.get("products", []) if i in by_id2]
-        if not its or len([p for p in its if p.get("run")]) != len(its):
+        if not its or len([p for p in its if p.get("hands_on") or p.get("run")]) != len(its):
             over.append("%s -> %s" % (f.relative_to(SITE).as_posix(), ", ".join(hits)))
     if over:
         fails.append("未全部实测的页面使用了「我们做了文件」类说法(红线 2): %s" % "; ".join(over[:6]))
+
+    # I. 同页自相矛盾检查。2026-12-07 的 bug 正是这个形态: murf-vs-elevenlabs 首屏写
+    #    "Nobody here has opened either one", 同页 masthead 却写 "hands-on verified" ——
+    #    因为生成器把"跑没跑过"的判据错接到了 run_items(要求有画面)上, 语音工具没画面
+    #    就被算成没跑过。人眼读一遍能发现, 但只有写进闸门才不会下次再犯(D-209② 的教训)。
+    contra = []
+    for f in pages:
+        t = topic_by_slug.get(f.parent.name)
+        if not t:
+            continue
+        its = [by_id2[i] for i in t.get("products", []) if i in by_id2]
+        if not its:
+            continue
+        ran = [p for p in its if p.get("hands_on") or p.get("run")]
+        low = f.read_text(encoding="utf-8").lower()
+        pm = re.search(r'<div class="pull">(.*?)</div>', low, re.S)
+        pull = pm.group(1) if pm else ""
+        if "nobody here has opened" in pull and ran:
+            contra.append("%s: 首屏说没人打开过, 实际 %d/%d 有 hands_on" % (
+                f.parent.name, len(ran), len(its)))
+        if "hands-on verified" in low and not ran:
+            contra.append("%s: 标了 hands-on verified, 但没有任何 hands_on 字段" % f.parent.name)
+        if "each on a free account" in pull and len(ran) != len(its):
+            contra.append("%s: 说每家都在免费账号跑过, 实际只 %d/%d" % (
+                f.parent.name, len(ran), len(its)))
+        if any(k in low for k in ("the render queue", "usually on clip two")) and \
+                not all(p.get("category") == "ai_video" for p in its):
+            contra.append("%s: 非视频品类却用了渲染队列/第二条片子的说法" % f.parent.name)
+    if contra:
+        fails.append("同页证据自相矛盾: %s" % "; ".join(contra[:6]))
 
 main()
 

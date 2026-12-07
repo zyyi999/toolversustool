@@ -55,6 +55,7 @@ products:
       - "The vendor also publishes an API price per minute of output, side by side with its competitors: PixVerse V6 at $4.80 per minute, against Grok Imagine 720p at $4.20, Kling 3.0 Omni at $13.44 and VEO 3.1 at $24.00. Read off pixverse.ai on 7 Dec 2026. One caveat worth stating plainly: that page attributes only its Model ELO ranking scores to Artificial Analysis (dated 2 Apr 2026) and names no source for the per-minute prices - so treat the prices as the vendor's own figures, not a third-party audit."
       - "What we could not read: the subscription plan grid on pixverse.ai renders client-side, so no plan price on this page comes from that page today. Our 1 Dec 2026 reading put the entry plan at about $9.99 a month; that is the only plan price we state here, and it carries that date."
       - "Promotions move, and they are easy to misread. On 7 Dec 2026 the page advertised three separate offers: up to 59% off first-year annual plans, up to 50% extra credits on credit packs, and member-only model deals through Dec 7. Only the model deals carry that date. The countdown beside the plan offer was blank when we read it, so we cannot tell whether it was still live. A running promotion is not a standing price, and we do not write it as one."
+
   - id: hailuo
     name: Hailuo AI
     category: ai_video
@@ -98,6 +99,7 @@ products:
     verdict:
       best_for: "Realistic people, movement-heavy shots"
       weak_at: "Stylised / anime looks"
+
 
   - id: kling
     name: Kling AI
@@ -146,6 +148,7 @@ products:
       best_for: "Longer scenes, talking-head clips"
       weak_at: "Fast turnaround on free tier queues"
 
+
   - id: capcut
     name: CapCut
     category: editor
@@ -153,25 +156,44 @@ products:
     affiliate: https://www.capcut.com/partners/affiliate-program
     affiliate_terms: "Commission on Pro subscriptions in US/UK/DE/FR"
     applied_at: "Impact 通知 2026-12-03：CapCut Affiliate Program declined your application. = 已拒（原申请提交时间未入台账；12-04 11:20 复查时在通知中心读到拒绝回执，此前 12-03 报告未覆盖）"
-    fetched_at: "2026-11-29"
     verify_status: declined
+    fetched_at: "2026-12-07"
+    hands_on: "2026-12-07"
+    media_verified: true
+    run:
+      prompt: "Our own PixVerse export from 1 Dec 2026, imported and cut at 3 s"
+      poster: /media/capcut.jpg
+      clip: /media/capcut.mp4
+      spec: "1916x1080 / 30 fps / 3.09 s / 3.3 MB"
+      heard: "Our PixVerse clip, trimmed - the PixVerse.ai badge comes along, CapCut adds nothing"
+      cost: "Free plan, no credits consumed by the export"
+      watermark: "None added by CapCut; the top-right badge in the frame is PixVerse's, from the source clip"
+      receipts:
+        - "ffprobe: h264 1916x1080 30 fps, aac 44100 Hz stereo; 3.085283 s, 3.3 MB"
+        - "SHA256 DA01EAA1416DA5AC60B2AD19D6A4768242FF1C24D10FAD05A5DC5817548A00D7 - the file published at /media/capcut.mp4 is that export byte for byte"
+        - "A real edit, not a transcode: our 1 Dec pixverse.mp4 imported, split at 3 s, second half deleted, exported"
+        - "Free export offered 360/480/720/1080p, MP4 or MOV, 24-60 fps and three quality tiers, with no CapCut watermark and no promo tail (last frame checked)"
+        - "The 1920-wide source came out 1916 wide - CapCut adjusts the width, so we publish the number we measured"
+        - "Pricing dialog on 7 Dec 2026 states Free = 'No access to AI features' (CNY: Pro ¥220 first month then ¥2,180; Ultra ¥7,500 then ¥12,600; Teams ¥260 per seat). USD equivalent unconfirmed"
+        - "Only the basic import-cut-export flow was tested. CapCut's AI features were not touched, so this page makes no claim about them"
     facts:
-      free_tier: "Most editing features free; some assets gated"
-      paid_from: "CapCut Pro subscription"
+      free_tier: "Measured 7 Dec 2026: import, split, delete and export all worked on the free plan, up to 1080p, with no watermark and no promo tail"
+      paid_from: "Pricing dialog read in CNY on 7 Dec 2026: Pro ¥220 first month then ¥2,180, Ultra ¥7,500 then ¥12,600, Teams ¥260 per seat. USD equivalent unconfirmed"
       max_clip: "No generation limit - it is an editor"
       watermark_on_free: false
-      commercial_use: "Check per-asset licence for commercial work"
-      signature: "Auto captions, templates, cross-platform"
+      commercial_use: "unconfirmed as of 7 Dec 2026 - the pricing dialog puts every AI feature behind a paid plan ('No access to AI features' on Free), and we did not test those features"
+      signature: "Free editing and clean 1080p export; the AI tooling is what sits behind the paywall"
     facts_short:
-      free_tier: "Most editing free, some assets gated"
-      max_clip: "Not a generator"
+      free_tier: "1080p export free, no watermark"
+      max_clip: "No generation limit"
       watermark_on_free: "No"
-      paid_from: "CapCut Pro subscription"
-      commercial_use: "Check the per-asset licence"
-      signature: "Auto captions and templates"
+      paid_from: "Pro ¥220 first month (CNY page)"
+      commercial_use: "unconfirmed as of 7 Dec 2026"
+      signature: "Clean free exports; AI features paid"
     verdict:
-      best_for: "Finishing AI clips into a posted Short"
-      weak_at: "Generating footage from nothing"
+      best_for: "Cutting and exporting a clip for free with nothing stamped on it"
+      weak_at: "AI features on a free account - the pricing dialog says Free has no access to them"
+
 
   - id: reelshort
     name: ReelShort
@@ -201,6 +223,7 @@ products:
       best_for: "Creators promoting drama clips for revenue share"
       weak_at: "Free full-series watching"
 
+
   - id: dramabox
     name: DramaBox
     category: short_drama
@@ -226,6 +249,7 @@ products:
       best_for: "Pitching finished drama content to its four collaboration mailboxes"
       weak_at: "Creator payouts - no revenue-share rate is published anywhere on dramabox.com"
 
+
   - id: murf
     name: Murf
     category: ai_voice
@@ -234,25 +258,27 @@ products:
     affiliate_terms: "20% recurring commission for up to 24 months; 90-day cookie; dashboard and payouts via PartnerStack (PayPal or Stripe)"
     applied_at: "2026-11-30 PartnerStack 提交 待审；12-02 13:10 发站内催审；12-02 15:10 品牌回复 Welcome to the Murf AI partner program = 已批准。12-02 17:05 后台核对：/home 状态列=已启用；计划侧 绩效/链接/客户/资源 仍标 Disabled until you agree to terms of service，追踪链接取欢迎消息里的 get.murf.ai/9py8hi1r0y6e（Murf 出现在 3 篇已发布页）。12-03 11:20 复查：/murfai/links 已解锁（条款应已同意），默认链接 Murf AI home page=https://get.murf.ai/9py8hi1r0y6e 与已接线一致；Murf Pricing / text-to-speech 两条链接页面显示「正在生成中」，暂不采用；12-04 11:20 复查：/home 已启用，近90天 点击2/注册0/收入$0/待处理$0（点击较 12-03 的 1 次 +1）；/murfai/messages 无新消息；；12-06 12:04 复查：/home 已启用，近90天 点击4（与 12-04、12-05 持平，无新增）/注册0/收入$0/待处理$0/已支付$0，顶栏 0 未读通知、邀请 0；/murfai/messages 无品牌方新人工回复（最新一条 12-04 是「电子邮件营销活动」=PartnerStack 群发门户引导，非 Murf 人工）；/murfai/links 三条默认链接已全部出码：home=https://get.murf.ai/9py8hi1r0y6e（与已接线逐字一致）、Murf Pricing=https://get.murf.ai/pricing-lnpw5xbl6ee4、text-to-speech=https://get.murf.ai/text-to-speech-2e84yruw85nd（12-03 标「正在生成中」的两条现已可用，是否分页面接线待用户定）；按 D-183 未点开任何追踪链，改为线上实测 toolversustool.com/go/murf/ =200 且 noindex + rel 完整；12-07 11:3x 复查：/home 状态列=已启用，近90天 点击4（与 12-05、12-06 持平，无新增）/注册0/收入$0.00/待处理$0.00/已支付$0.00，顶栏 0 未读通知、邀请 0；/murfai/messages 无品牌方新人工回复（最新仍是 12-04 下午10:30 「电子邮件营销活动」=PartnerStack 群发门户引导）；/murfai/links 三条默认链接逐字不变，点击分布 home=4、Murf Pricing=0、text-to-speech=0（分页面尚未接线，仍待用户点头）；另 /home 顶部今日首现横幅「PartnerStack 网络审批状态：待处理 您的计划申请处于搁置状态 如果获得批准加入网络，PartnerStack 将自动为您提交此申请」，归属（账号级/计划级）未确认，不据此改判任何计划状态；今日线上复测 /go/murf/ =200、meta refresh 目标仍 get.murf.ai/9py8hi1r0y6e、noindex+rel 完整"
     affiliate_url: "https://get.murf.ai/9py8hi1r0y6e"
-    fetched_at: "2026-11-30"
     verify_status: needs_signup
+    fetched_at: "2026-12-07"
+    hands_on: "2026-12-07"
     facts:
-      free_tier: "Free plan: $0, 10 minutes of voice generation"
-      paid_from: "Basic $29/mo monthly ($19/mo yearly); Pro $39/mo ($26/mo yearly); Enterprise $147.76/mo"
-      max_clip: "Voice time per user per month: Basic 2 h, Pro 4 h, Enterprise unlimited"
-      watermark_on_free: "not verified"
-      commercial_use: "unconfirmed as of 30 Nov 2026 - check the plan page before publishing commercial work"
-      signature: "Voiceover studio plus voice APIs, AI dubbing and voice-agent products (all listed in its own nav)"
+      free_tier: "Measured 7 Dec 2026: 10 minutes of generation on signup, and the fixed script produced 27.6 s that plays in the editor - but Export is blocked. The dialog reads: You are on free plan. Upgrade to one of the paid plans to export your projects and much more"
+      paid_from: "Pricing dialog, 7 Dec 2026: Creator $19/mo ($228/yr), Business $66/mo ($792/yr), Enterprise custom"
+      max_clip: "Free plan measured at 10 minutes of generation; the pricing dialog meters paid plans by year (Creator 24 hrs, Business 96 hrs)"
+      watermark_on_free: "unconfirmed as of 7 Dec 2026 - the free plan would not export, so there is no file of ours to inspect"
+      commercial_use: "Commercial rights appear on Creator and above in the pricing dialog (read 7 Dec 2026); on the free plan you cannot export anything to license"
+      signature: "200+ voices all previewable on the free plan; MP3/WAV/FLAC and 48 kHz output once you pay"
     facts_short:
-      free_tier: "$0, 10 minutes of generation"
-      max_clip: "2 h / 4 h / unlimited per month"
-      watermark_on_free: "Not verified"
-      paid_from: "$29/mo Basic"
-      commercial_use: "Not verified"
-      signature: "Voiceover studio plus voice APIs"
+      free_tier: "10 min credits; export is paywalled"
+      max_clip: "10 min free, then hours per year"
+      watermark_on_free: "unconfirmed as of 7 Dec 2026"
+      paid_from: "$19/mo Creator"
+      commercial_use: "From Creator upward"
+      signature: "200+ voices, preview all free"
     verdict:
-      best_for: "polished explainer and marketing voiceovers without running a TTS stack"
-      weak_at: "bulk long-form audio - the monthly voice-hour caps fill up fast"
+      best_for: "Auditioning the whole voice library before paying, then exporting on a paid plan"
+      weak_at: "free downloads - the wall sits at Export, not at generation"
+
 
   - id: elevenlabs
     name: ElevenLabs
@@ -261,51 +287,88 @@ products:
     affiliate: https://elevenlabs.io/affiliates
     affiliate_terms: "Up to 22% of all payments for the first 12 months, no limits, managed via PartnerStack"
     applied_at: "2026-11-30 PartnerStack 提交 待审；12-02 13:10 发站内催审；12-02 17:05 后台复查 /home 状态列仍=申请待处理，顶栏 0 未读通知，无品牌回复（ElevenLabs 出现在 2 篇已发布页）。12-03 11:20 复查：/home 状态列仍=申请待处理，新增提示行「请阅读计划的服务条款」（尚未批准，未见条款确认入口）；消息线程 13:12 催审的回复是品牌 AI 客服「I wasn't able to find an answer... a member of the team will follow up」，非人工答复；顶栏 0 未读通知（该行为间接证据，未逐条开通知）；12-04 11:20 复查：/home 仍=申请待处理+「请阅读计划的服务条款」提示仍在；；12-06 12:02 复查：/home 状态列仍=申请待处理，提示行「请阅读计划的服务条款」仍在，点击/注册/收入全 0，顶栏 0 未读通知；/elevenlabsinc/messages 仍无新回复（最新仍是 12-02 13:12 AI 客服自动答复 +「项目团队已接到通知」，非人工答复）；12-07 11:3x 复查：/home 状态列仍=申请待处理，但 12-06 记录的那行「请阅读计划的服务条款」今日在 /home 已不再显示，代之以顶部横幅「PartnerStack 网络审批状态：待处理 您的计划申请处于搁置状态 如果获得批准加入网络，PartnerStack 将自动为您提交此申请」——横幅归属（账号级网络审批 vs 本计划）尚未确认，故不作「卡在平台侧」的结论；/elevenlabsinc 直跳 /application，H1=「已收到您的申请」，页面称更新将经 *******5960@139.com 邮件通知，报价结构原文=Earn 22% on every customer transaction for the first 12 months / business tier 11%；/elevenlabsinc/messages 团队消息无新回复（无品牌方人工答复）"
-    fetched_at: "2026-11-30"
     verify_status: needs_signup
+    fetched_at: "2026-12-07"
+    hands_on: "2026-12-07"
+    media_verified: true
+    run:
+      prompt: "Every tool on this site was checked the same way: same prompt, same settings, same day. Where the numbers come from matters more than how they look. So we keep the exports, record the dates, and show you exactly what each tool produced - including the parts that did not go well. If a claim cannot be checked, it does not get published. That is the whole method. Simple, boring, and hard to argue with."
+      clip: /media/elevenlabs.mp3
+      spec: "MP3 / 44.1 kHz / mono / 25.81 s / 429,880 bytes"
+      heard: "Jessica (Playful, Bright, Warm) - one mono take, delivered as a downloadable file"
+      credits_start: 10000
+      credits_cost: 402
+      cost: "402 characters pasted in; one generation returned two takes"
+      watermark: "None on the file we downloaded"
+      receipts:
+        - "ffprobe: mp3, 44100 Hz, mono, 25.808938 s, 429,880 bytes"
+        - "SHA256 2EF9CC958FAD23760AAD637F1D9788F5FA0557BE8A5ACBF0F942A9EF0AC5FAEA - the file published at /media/elevenlabs.mp3 is that download byte for byte"
+        - "Exported on the free plan: no upgrade dialog appeared, the MP3 came straight out"
+        - "Eleven v4 left at defaults (stability 50, similarity 75, cloning 0, auto language, MP3 44.1 kHz 128 kbps)"
+        - "Pricing page read 7 Dec 2026: Free $0 = 10,000 credits; Commercial License is listed from Starter ($6/mo) upward, not in Free"
     facts:
-      free_tier: "Free plan: $0 with 10,000 credits"
-      paid_from: "Starter $6/mo (30k credits); Creator $22/mo (121k); Pro $99/mo (600k); Scale $299/mo; Business $990/mo (yearly billing discounts each)"
+      free_tier: "Measured 7 Dec 2026: the free plan generated the fixed 72-word script and the MP3 downloaded with no upgrade prompt - 10,000 credits a month, 402 characters used"
+      paid_from: "Pricing page, 7 Dec 2026: Starter $6/mo (30k credits, commercial licence), Creator $22/mo (121k), Pro $99/mo (600k)"
       max_clip: "One generation up to 10,000 characters on Eleven v4, 5,000 on other models"
-      watermark_on_free: "not verified"
-      commercial_use: "Commercial licence included from Starter ($6/mo) upward; free tier is not licensed for commercial use"
-      signature: "Voice cloning from the cheapest paid tier and 90+ language coverage"
+      watermark_on_free: "None on the file we downloaded"
+      commercial_use: "Not on the free plan - the pricing page lists Commercial License from Starter ($6/mo) upward (read 7 Dec 2026)"
+      signature: "Voice cloning from the cheapest paid tier, 90+ languages, and one generation that returns two takes"
     facts_short:
-      free_tier: "$0, 10,000 credits"
+      free_tier: "$0, 10,000 credits; download worked free"
       max_clip: "10,000 characters per generation on v4"
-      watermark_on_free: "Not verified"
+      watermark_on_free: "None on our download"
       paid_from: "$6/mo Starter"
-      commercial_use: "Licensed from Starter upward"
-      signature: "Voice cloning from the cheap tier"
+      commercial_use: "Free not licensed; $6/mo up"
+      signature: "Two takes per run, cloning from $6"
     verdict:
-      best_for: "natural narration at volume, and one cloned voice reused across a whole channel"
+      best_for: "Free narration you can actually download, once you buy the right to publish it"
       weak_at: "long uninterrupted scripts - the per-generation character cap forces chunking"
+
 
   - id: synthesia
     name: Synthesia
     category: ai_avatar_video
-    site: https://synthesia.io
+    site: https://www.synthesia.io
     affiliate: https://www.synthesia.io/affiliates
     affiliate_terms: "Rate shown after signup; Synthesia's page only says earn commission by referring. Third-party directories report around 25% recurring via Rewardful - unconfirmed on official pages as of 2026-11-30"
-    fetched_at: "2026-11-30"
     verify_status: needs_signup
+    fetched_at: "2026-12-07"
+    hands_on: "2026-12-07"
+    media_verified: true
+    run:
+      prompt: "Use exactly this narration, do not rewrite: Every tool on this site was checked the same way: same prompt, same settings, same day. Where the numbers come from matters more than how they look. So we keep the exports, record the dates, and show you exactly what each tool produced - including the parts that did not go well. If a claim cannot be checked, it does not get published. That is the whole method. Simple, boring, and hard to argue with."
+      poster: /media/synthesia.jpg
+      clip: /media/synthesia.mp4
+      spec: "1920x1080 / 30 fps / 41.23 s / 12.9 MB"
+      heard: "Syren turned the script into design cards - 'same prompt' and 'same settings' set in type - then added a promo end card"
+      cost: "Made without an account, so no credit balance was consumed"
+      watermark: "Synthesia badge top-left throughout, plus a full-screen end card"
+      receipts:
+        - "ffprobe: h264 1920x1080 30 fps, aac 48000 Hz stereo; 41.233333 s, 12.9 MB"
+        - "SHA256 B7858D92325CF894573D9B65136F432A9C0DAD97E2319B9A8832182E58A47B76 - the file published at /media/synthesia.mp4 is that download byte for byte"
+        - "Produced through the public Syren entry on synthesia.io/features/ai-video-generator without signing in"
+        - "Account signup itself was refused: login.synthesia.io returned error=policy_denied (WorkOS block on a datacentre IP), so the workspace, team and asset features were never reached"
+        - "We asked it not to rewrite the narration. The result runs 41.2 s against 25.8 s (ElevenLabs) and 27.6 s (Murf) from the same words - Syren added scenes and an end card"
+        - "Free output carries a top-left Synthesia badge for the whole film and a full-screen end card with a QR code, synthesia.io/make and 'MADE WITH SYREN'"
+        - "Pricing shown in CNY on 7 Dec 2026: Starter ¥4,690/mo (1,250 credits, about 2 videos), Plus ¥14,490/mo (6,000 credits, about 8 videos, marked Popular), Commercial ¥15,990/mo; 36% off annually. USD equivalent unconfirmed - we do not convert"
     facts:
-      free_tier: "Basic plan: $0, 500 credits per month"
-      paid_from: "Starter $19/mo monthly ($14/mo at $168/yr); Pro $89/mo monthly ($59/mo at $708/yr); Team $99/mo per member"
-      max_clip: "Credit-metered, not clip-length-metered: Starter 1,250 credits/mo (15,000/yr), Pro 6,000 credits/mo (72,000/yr)"
-      watermark_on_free: "not verified"
-      commercial_use: "unconfirmed as of 30 Nov 2026 - check the current plan page for licence terms"
-      signature: "Presenter-style avatar video for training and onboarding; Syren voice models on every plan, seat-based workspaces above the individual tiers"
+      free_tier: "Measured 7 Dec 2026: no account was needed for the Syren generator - it produced a downloadable 1080p MP4. Account signup itself was blocked (policy_denied), so nothing behind login was tested"
+      paid_from: "Pricing page shown in CNY on 7 Dec 2026: Starter ¥4,690/mo, Plus ¥14,490/mo, Commercial ¥15,990/mo. USD equivalent unconfirmed and deliberately not converted"
+      max_clip: "Credit-metered, not clip-length-metered: the CNY page pairs 1,250 credits with about 2 videos a month on Starter"
+      watermark_on_free: "Yes - top-left badge throughout plus a full-screen promo end card with a QR code"
+      commercial_use: "unconfirmed as of 7 Dec 2026 - the blocked signup meant we never reached a licence page"
+      signature: "Presenter-style avatar video plus Syren, an assistant that rewrites your script into designed scenes rather than reading it out verbatim"
     facts_short:
-      free_tier: "$0, 500 credits per month"
-      max_clip: "Credit-metered, not length-metered"
-      watermark_on_free: "Not verified"
-      paid_from: "$19/mo Starter"
-      commercial_use: "Not verified"
-      signature: "Presenter-style avatar video"
+      free_tier: "Free 1080p download via Syren, no account"
+      max_clip: "1,250 credits ≈ 2 videos/mo (Starter)"
+      watermark_on_free: "Yes, badge + end card"
+      paid_from: "¥4,690/mo Starter (CNY page)"
+      commercial_use: "unconfirmed as of 7 Dec 2026"
+      signature: "Syren rewrites the script into scenes"
     verdict:
-      best_for: "recurring internal-comms and training videos where filming a human is impractical"
-      weak_at: "cinematic or social-first clips - it is a presentation tool, not a generative-video toy"
+      best_for: "Turning a script into a designed video without an account, if you can live with the branding"
+      weak_at: "verbatim narration and a clean export - Syren rewrites the script, and the free tier adds a badge plus a full end card"
+
 
   - id: colossyan
     name: Colossyan
@@ -314,53 +377,74 @@ products:
     affiliate: https://www.colossyan.com/affiliate-program
     affiliate_terms: "Starts at 25% recurring on referred subscriptions; higher sales tiers unlock up to 50%. Entry tier is 0-9 referrals (Standard Affiliate Partner, 25%). Commissions run up to a year, 90-day cookie, monthly payouts, Wise preferred with PayPal under certain conditions"
     applied_at: "2026-11-30T19:06  待审（Impact 通知：Thank you for applying to be a partner of Colossyan）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；12-07 11:3x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）"
-    fetched_at: "2026-11-30"
     # 25% 有双源: 宣传页 FAQ + Impact 后台"已发送"列表(2026-11-30 19:06 显示 Subscription 25%, 类别 B2B/学习)。
     # 50% 仍只是宣传页的高阶顶格, 后台未见, 不许当预期。
     verify_status: rate_confirmed_in_dashboard
+    fetched_at: "2026-12-07"
+    hands_on: "2026-12-07"
+    media_verified: true
+    run:
+      prompt: "Every tool on this site was checked the same way: same prompt, same settings, same day. Where the numbers come from matters more than how they look. So we keep the exports, record the dates, and show you exactly what each tool produced - including the parts that did not go well. If a claim cannot be checked, it does not get published. That is the whole method. Simple, boring, and hard to argue with."
+      poster: /media/colossyan.jpg
+      clip: /media/colossyan.mp4
+      spec: "1920x1080 / 30 fps / 27.97 s / 4.1 MB"
+      heard: "US-Selah reading the pasted script over a blank library scene"
+      cost: "Free allowance on the account: 30 min/month of NEO plus 3 min of NEO2, renewing every 31 days"
+      watermark: "Colossyan badge, top-right, in every frame"
+      receipts:
+        - "ffprobe: h264 1920x1080 30 fps, aac 44100 Hz stereo, plus a mov_text subtitle track; 27.966667 s, 4.1 MB"
+        - "SHA256 D33390AAB5CC311CB628C9F1A67ABD50F9B40FAE1325EDFBD302D7542FAB43CC"
+        - "The AI-watermark toggle in the generate dialog was OFF and the brand badge is still on every frame - the badge is not that switch"
+        - "Frames pulled at 2 s, 14 s and 26 s all carry the top-right badge"
+        - "Downloaded from the Library card on the free plan; no card was ever asked for"
+        - "Generation took roughly 8-10 minutes on the NEO Good setting (the page said under 15 mins)"
+        - "The default blank scene left 'Enter video title here...' and a 'Logo' placeholder on screen - visible in the published frame, because we did not fill the template"
     facts:
-      free_tier: "14-day free trial, no credit card required (stated on the affiliate page); free credits reported around $27 worth monthly with the 300+ stock avatar library"
-      paid_from: "Professional $59/mo; each extra editor seat +$30/mo"
+      free_tier: "Measured 7 Dec 2026: the free account generated and downloaded a 1080p MP4 - 30 minutes of NEO per month plus 3 minutes of NEO2, renewing every 31 days, no credit card asked"
+      paid_from: "Starter $59/mo; each extra editor seat +$30/mo (vendor plan page, 30 Nov 2026)"
       max_clip: "Credit-metered rather than clip-length-metered"
-      watermark_on_free: "not verified"
-      commercial_use: "unconfirmed as of 30 Nov 2026 - check the plan page before commercial publishing"
-      signature: "Business training and internal-comms videos; 300+ avatars, multilingual dubbing, brand kits"
+      watermark_on_free: "Yes - brand badge top-right in every frame, even with the AI-watermark toggle off"
+      commercial_use: "unconfirmed as of 7 Dec 2026 - the free plan's licence terms were not reachable during this run; paid plans remove the badge"
+      signature: "Paste-a-script avatar read: the avatar speaks the text you supply, on a template scene you can leave blank"
     facts_short:
-      free_tier: "14-day trial, no card required"
+      free_tier: "1080p download works free; 30 min/mo"
       max_clip: "Credit-metered"
-      watermark_on_free: "Not verified"
-      paid_from: "$59/mo Professional"
-      commercial_use: "Not verified"
-      signature: "Training video, 300+ avatars"
+      watermark_on_free: "Yes, top-right badge"
+      paid_from: "$59/mo Starter"
+      commercial_use: "unconfirmed as of 7 Dec 2026"
+      signature: "Avatar reads your pasted script"
     verdict:
-      best_for: "recurring training-video production where filming or rebuilding decks each quarter is the cost problem"
-      weak_at: "social-first or cinematic clips - the product is built around presenters and slides"
+      best_for: "Free 1080p avatar exports that read your script word for word, badge and all"
+      weak_at: "a clean frame - the brand badge stays even with the watermark switch off"
+
 
   - id: speechify
     name: Speechify
     category: ai_voice
-    site: https://www.speechify.com
+    site: https://speechify.com
     affiliate: https://www.speechify.com/affiliates
     affiliate_terms: "Affiliate programme advertised on site; exact rate unconfirmed as of 2026-11-30"
-    fetched_at: "2026-11-30"
     verify_status: needs_signup
+    fetched_at: "2026-12-07"
+    hands_on: "2026-12-07"
     facts:
-      free_tier: "Free tier exists with limited voices (details unconfirmed as of 30 Nov 2026)"
-      paid_from: "Premium $29/mo monthly or $139/yr"
+      free_tier: "Measured 7 Dec 2026: the basic free plan read the whole 72-word script with the default Cliff voice - no truncation and no upgrade prompt mid-playback"
+      paid_from: "Upgrade dialog read 7 Dec 2026, shown in CNY: ¥19,999/yr for the premium tier. USD equivalent unconfirmed and deliberately not converted"
       max_clip: "n/a - consumer listening app, not a generation studio"
       watermark_on_free: "n/a"
-      commercial_use: "not verified"
-      signature: "400+ voices in 60+ languages, built for listening to articles and documents rather than producing videos"
+      commercial_use: "unconfirmed as of 7 Dec 2026 - no licence terms were reachable from the free account we used"
+      signature: "400+ voices in 60+ languages for listening; the 200+ voice library, AI podcasts and summaries sit on the paid side of the same app"
     facts_short:
-      free_tier: "Free tier exists, limits unconfirmed as of 30 Nov 2026"
+      free_tier: "Whole script read free, no truncation"
       max_clip: "n/a - a listening app"
       watermark_on_free: "n/a"
-      paid_from: "$29/mo or $139/yr"
-      commercial_use: "Not verified"
-      signature: "400+ voices for listening"
+      paid_from: "¥19,999/yr shown (CNY page)"
+      commercial_use: "unconfirmed as of 7 Dec 2026"
+      signature: "Listening app; premium voices paid"
     verdict:
-      best_for: "your articles and PDFs read aloud while you commute"
-      weak_at: "creator workflows that need exports, timing control or commercial licences"
+      best_for: "Listening to a whole document in the browser without paying"
+      weak_at: "the voice library and anything generative - 200+ voices, AI podcasts and summaries are behind the paid tier"
+
 
   - id: descript
     name: Descript
@@ -386,6 +470,7 @@ products:
     verdict:
       best_for: "podcast and talking-head editing where a transcript-first workflow saves real time"
       weak_at: "generating video from a prompt - it is an editor, not a generator"
+
   - id: emergent
     name: Emergent
     category: ai_app_builder

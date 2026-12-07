@@ -10,6 +10,7 @@ topics:
     blurb: "One prompt, three exports, and what 60 credits actually buys at 720P."
     priority: 1
 
+
   - slug: best-ai-video-generator-no-watermark
     type: best
     title: "Best AI Video Generator Without a Watermark in 2026: What Our Own Exports Show"
@@ -18,13 +19,21 @@ topics:
     blurb: "All three free exports carry a logo. We looked at the frames, not the FAQ."
     priority: 2
 
+
   - slug: capcut-ai-vs-pixverse
     type: comparison
     title: "CapCut AI vs PixVerse: Do You Need Both to Post AI Clips?"
     target_keyword: "capcut ai vs pixverse"
     products: [capcut, pixverse]
-    blurb: "An editor and a generator are not competitors. Here is the handoff between them."
+    blurb: "We cut our own PixVerse clip on CapCut's free plan and exported it clean at 1080p - no CapCut mark, no promo tail."
+    pair_note:
+      h2: "The editor exports clean; the generator does not"
+      body:
+        - "A real edit, not a transcode: the PixVerse export from 1 Dec 2026 went into CapCut, was split at 3 s, the second half deleted, and exported. The free plan offered 360/480/720/1080p, MP4 or MOV, 24-60 fps and three quality tiers - with no CapCut watermark and no promo tail, which we checked on the last frame."
+        - "Two layers of branding to keep straight: the PixVerse.ai badge still visible in our CapCut frame came from the source clip, not from CapCut. PixVerse stamps it on free generations; CapCut adds nothing to free exports."
+        - "CapCut's paywall sits somewhere else. Its own pricing dialog says Free = No access to AI features. Only the basic import-cut-export flow was exercised here, so this page makes no claim about CapCut's AI features - they were never touched. One measured oddity worth stating: our 1920-wide source came out 1916 wide."
     priority: 3
+
 
   - slug: reelshort-vs-dramabox-creator-payout
     type: comparison
@@ -34,6 +43,7 @@ topics:
     blurb: "Neither app publishes a creator payout rate on its own site. Here is what each does publish, with the date we checked."
     priority: 4
 
+
   - slug: how-to-make-ai-video-for-tiktok
     type: howto
     title: "How to Make an AI Video for TikTok in 2026, Step by Step"
@@ -42,45 +52,65 @@ topics:
     blurb: "Five steps, and the two limits that decide the edit before you start."
     priority: 5
 
+
   - slug: murf-vs-elevenlabs
     type: comparison
     title: "Murf vs ElevenLabs: Which AI Voice Tool Is Worth Paying For in 2026"
     target_keyword: "murf vs elevenlabs"
     products: [murf, elevenlabs]
-    blurb: "Where each plan's ceiling sits, and which one you are likely to hit first."
+    blurb: "Same 72-word script, same day: ElevenLabs handed us a downloadable MP3, Murf stopped us at the Export button."
+    pair_note:
+      h2: "The two free walls stand in opposite places"
+      body:
+        - "Both were run on free accounts with the same 72-word script on 7 Dec 2026. ElevenLabs generated it and let us download the MP3: 429,880 bytes, mono at 44.1 kHz, 25.81 s, kept at /media/elevenlabs.mp3 with SHA256 2EF9CC958FAD23760AAD637F1D9788F5FA0557BE8A5ACBF0F942A9EF0AC5FAEA. Murf generated it too (27.6 seconds, and it barely dented the 10-minute allowance) and then refused at Export: You are on free plan. Upgrade to one of the paid plans to export your projects and much more."
+        - "So each free tier answers a different question. Murf lets you audition 200+ voices and hear the result in the editor - useful if you are still choosing a voice and not yet shipping anything. ElevenLabs lets you take the file home, but its own pricing page puts Commercial License from Starter ($6/mo) upward, not in Free. A file you may not publish is not a free pass either."
+        - "If you only ever preview, Murf's wall costs you nothing. If you intend to publish, read the licence column before the price column."
     priority: 6
+
 
   - slug: synthesia-review-2026
     type: review
     title: "Synthesia Review 2026: What the AI Avatar Platform Actually Costs"
     target_keyword: "synthesia review"
     products: [synthesia]
-    blurb: "What the credit meter converts into, and what each plan costs per month."
+    blurb: "What the credit meter converts into, what the page actually charges in yuan, and the free download we made without an account."
+    price_notes:
+      - "What the free tier gave us on 7 Dec 2026: no account needed for the Syren generator - a 1920x1080, 30 fps, 41.23 s MP4 (12.9 MB) that downloaded without a paywall, carrying a top-left Synthesia badge throughout and a full-screen promo end card with a QR code and MADE WITH SYREN."
+      - "What we could not reach: account signup was refused during this test (login.synthesia.io returned error=policy_denied, a WorkOS block on a datacentre IP). Everything behind a login - avatar library, team seats, brand kits - was never opened, so this page makes no claim about it."
+      - "Pricing exactly as the page showed it, in CNY, 7 Dec 2026: Starter ¥4,690/mo (1,250 credits, about 2 videos), Plus ¥14,490/mo (6,000 credits, about 8 videos, marked Popular), Commercial ¥15,990/mo, with 36% off annually. The USD equivalent is unconfirmed and we are not converting it - these CNY figures do not sit where Synthesia's published dollar prices sit, which is precisely why we quote one currency and flag the other."
+      - "Our script was 72 words. The two text-to-speech tools that ran the same words on the same day returned 25.8 s (ElevenLabs) and 27.6 s (Murf). Syren returned 41.2 s because it added design cards and an end card. That is not a defect - it is a different product, and the difference belongs in the table, not hidden inside a verdict."
     priority: 7
+
 
   - slug: colossyan-vs-synthesia
     type: comparison
     title: "Colossyan vs Synthesia: Which AI Avatar Platform Fits Training Videos in 2026"
     target_keyword: "colossyan vs synthesia"
     products: [colossyan, synthesia]
-    blurb: "Two avatar platforms priced against one question: how many videos a month."
+    blurb: "Both gave us a free 1080p download from the same script on 7 Dec 2026 - then stamped different things on it."
+    pair_note:
+      h2: "Same script, two different kinds of output"
+      body:
+        - "Colossyan read our script: US-Selah, pasted text, blank template scene, 27.97 s at 1080p, downloaded from the free plan with no card asked. Synthesia did not read it. We told Syren do not rewrite, and it handed back 41.2 s - our words turned into design cards (the frame published here literally reads 'same prompt' and 'same settings'), plus a promo end card."
+        - "The branding is not equivalent either. Colossyan puts a badge top-right in every frame - and the AI-watermark toggle in its generate dialog was off, so that badge is a separate thing you cannot switch off on the free plan. Synthesia puts a badge top-left for the whole film AND a full-screen end card with a QR code, synthesia.io/make and MADE WITH SYREN."
+        - "One caveat we will not paper over: Synthesia's account signup was refused during this test (login.synthesia.io returned policy_denied), so everything behind a login - avatar library, team seats, brand kits - was never reached. What is compared here is a free, no-account Syren generation against a free Colossyan account."
     priority: 8
+
 
   - slug: speechify-vs-elevenlabs-vs-murf
     type: comparison
     title: "Speechify vs ElevenLabs vs Murf: Reader App or Voiceover Studio?"
     target_keyword: "speechify vs elevenlabs"
     products: [speechify, elevenlabs, murf]
-    blurb: "A listening app and two voiceover studios are not the same purchase."
+    blurb: "Three free tiers measured against the same script on 7 Dec 2026 - each one says no to something different."
     pair_note:
-      h2: "If it is only ElevenLabs and Speechify"
+      h2: "Three free tiers, three different no"
       body:
-        - "Most people searching this pair are not asking which voice is nicer. They are asking a different question without naming it: am I buying something to listen to, or something to publish with. Speechify is the first. ElevenLabs is the second."
-        - "That distinction wrecks the obvious price comparison. Speechify Premium is $29 a month, or $139 a year. ElevenLabs Starter is $6 a month. Reading those two numbers side by side makes Speechify look five times as expensive, but they do not buy the same thing: one is a personal listening subscription, the other is a credit allowance you convert into files you are allowed to ship."
-        - "So if the job is narration inside your own video, ElevenLabs answers it and its licence comes from the cheapest paid plan upward - the free tier is explicitly not licensed for commercial use. For Speechify we could not confirm any publishing licence as of 30 Nov 2026, which is why the table shows a dash in that row rather than a guess. Where ElevenLabs does bite back is length: one generation caps at 10,000 characters on v4, so a long script gets chunked and stitched."
-    pair_faq:
-      - ["ElevenLabs vs Speechify - which one do I actually need?", "Decide by what happens to the audio afterwards. If you want text read back to you - articles, PDFs, the commute - that is Speechify, at $29 a month or $139 a year for Premium. If you want files you can publish, that is ElevenLabs: a commercial licence comes with Starter at $6 a month, while its free tier is not licensed for commercial use. We could not confirm a publishing licence for Speechify as of 30 Nov 2026, so the table shows a dash there instead of inventing one."]
+        - "Speechify read the whole 72-word script with the default Cliff voice - no truncation, no upgrade prompt mid-playback. Its no is about the library: 200+ voices, AI podcasts and summaries sit behind a paid tier, and the upgrade dialog we were shown priced that in yuan at ¥19,999 a year. We quote the page; we do not convert it."
+        - "ElevenLabs said yes to the download and no to publishing on Free - Commercial License starts at Starter, $6/mo. Murf said yes to auditioning 200+ voices and no at the Export button."
+        - "A method note worth repeating, because it bit us: Speechify in a browser with automatic page translation on will read the Chinese translation of your English script. Turn translation off before testing, or the recording you keep is not the one you think you made."
     priority: 9
+
 
   - slug: kling-ai-vs-hailuo-ai
     type: comparison
@@ -90,6 +120,7 @@ topics:
     blurb: "One prompt, two free accounts: Kling held 66 credits, Hailuo 150. Here is what each one actually bought."
     priority: 10
 
+
   - slug: pixverse-pricing-2026
     type: review
     title: "PixVerse Pricing 2026: What One Five-Second Clip Actually Costs"
@@ -97,6 +128,7 @@ topics:
     products: [pixverse]
     blurb: "We ran it on a free account: 60 credits in, 50 gone on one 5s 720p clip. The plan grid renders client-side, so this page quotes measured credits instead of invented prices."
     priority: 11
+
 # ---- 撤出归档 ----
 # descript-vs-murf-vs-speechify: 撤出排产(2026-12-02, D-136①)。
 #   原注释自认「内容缺口驱动的排产」而非需求量驱动, 且无 suggest 证据;

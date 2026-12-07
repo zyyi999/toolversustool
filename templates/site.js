@@ -123,7 +123,7 @@
         apply(Math.max(0, Math.min(DUR, cur + step)));
       });
       if (hint && window.matchMedia && matchMedia("(hover:hover)").matches === false) {
-        hint.innerHTML = "<b>swipe</b> across the three frames";
+        hint.innerHTML = "<b>swipe</b> across the " + (cells.length === 3 ? "three" : cells.length) + " frames";
       }
     }
   }

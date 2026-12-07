@@ -529,7 +529,7 @@ button.stamp[aria-expanded=true]::after{transform:rotate(225deg) translateY(-2px
   padding:14px 0 0;}
 /* 出血只做一次: 由 .stage .moment::before 负责, 基础规则再叠一层负边距就会双重出血
    (实测 1024 视口下探到 -40..1064, 造成 40px 横向溢出) */
-.moment .mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-width:var(--col);margin:0 auto;}
+.moment .mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;max-width:var(--col);margin:0 auto;}
 .moment .mcell{min-width:0;}
 .moment img,.moment video{width:100%;height:190px;object-fit:cover;display:block;}
 .moment .mcap{padding:8px 2px 0;font-family:var(--display);font-weight:700;font-size:13px;color:#EDEFF2;letter-spacing:-.01em;}

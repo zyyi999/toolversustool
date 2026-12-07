@@ -38,7 +38,7 @@
 </div>
 
 <section class="strip grab" id="sheet" data-visual tabindex="0" role="slider"
-         aria-label="{{ counts.run }} real clips made from one prompt. Drag, or use arrow keys, to scrub every clip in sync."
+         aria-label="{{ hero|length }} real clips made from one prompt. Drag, or use arrow keys, to scrub every clip in sync."
          aria-valuemin="0" aria-valuemax="{{ hero_dur }}" aria-valuenow="2" aria-valuetext="2.0 seconds">
   {% for c in hero %}<figure class="cell">
     <div class="well">
@@ -98,7 +98,7 @@
 </section>
 
 <div class="band valley"><div class="in">
-  <div class="bh"><h2>Start with the one that argues</h2><div class="bd">{{ counts.run }} exports, one sentence, raw readings attached</div></div>
+  <div class="bh"><h2>Start with the one that argues</h2><div class="bd">{{ hero|length }} exports, one sentence, raw readings attached</div></div>
   <p>The three-way page carries the frames, the credit arithmetic and the ffprobe output for each tool. Read it, then run the same prompt yourself and see whether you land on the same three films.</p>
   <div class="actions">
     <a class="btn" href="{{ base_url }}/{{ hero_slug }}/">{{ closing_cta }}</a>

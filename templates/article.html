@@ -38,15 +38,14 @@
   <div class="tldr"><p>{{ tldr }}</p></div>
 
   {% if run %}<section class="prov">
-    <div class="ph"><div class="pt">Evidence &mdash; one prompt, {{ run|length }} export{{ "" if run|length == 1 else "s" }}, no re-rolls</div><div class="pd">Checked {{ checked_short }}</div></div>
+    <div class="ph"><div class="pt">{{ headline | safe }}</div><div class="pd">Checked {{ checked_short }}</div></div>
     {% set pn = "one" if run|length == 1 else ("two" if run|length == 2 else "") %}<div class="prow{% if pn %} {{ pn }}{% endif %}">
       {% for c in run %}<div class="pc">
         <img src="{{ c.poster }}" alt="{{ c.alt }}" width="900" height="506" loading="lazy">
         <div class="pm"><b>{{ c.name }}</b><span class="ms">{% for s in c.spec %}<span>{{ s }}</span>{% endfor %}</span><i>we ran this</i></div>
       </div>{% endfor %}
     </div>
-    <p class="pp"><b>Prompt</b> &mdash; <span class="q">{{ prompt }}</span>
-      <button class="btn ghost" id="copy" type="button" data-copy="{{ prompt }}">Copy it</button></p>
+    {{ prompt_html | safe }}
     {% if heard %}<div class="heard">{% for h in heard %}<div><b>{{ h.name }}</b> {{ h.heard }}</div>{% endfor %}</div>{% endif %}
   </section>{% endif %}
 
