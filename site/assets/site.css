@@ -596,3 +596,28 @@ header.nav{background:var(--paper);}
 .closing{margin-top:0;}
 /* 报头移出首屏容器后, 首屏高度要减掉报头的 64px, 否则会顶出折叠线 */
 .hero{min-height:calc(100svh - 64px);}
+
+/* ══ 单品页出处条（2026-12-07 用户选 A）════════════════════════════
+   三列网格只有一格时右边空掉 2/3；而把那一格铺满，1280x720 的一帧会被
+   height:150px;object-fit:cover 裁成一条横切片 —— 看不见画面里有什么，
+   那是证据问题不是审美问题。所以单格改成左右两列：左边画面按原比例
+   不裁，右边放工具名 + 参数 + "we ran this"。 */
+.prov .prow.one{grid-template-columns:minmax(0,1fr);}
+.prov .prow.one .pc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:26px;align-items:start;}
+.prov .prow.one .pc img{height:auto;}
+.prov .prow.one .pm{padding-top:0;}
+@media (max-width:860px){
+  /* 窄屏上下堆叠, 画面仍不裁(基础窄屏那条 height:38vw 也是裁切, 这里一并解掉) */
+  .prov .prow.one .pc{grid-template-columns:minmax(0,1fr);gap:14px;}
+  .prov .prow.one .pc img{height:auto;}
+}
+
+/* 两格同理: 三列网格下两格会空掉三分之一。两列 + 画面不裁。
+   (三格的招牌页保持原样: 那是已批准的 3-up 组件, 且 386x150 的裁切
+    只切掉帧的上下边缘, 与单格铺满切成横条不是一回事。) */
+.prov .prow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.prov .prow.two .pc img{height:auto;}
+@media (max-width:860px){
+  .prov .prow.two .pc img{height:auto;}
+}

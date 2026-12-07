@@ -39,7 +39,7 @@
 
   {% if run %}<section class="prov">
     <div class="ph"><div class="pt">Evidence &mdash; one prompt, {{ run|length }} export{{ "" if run|length == 1 else "s" }}, no re-rolls</div><div class="pd">Checked {{ checked_short }}</div></div>
-    <div class="prow">
+    {% set pn = "one" if run|length == 1 else ("two" if run|length == 2 else "") %}<div class="prow{% if pn %} {{ pn }}{% endif %}">
       {% for c in run %}<div class="pc">
         <img src="{{ c.poster }}" alt="{{ c.alt }}" width="900" height="506" loading="lazy">
         <div class="pm"><b>{{ c.name }}</b><span class="ms">{% for s in c.spec %}<span>{{ s }}</span>{% endfor %}</span><i>we ran this</i></div>
