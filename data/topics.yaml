@@ -74,6 +74,21 @@ topics:
     blurb: "A listening app and two voiceover studios are not the same purchase."
     priority: 9
 
+  - slug: kling-ai-vs-hailuo-ai
+    type: comparison
+    title: "Kling AI vs Hailuo AI: Which AI Video Generator Is Worth Paying For in 2026"
+    target_keyword: "kling ai vs hailuo ai"
+    products: [kling, hailuo]
+    blurb: "One prompt, two free accounts: Kling held 66 credits, Hailuo 150. Here is what each one actually bought."
+    priority: 10
+
+  - slug: pixverse-pricing-2026
+    type: review
+    title: "PixVerse Pricing 2026: What One Five-Second Clip Actually Costs"
+    target_keyword: "pixverse pricing"
+    products: [pixverse]
+    blurb: "We ran it on a free account: 60 credits in, 50 gone on one 5s 720p clip. The plan grid renders client-side, so this page quotes measured credits instead of invented prices."
+    priority: 11
 # ---- 撤出归档 ----
 # descript-vs-murf-vs-speechify: 撤出排产(2026-12-02, D-136①)。
 #   原注释自认「内容缺口驱动的排产」而非需求量驱动, 且无 suggest 证据;

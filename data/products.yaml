@@ -50,6 +50,11 @@ products:
       best_for: "Stylised clips, anime motion, meme effects"
       weak_at: "Photorealistic long shots"
 
+    price_notes:
+      - "What one clip actually costs: on the free account we ran, a 5-second 720p generation took 50 of the 60 signup credits, and the daily check-in adds 30 more. So the free tier buys one clip, then a trickle - that is a trial, not a plan."
+      - "The vendor also publishes an API price per minute of output, side by side with its competitors: PixVerse V6 at $4.80 per minute, against Kling 3.0 Omni at $13.44 and VEO 3.1 at $24.00. Read off pixverse.ai on 7 Dec 2026, where those comparison figures are attributed to Artificial Analysis."
+      - "What we could not read: the subscription plan grid on pixverse.ai renders client-side, so this page quotes no plan price taken from that page. Our 1 Dec 2026 reading put the entry plan at about $9.99 a month, and that is the number we are willing to stand behind."
+      - "Promotions move. The page on 7 Dec 2026 carried a first-year annual discount of up to 59 percent with a countdown that ended that day. A running promotion is not a standing price, so we do not write it as one."
   - id: hailuo
     name: Hailuo AI
     category: ai_video
@@ -381,3 +386,25 @@ products:
     verdict:
       best_for: "podcast and talking-head editing where a transcript-first workflow saves real time"
       weak_at: "generating video from a prompt - it is an editor, not a generator"
+  - id: emergent
+    name: Emergent
+    category: ai_app_builder
+    site: https://emergent.sh
+    fetched_at: "2026-12-07"
+    facts:
+      free_tier: "Read off the vendor's own pricing page on 7 Dec 2026: a $0 plan with 10 credits a month"
+      paid_from: "Pricing page, 7 Dec 2026: Standard $20/month billed monthly or $17/month on an annual plan; Pro $200/month or $167/month annual; Business and Enterprise are quote-only"
+      max_clip: "n/a - an app builder, not a media tool"
+      watermark_on_free: "unconfirmed as of 7 Dec 2026 - the pricing page lists features and credit counts, not an export marking"
+      commercial_use: "unconfirmed as of 7 Dec 2026 - no ownership or licence terms for apps built on a paid or free plan appear on the pricing page"
+      signature: "AI app, site and workflow builder run by DeepGen AI Inc. Its pricing page sells credits: Free 10 a month, Standard 100 a month with extra credits purchasable plus GitHub integration and private hosting, Pro 750 a month with a 1M context window and custom agents"
+    facts_short:
+      free_tier: "$0, 10 credits per month"
+      max_clip: "n/a - an app builder"
+      watermark_on_free: "unconfirmed as of 7 Dec 2026"
+      paid_from: "$20/mo Standard, $200/mo Pro"
+      commercial_use: "unconfirmed as of 7 Dec 2026"
+      signature: "AI app builder, sold in credits"
+    verdict:
+      best_for: "Shipping one internal tool or landing app without a developer, on a credit plan you can try free"
+      weak_at: "Nobody here has run it - this entry carries only what the vendor publishes, so there are no screenshots and no measured output"

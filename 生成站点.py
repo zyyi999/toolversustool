@@ -159,6 +159,10 @@ AXES = {
                         ("watermark_on_free", "Watermark on free exports"),
                         ("max_clip", "How usage is metered"), ("paid_from", "Paid from"),
                         ("commercial_use", "Commercial use"), ("signature", "Known strength")],
+    "ai_app_builder": [("free_tier", "Free tier"), ("max_clip", "How usage is metered"),
+                       ("paid_from", "Paid from"),
+                       ("commercial_use", "Who owns what you build"),
+                       ("signature", "Known strength")],
     "short_drama": [("free_tier", "Free tier"), ("creator_payout", "Creator payout published?"),
                     ("paid_from", "Paid from"),
                     ("commercial_use", "Licence to re-use clips"),
@@ -312,19 +316,45 @@ REVIEW_OPENERS = [
     "If you are short on time: every number below was read off the vendor's own plan pages this month.",
 ]
 
+REVIEW_OPENERS_RUN = [
+    "One tool, one question: is it worth money in 2026? The short version, with the receipts.",
+    "Most reviews of this tool pad out with feature lists. This one sticks to three things: what is free, what it costs, what it is genuinely good at.",
+    "If you are short on time: the credit maths below came out of our own account, not off a marketing page.",
+]
+
 REVIEW_TRANSITIONS = [
     "That is the whole pitch, in plain terms.",
     "Everything else on the vendor's site is decoration around those numbers.",
 ]
 
 
+def sourcing_note(products):
+    u"""来源句必须与证据一致。
+
+    以前 build_review 一律写"下面的数字都读自厂商自己的套餐页": 对 PixVerse 这种
+    我们自己花过积分的产品, 那句话把实测数据说成了二手转述; 而它的套餐网格其实是
+    客户端渲染、我们根本读不到 —— 一句硬编码同时犯了贬低实测与吹嘘来源两种错。"""
+    ran = len(run_items(products))
+    if ran and ran == len(products):
+        return ("The files below came out of our own account; the prices are read off the "
+                "vendor&#39;s own pages, and this page says which is which.")
+    if ran:
+        return ("%d of the tools here we ran ourselves; the rest is read off vendor pages." % ran)
+    return "Numbers below were read off the vendor&#39;s own plan pages."
+
+
+def review_opener(products, seed):
+    u"""单品页开场句同样按证据分池: 没跑过才可以说"数字都来自套餐页"。"""
+    pool = REVIEW_OPENERS_RUN if run_items(products) else REVIEW_OPENERS
+    return pick(pool, seed + 1)
+
+
 def build_review(topic, products, cfg, seed):
     p = products[0]
     parts = []
-    parts.append("<p>%s</p>" % pick(REVIEW_OPENERS, seed + 1))
+    parts.append("<p>%s</p>" % review_opener(products, seed))
     parts.append("<p>Single-tool review: what %s gives you before you pay, what it costs once you do, "
-                 "and the one job it is genuinely good at. Numbers below were read off the vendor's own plan "
-                 "pages.</p>" % p["name"])
+                 "and the one job it is genuinely good at. %s</p>" % (p["name"], sourcing_note(products)))
     rows = []
     for key, label in axes_for(products):
         rows.append('<tr><th scope=row>%s</th><td data-col="%s">%s</td></tr>' % (label, label, short(p, key)))
@@ -332,11 +362,14 @@ def build_review(topic, products, cfg, seed):
     if any('class="na"' in r for r in rows):
         legend = " <b>" + NA_TEXT + "</b> means that question does not exist for this kind of tool."
     parts.append("<h2>At a glance</h2><table>"
-                 '<caption>Short answers only, read off the vendor&#39;s own plan pages. <b>'
+                 '<caption>Short answers only. ' + ("Read off our own account and the vendor&#39;s own pages. "
+                 if run_items(products) else "Read off the vendor&#39;s own plan pages. ") + '<b>'
                  + DASH + '</b> means we have no confirmed number for it: we did not run that check, '
                  'or the page does not state it. We do not invent one.' + legend + '</caption><tbody>')
     parts.extend(rows)
     parts.append("</tbody></table>")
+    for line in (p.get("price_notes") or []):
+        parts.append("<p>%s</p>" % unconfirmed_text(line, p.get("fetched_at")))
     parts.append("<h2>Who it is for</h2>")
     parts.append('<p class="lead"><b>%s</b> %s.</p>' %
                  (pick(VERDICT_LEADS, seed + 20 + sum(ord(ch) for ch in p["id"]) % 7),
@@ -437,7 +470,7 @@ def affiliate_block(p, cfg):
 # 完全不成立。分组: video(生成/剪辑类) / voice(语音类) / drama(看剧类)。
 FAQ_GROUPS = {
     "ai_video": "video", "ai_avatar_video": "video", "editor": "video",
-    "ai_voice": "voice", "short_drama": "drama",
+    "ai_voice": "voice", "short_drama": "drama", "ai_app_builder": "builder",
 }
 
 
@@ -464,6 +497,20 @@ def build_faq(topic, products, seed):
             ("Which one should a beginner start with?",
              "The one whose default voices you can accept without rewriting the script. More controls "
              "is not the same as easier - it is usually more to learn before the first usable file."),
+        ]
+    elif group == "builder":
+        qa = [
+            ("Is %s free to use?" % first,
+             "%s lists a free plan on its own pricing page with a small monthly credit allowance. Beyond "
+             "that the credits run out and you buy more, so treat the free plan as a trial of one real "
+             "project, not as a way to keep shipping." % first),
+            ("Who owns what I build?",
+             "That is the question the pricing page does not answer, and we are not going to guess at it. "
+             "Where our check could not find ownership or licence terms, the table above shows a dash "
+             "instead of a number."),
+            ("Which one should a beginner start with?",
+             "The one whose credit allowance covers the smallest real thing you want to ship. More controls "
+             "is not the same as easier - it is more to learn before the first working screen."),
         ]
     elif group == "drama":
         qa = [
@@ -964,11 +1011,21 @@ def main():
         for f in (TPL / d).glob("*"):
             shutil.copyfile(f, SITE / "assets" / d / f.name)
     today = dt.date.today()
+
+    # 站点级"最近核验日" = 全台账最旧的 fetched_at, 与文章页同一把尺子(checked_span)。
+    # 以前首页那枚 "We ran this <date>" 传的是 fmt_date(today): 素材实际 2026-12-01 跑的,
+    # 章上的日期却每天跟着日历走 —— 等于每天新增一次并没有发生的核验。
+    # 2026-12-06 由自动端抓到, 修法就是这一行(用户指令: 别两端各跑生成器, 跟两页一起带上)。
+    ck_site_full, ck_site_short = checked_span([p for p in prods.values() if p.get("fetched_at")])
+
+    # 但首页那枚 "We ran this" 讲的是"画面哪天跑的", 只能取有 run 数据那批的最旧日期,
+    # 不能拿全台账最旧(ReelShort 的 11-29 是条款核验日, 不是跑画面的日子)。
+    ck_run_full, ck_run_short = checked_span([p for p in prods.values() if p.get("run")])
     # about 页从内联字符串挪进模板: 之前正是那串拼接漏了 viewport, 手机端被截断
     ab = env.get_template("about.html")
     _ver = version_assets(SITE)
     _about = ab.render(site_name=cfg["site_name"], tagline=cfg["site_tagline"], base_url=cfg["site_domain"].rstrip("/"),
-                  contact=contact_email, checked=fmt_date(today), checked_short=fmt_date(today, short=True),
+                  contact=contact_email, checked=ck_site_full, checked_short=ck_site_short,
                   stale_limit=int(cfg.get("facts_stale_days") or 90),
                   counts={"posts": len(topics), "run": len([p for p in prods.values() if p.get("run")])})
     (SITE / "about.html").write_text(apply_versions(_about, _ver), encoding="utf-8", newline="\n")
@@ -980,7 +1037,7 @@ def main():
     nf = env.get_template("404.html")
     _notfound = nf.render(site_name=cfg["site_name"],
                           base_url=cfg["site_domain"].rstrip("/"),
-                          checked=fmt_date(today), checked_short=fmt_date(today, short=True),
+                          checked=ck_site_full, checked_short=ck_site_short,
                           counts={"posts": len(topics),
                                   "run": len([p for p in prods.values() if p.get("run")])})
     (SITE / "404.html").write_text(apply_versions(_notfound, _ver), encoding="utf-8", newline="\n")
@@ -1114,7 +1171,7 @@ def main():
                           hero_slug=hero_slug, hero_cta=hero_cta,
                           closing_cta=closing_cta,
                           diagram=build_diagram(hero),
-                          checked=fmt_date(today), checked_short=fmt_date(today, short=True),
+                          checked=ck_site_full, checked_short=ck_run_short,
                           counts={"posts": len(topics), "run": len(hero)})
     (SITE / "index.html").write_text(apply_versions(idx_html, _ver), encoding="utf-8", newline="\n")
 

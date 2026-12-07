@@ -38,7 +38,7 @@
   <div class="tldr"><p>{{ tldr }}</p></div>
 
   {% if run %}<section class="prov">
-    <div class="ph"><div class="pt">Evidence &mdash; one prompt, {{ run|length }} exports, no re-rolls</div><div class="pd">Checked {{ checked_short }}</div></div>
+    <div class="ph"><div class="pt">Evidence &mdash; one prompt, {{ run|length }} export{{ "" if run|length == 1 else "s" }}, no re-rolls</div><div class="pd">Checked {{ checked_short }}</div></div>
     <div class="prow">
       {% for c in run %}<div class="pc">
         <img src="{{ c.poster }}" alt="{{ c.alt }}" width="900" height="506" loading="lazy">
