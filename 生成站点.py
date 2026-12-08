@@ -637,6 +637,31 @@ def jsonld_article(title, desc, url, published):
     return d
 
 
+# -*- coding: utf-8 -*-
+def jsonld_media(p, base_url):
+    u"""把真实导出文件挂成 VideoObject/AudioObject——12-07 实测文件变流量资产（D-212④）。
+    纪律：uploadDate=真实生成日(hands_on)，不是构建日——首页 stamp 同坑(D-201/D-215)。
+    字段有出处才出现：没文件不挂对象（Murf 的"免费不给导出"叙事正好靠不挂来说）；
+    thumbnail 用已抽的真实帧；时长从 spec 解析，解析不出就不写 duration，宁缺不猜。"""
+    r = p.get("run") or {}
+    clip = r.get("clip")
+    if not clip:
+        return None
+    d = {"@context": "https://schema.org",
+         "@type": "AudioObject" if p.get("category") == "ai_voice" else "VideoObject",
+         "name": "%s output from our run" % p["name"],
+         "description": "%s Measured: %s" % (r.get("heard", ""), r.get("spec", "")),
+         "contentUrl": base_url + str(clip)}
+    if r.get("poster"):
+        d["thumbnailUrl"] = base_url + str(r["poster"])
+    if p.get("hands_on"):
+        d["uploadDate"] = str(p["hands_on"])
+    m = re.search(r"(\d+(?:\.\d+)?)\s?s\b", str(r.get("spec", "")))
+    if m:
+        d["duration"] = "PT%sS" % m.group(1)
+    return d
+
+
 def jsonld_faq(qa):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
@@ -1343,9 +1368,11 @@ def main():
         if not desc.endswith((".", "?", "!")):
             desc += "."
         ld = [jsonld_article(t["title"], desc, url, today.isoformat()), jsonld_faq(faq)]
-        jsonld = "<script type=\"application/ld+json\">%s</script>\n" \
-                 "<script type=\"application/ld+json\">%s</script>" % (
-                     json.dumps(ld[0], ensure_ascii=False), json.dumps(ld[1], ensure_ascii=False))
+        ld += [x for x in (jsonld_media(prods[mid], cfg["site_domain"].rstrip("/"))
+                         for mid in t.get("structured_media") or [] if mid in prods) if x]
+        jsonld = "\n".join(
+            "<script type=\"application/ld+json\">%s</script>"
+            % json.dumps(x, ensure_ascii=False) for x in ld)
 
         ev_label, ev_stale, ev_limit = evidence(items, cfg, today)
         runs = run_items(items)

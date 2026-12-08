@@ -10,6 +10,7 @@ topics:
     blurb: "One prompt, three exports, and what 60 credits actually buys at 720P."
     priority: 1
 
+    structured_media: [pixverse, hailuo, kling]
 
   - slug: best-ai-video-generator-no-watermark
     type: best
@@ -34,6 +35,7 @@ topics:
         - "CapCut's paywall sits somewhere else. Its own pricing dialog says Free = No access to AI features. Only the basic import-cut-export flow was exercised here, so this page makes no claim about CapCut's AI features - they were never touched. One measured oddity worth stating: our 1920-wide source came out 1916 wide."
     priority: 3
 
+    structured_media: [capcut]
 
   - slug: reelshort-vs-dramabox-creator-payout
     type: comparison
@@ -67,6 +69,7 @@ topics:
         - "If you only ever preview, Murf's wall costs you nothing. If you intend to publish, read the licence column before the price column."
     priority: 6
 
+    structured_media: [elevenlabs]
 
   - slug: synthesia-review-2026
     type: review
@@ -81,6 +84,7 @@ topics:
       - "Our script was 72 words. The two text-to-speech tools that ran the same words on the same day returned 25.8 s (ElevenLabs) and 27.6 s (Murf). Syren returned 41.2 s because it added design cards and an end card. That is not a defect - it is a different product, and the difference belongs in the table, not hidden inside a verdict."
     priority: 7
 
+    structured_media: [synthesia]
 
   - slug: colossyan-vs-synthesia
     type: comparison
@@ -96,6 +100,7 @@ topics:
         - "One caveat we will not paper over: Synthesia's account signup was refused during this test (login.synthesia.io returned policy_denied), so everything behind a login - avatar library, team seats, brand kits - was never reached. What is compared here is a free, no-account Syren generation against a free Colossyan account."
     priority: 8
 
+    structured_media: [colossyan, synthesia]
 
   - slug: speechify-vs-elevenlabs-vs-murf
     type: comparison

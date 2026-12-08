@@ -108,8 +108,8 @@ def scan_html(label, html, verified, base_dir):
         if not target.exists():
             add_fail("%s 图片文件不存在: %s —— 坏图和假图是同一种谎" % (label, src))  # noqa
 
-    for m in re.finditer(r"(?:src|href|poster)=[\"'](/media/[^\"']+)", html):
-        path = m.group(1).split("?")[0]
+    for m in re.finditer(r'''(?:src|href|poster)=["\'](/media/[^"\']+)|"contentUrl":"https?://[^"/]+(/media/[^"]+)"''', html):
+        path = (m.group(1) or m.group(2)).split("?")[0]
         # 以前只剥 .mp4/.jpg/.jpeg/.png/.webp, 音频文件(12-07 上线的 elevenlabs.mp3)
         # 剥不掉扩展名, 于是被当成"未确认有真实素材的产品"误报。改成剥任意扩展名。
         pid = re.sub(r"\.[a-z0-9]+$", "", path.rsplit("/", 1)[-1]).lower()
