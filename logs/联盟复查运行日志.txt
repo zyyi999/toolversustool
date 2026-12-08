@@ -516,3 +516,111 @@ UTF-8→GBK 错位串，不是显示问题）。根因是历史写入用了 Powe
 > 另：**DSphere 有新版可升**（当前 2.0.10 → 最新 2.1.1）。要不要升你说，我不会自己动。
 
 [2026-12-07 11:35] END exit=0
+[2026-12-08 11:15] START
+
+## 2026-12-08 11:2x 联盟复查（自动端）
+
+### PartnerStack（本浏览器已登录，/home 200）
+- Murf AI：状态列=**已启用**，近90天 点击**7** / 注册0 / 收入$0.00 / 待处理$0.00 / 已支付$0.00；顶栏 0 未读通知、邀请 0
+  - 点击较 12-05~12-07 连续三天的 4 增加 **+3**（12-04 首见点击以来最大单日增量）
+  - /murfai/links 三条默认链接逐字不变，卡面计数：home=**5**、Murf Pricing=**1**、text-to-speech=**1**（5+1+1=7，与 /home 总数吻合；/murfai/performance 近30天点击同为 7）
+  - **反常，如实记**：两条分页面码（pricing-lnpw5xbl6ee4 / text-to-speech-2e84yruw85nd）本站从未输出过 —— 实测 site\ 全量 grep = 0 处，线上 /murf-vs-elevenlabs/ 与 /go/murf/ HTML 也不含。它们各出 1 次点击的来源不明（可能人工复制、外部引用或后台计数口径），**不据此声称站内流量**，也不作为接线依据
+  - /murfai/messages/team 无品牌方新人工回复，最新仍是 12-04 22:30 PartnerStack 群发门户引导
+- Eleven Labs Inc.：状态列=**申请待处理**，近90天 全 0；/elevenlabsinc/messages/team 无品牌方新人工回复（最新仍是 12-04 AI 客服「I wasn't able to find an answer for you right now. A member of the team will follow up shortly.」）
+- **网络级横幅读全（回答 12-07 待办 2）**：原文=「PartnerStack 网络审批状态：待处理 / 您的计划申请处于搁置状态 / 如果获得批准加入网络，PartnerStack 将自动为您提交此申请」。措辞主语是**网络（账号级）**而非某计划 → ElevenLabs 的「申请待处理」被这道网络门挡在前面；12-02 向 ElevenLabs 品牌方发站内催审，**催的不是当前阻塞点**（消息线程也确实只有 AI 自动回复）。真正入口应是 PartnerStack 网络审批，不是品牌方。未据此改判 Murf=已启用（Murf 已启用是事实，与横幅并存）
+- **新发现（影响后续申请）**：/elevenlabsinc/application 页显示我方 8 问答复，其中「where you are planning to promote us」填的是 **https://toolversustool.pages.dev/murf-vs-elevenlabs/** —— 用的是 **pages.dev 预览域名**而非正式域 toolversustool.com。12-08 实测两域该路径均 200（内容长度 16145 vs 16512，正式域更新）。是否因此影响品牌方审核 = unknown，未臆断
+
+### Impact（本浏览器）
+- app.impact.com/secure/member/home/mview.ihtml → documentStatus 403，URL 落 https://app.impact.com/login.user，authentication.status=sign-in-required / type=BOT_PROTECTION，iframe(frameId 105) 内「请验证您是真人」
+- page_wait url-changed 等 25s 未放行；reload 一次仍在挑战页（attemptsLeft 12→11）
+- 按 D-194（程序化勾选必被 Turnstile 拒）+ skill 红线（CF 复选框只能人点），**本轮未点击**
+- 故 PixVerse 批准后的媒体包更新 / Hailuo / Kling / Colossyan 是否放行 / Sylvia 有无回码：今日全部 unknown
+
+### 线上接线复测（curl / Invoke-WebRequest，零自点击，守 D-183）
+- toolversustool.com/go/pixverse/ = **200**，meta robots=noindex, nofollow，refresh 目标 https://motivaiprivatelimited.sjv.io/7Xzojy，兜底 a 带 rel="sponsored nofollow noopener" ✓
+- toolversustool.com/go/murf/ = **200**，同上，目标 https://get.murf.ai/9py8hi1r0y6e，rel 完整 ✓
+- 两页 CSS 资源串均为 /assets/site.css?v=**10641490fb39**（两页一致，无新 HTML 配旧 CSS，守 D-93）
+  - 注：该哈希较 12-07 报告的 5a24e4c7803a 已变，是网页端 D-213/D-214 上线后的正常结果，非接线问题
+
+### 账目
+- **今日 0 家新批准** → affiliate_url 未新增，非空仍 = pixverse + murf 共 **2/13**
+- 台账 data/products.yaml：定点追加 6 处（pixverse / hailuo / kling / murf / elevenlabs / colossyan 各一条 12-08 记录）；**未整体重排** —— 行数 526 不变、LF 保持、10 行注释头未动、git diff = 6 insertions / 6 deletions（纯原地行替换）、yaml.safe_load 仍 13 产品
+- earnings.csv 追加 12-08 行（点击 7 / 注册 0 / $0.00），并写明 Impact 未读到不填不猜、分页面点击来源不明不计入站内
+- 累计收益仍 **$0.00**。近90天点击趋势：12-04 首见 2 → 12-05 至 12-07 稳定 4（三天持平）→ 12-08 = 7；注册与付费自始至终为 0
+
+### 闸门
+- 联盟链接测试.py：全部通过（5 例，rel 无一丢失）
+- 合规检查.py：通过（**16 页**，较 12-07 的 14 页 +2，是网页端 D-213/D-214 上线所致）
+- 设计检查.py：FAIL 0 · STYLE 0（**16 页**，已确认真实素材产品 8 个）
+- **未跑 生成站点.py**（本轮无链接接线变化，跑它只会把 datePublished/Checked 推到 12-08，而产品事实仍是 12-01 核的 —— 属要你点头的那类改动，我不替你决定）；故 site\ 零改动，不存在需要 git checkout -- 回滚的产物
+
+### 一处 git 事实纠正（12-07 报告写错了）
+- 昨天我把 ed770cb / a89958c / 208930a 记作「本地分支，未 push，等渲染图点头」。**今天核实：三者都已在 origin/main**（git branch -r --contains 全部命中 origin/main；ls-remote origin main = fca5ba5，本地与远端 ahead/behind = 0/0）。即那些版式改动**已经上线**了。若你本意是要等看过渲染图再 push，这件事已经发生，我需要向你确认是否需要回退；不自行回退（revert 属新版式=新决策，且会波及网页端成果）
+
+### 待你点头（按性价比排）
+1. **点 CF 复选框 + 登录 Impact**（约 1 分钟）→ 我补 Hailuo/Kling/Colossyan 今日原文 + PixVerse 媒体包/点击
+2. **催审改对象**：ElevenLabs 现在卡的是 PartnerStack 网络审批，不是品牌方。要不要我转向 PartnerStack 支持（support@partnerstack.com / 站内）问网络审批进度？发之前按红线先把话术贴给你看
+3. **ElevenLabs 申请里的 pages.dev 域名**：要不要补一封更正说明把推广 URL 改成 toolversustool.com？同样先给你看话术
+4. **Murf 分页面接线**：需要改 生成站点.py 才做得到（affiliate_url 目前是单值、/go/<id>/ 一页一条），且会改 site\。今天那 2 次来源不明的点击不构成接线依据。建议等你定，且这事归网页端改生成器
+5. **昨日报告问的 push 前提已不存在**（远端与本地一致），今天只推数据文件 + 日志
+
+Windows PowerShell 5.1 鐨?`$OutputEncoding` 榛樿鏄?**ASCII**銆傜閬撻€佺粰澶栭儴绋嬪簭鏃讹紝鎵€鏈変腑鏂囪闄嶇骇鎴?`?`銆傛垜瀹炴祴澶嶇幇浜嗭細
+
+| 璁剧疆 | 缁撴灉 |
+|---|---|
+| 榛樿锛堢幇鍦ㄧ殑鑴氭湰锛?| `闈濧SCII瀛楄妭=0锛岄棶鍙?6` 鈫?涓枃鍏ㄤ涪 |
+| 鍔?`$OutputEncoding = UTF8` | `闈濧SCII瀛楄妭=18锛岄棶鍙?0` 鈫?姝ｅ父 |
+
+鑰?prompt 鏂囦欢鏈韩鏄?*濂界殑**锛圲TF-8锛?455 瀛楄妭锛岄噷闈?`?` 鏁伴噺 = 0锛夈€傛枃浠舵病闂锛屾槸浼犺緭杩欎竴姝ョ儌浜嗐€?
+**杩炲甫鍚庢灉锛堣繖鏉¤В閲婁簡涓€浠舵棫浜嬶級**锛歱rompt 绗?3 鏉¤姹傛妸鎶ュ憡鍐欒繘 `logs\鑱旂洘澶嶆煡.txt`銆傞偅涓腑鏂囨枃浠跺悕涔熻闄嶇骇鎴?`???.txt`锛岃€?Windows 涓嶅厑璁?`?` 鍑虹幇鍦ㄦ枃浠跺悕閲?鈫?杩欎竴姝?*浠?12-02 璧锋瘡澶╅兘鍦ㄩ潤榛樺け璐?*銆傚垰鎵嶆垜鏌ヤ簡锛氳鏂囦欢姝ゅ墠涓嶅瓨鍦紝git 鍘嗗彶閲屼篃浠庢湭鍑虹幇銆備粖澶╄繖涓?`logs\鑱旂洘澶嶆煡.txt`锛? 琛岋紝UTF-8锛夋槸**绗竴娆＄湡姝ｈ惤鐩?*锛屾垜鐢?Python 鐩村啓鐨勶紝缁曞紑绠￠亾銆?
+淇硶寰堝皬锛? 琛岋級锛岀瓑浣犵偣澶存垜鍐嶅姩 `.ps1`銆備笉鍔ㄧ殑璇濇槑澶╀换鍔＄収鏍疯涓嶆噦鑷繁鐨勮姹傘€?
+## 2. 浠婃棩澶嶆煡缁撴灉
+
+| 瀹?| 骞冲彴 | 鐘舵€?|
+|---|---|---|
+| Murf | PartnerStack | 宸插惎鐢紝杩?0澶╃偣鍑?**4 鈫?7** |
+| ElevenLabs | PartnerStack | 浠嶇敵璇峰緟澶勭悊锛屾棤鍝佺墝鏂逛汉宸ュ洖澶?|
+| PixVerse / Hailuo / Kling / Colossyan | Impact | **浠婃棩 unknown** |
+
+Impact 鍙堣 Cloudflare 鐪熶汉楠岃瘉鎷︿綇锛?03 鈫?`login.user`锛岀瓑浜?25 绉掋€乺eload 涓€娆′粛鍦ㄦ寫鎴橀〉锛夈€傛寜绾㈢嚎鎴?*娌＄偣閭ｄ釜澶嶉€夋**銆?
+**0 瀹舵柊鎵瑰噯 鈫?娌℃帴绾匡紝`affiliate_url` 浠嶆槸 2/13銆?* 鎵€浠?prompt 閲?鎺ョ嚎鍥涙 + 鍥炴粴"杩欐潯浠婂ぉ娌℃湁瑙﹀彂瀵硅薄锛宍site\` 闆舵敼鍔紝娌℃湁涓滆タ闇€瑕?`git checkout --`銆?
+## 3. 涓€澶勫弽甯告暟鎹紙鎴戞病鏁㈠綋鎴愬ソ娑堟伅锛?
+Murf 鍚庡彴涓夋潯閾炬帴鐨勫崱闈㈣鏁版槸 **home=5銆丳ricing=1銆乼ext-to-speech=1**锛屽悎璁℃濂?7銆?
+浣嗗悗涓ゆ潯鐮?*鎴戜滑绔欑偣浠庢潵娌℃湁杈撳嚭杩?*鈥斺€旀垜瀹炴祴 `site\` 鍏ㄩ噺鎼滅储 = 0 澶勶紝绾夸笂椤甸潰 HTML 涔熶笉鍚€?
+鎵€浠?+3 閲屾湁 **2 娆＄偣鍑绘潵婧愪笉鏄?*銆傛垜鍦ㄥ彴璐﹀拰 earnings 閲岄兘鍐欐槑浜?涓嶈涓虹珯鍐呮祦閲?锛屾病鎷垮畠璇佹槑鎺ョ嚎鏈夋晥銆?
+## 4. 鍥炵瓟浣犳槰澶╃暀鐨勫緟鍔烇紙缃戠粶妯箙褰掑睘锛?
+妯箙鍘熸枃璇诲叏浜嗭細**銆孭artnerStack 缃戠粶瀹℃壒鐘舵€侊細寰呭鐞?/ 鎮ㄧ殑璁″垝鐢宠澶勪簬鎼佺疆鐘舵€?/ 濡傛灉鑾峰緱鎵瑰噯鍔犲叆缃戠粶锛孭artnerStack 灏嗚嚜鍔ㄤ负鎮ㄦ彁浜ゆ鐢宠銆?*銆?
+涓昏鏄?*缃戠粶锛堣处鍙风骇锛?*锛屼笉鏄煇涓鍒掋€傛墍浠?12-02 鍘绘壘 ElevenLabs 鍝佺墝鏂瑰偓瀹?*鍌敊浜嗗璞?*鈥斺€旂湡姝ｅ崱鐨勬槸 PartnerStack 缃戠粶瀹℃壒閭ｉ亾闂ㄣ€?
+## 5. 鏂板彂鐜帮細鐢宠璧勬枡濉敊浜嗗煙鍚?
+ElevenLabs 鐢宠琛ㄩ噷銆屼綘鎵撶畻鍦ㄥ摢鎺ㄥ箍鎴戜滑銆嶅～鐨勬槸锛?
+```
+https://toolversustool.pages.dev/murf-vs-elevenlabs/
+```
+
+杩欐槸 **pages.dev 棰勮鍩熷悕**锛屼笉鏄寮忓煙 `toolversustool.com`锛堜袱鍩熶粖澶╁疄娴嬮兘 200锛夈€備笉褰卞搷宸蹭笂绾跨珯鐐癸紝浣嗗彲鑳藉奖鍝嶅搧鐗屾柟鍒ゆ柇銆傚線鍚庡啀浜ゅ搧鐗岋紝杩欎竴鏍忚濉寮忓煙銆?
+## 6. 鎴戣绾犳鏄ㄥぉ鎶ュ憡閲岀殑涓€澶勯敊璇?
+鏄ㄥぉ鎴戞妸 `ed770cb` / `a89958c` / `208930a` 璁版垚銆屾湰鍦板垎鏀紝鏈?push锛岀瓑娓叉煋鍥剧偣澶淬€嶃€?*浠婂ぉ鏍稿疄锛氫笁涓兘宸茬粡鍦?`origin/main` 涓婁簡**锛坄git ls-remote origin main` = `fca5ba5`锛屾湰鍦?ahead/behind = 0/0锛夈€?
+涔熷氨鏄閭ｆ壒鐗堝紡鏀瑰姩**宸茬粡涓婄嚎浜?*锛屼笉鏄?鎸傜潃绛変綘"銆傚鏋滆繖杩濊儗浣犵殑鏈剰锛岄渶瑕佸洖閫€鈥斺€斾絾 revert 灞炰簬鏂扮殑鐗堝紡鍐崇瓥锛屾垜涓嶈嚜宸卞姩鎵嬶紝绛変綘璇淬€?
+## 7. 闂搁棬
+
+涓夐亾鍏ㄧ豢锛堟病璺戠敓鎴愬櫒锛屾墍浠ヤ笉瀛樺湪浜х墿婕傜Щ锛夛細
+
+- `鑱旂洘閾炬帴娴嬭瘯.py` 鍏ㄩ儴閫氳繃锛? 渚嬶紝`rel` 鏃犱涪澶憋級
+- `鍚堣妫€鏌?py` 閫氳繃锛?*16 椤?*锛堟槰澶?14 椤碉紝澶氱殑 2 椤垫槸缃戦〉绔笂绾跨殑锛?- `璁捐妫€鏌?py` FAIL 0 路 STYLE 0锛?*16 椤?*锛岀湡瀹炵礌鏉愪骇鍝?8 涓?
+---
+
+## 鏀瑰姩娓呭崟锛堢瓑浣犵湅瀹屽畾澶猴級
+
+```
+M  data/products.yaml        6 琛?applied_at 瀹氱偣杩藉姞锛岃鏁?526 涓嶅彉
+                             鍓嶇紑閫愬瓧鏈姩銆佹敞閲婂ご鏈銆乨iff 绛夐噺澧炲垹
+M  earnings.csv              +1 琛岋紙12-08锛岀偣鍑?7 / 杞寲 0 / $0.00锛?M  logs/鑱旂洘澶嶆煡杩愯鏃ュ織.txt   +1 START锛堜粖澶?11:15 閭ｆ潯锛? 鏈疆璇︽姤
+?? logs/鑱旂洘澶嶆煡.txt          鏂板锛? 琛岋紝prompt 瑕佹眰鐨勮惤鐩樻姤鍛?```
+
+`appplied_at` / `verify_status` 鎴戠‘璁よ繃**涓嶈 `鐢熸垚绔欑偣.py` 璇诲彇**锛屾墍浠?push 杩欏洓涓枃浠朵笉浼氭敼鍔ㄧ嚎涓婁骇鐗┿€?
+**绛変綘涓夊彞璇濓細**
+1. 杩?4 涓枃浠?鈫?commit + push锛?2. `鑱旂洘澶嶆煡.ps1` 鍔犵紪鐮佷慨澶嶏紙3 琛岋級鈫?鏀逛笉鏀癸紵
+3. 鍌鎹㈠璞★紙鎵?PartnerStack 缃戠粶瀹℃壒锛? ElevenLabs 鍩熷悕鏇存 鈫?瑕佷笉瑕佸彂锛?*鎸夌孩绾挎垜浼氬厛鎶婅瘽鏈创缁欎綘鐪嬶紝涓嶈嚜宸卞彂銆?*
+
+鍙︼細DSphere 鏈夋柊鐗堝彲鍗囷紙褰撳墠 2.0.10 鈫?2.1.2锛夛紝浣犺鍗囨垜鎵嶅崌銆?
+[2026-12-08 11:36] END exit=0

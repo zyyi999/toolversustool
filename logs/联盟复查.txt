@@ -1,0 +1,6 @@
+[2026-12-08 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
+Murf(PartnerStack) 已启用，近90天点击 4→7（+3）/注册0/收入$0.00；链接卡面 home=5、Pricing=1、TTS=1，后两条码本站从未输出，点击来源不明，不计为站内流量。
+ElevenLabs(PartnerStack) 仍申请待处理，无品牌方人工回复（最新仍是 12-04 AI 自动答复）。
+Impact 需人工点验证（app.impact.com 403 + Turnstile，等 25s 并 reload 仍在 login.user）：PixVerse/Hailuo/Kling/Colossyan 今日=unknown，未臆断。
+接线未执行（无新批准）；未跑生成站点.py，site\ 零改动；线上复测 /go/pixverse/ 与 /go/murf/ 均 200、noindex+rel 完整、site.css?v=10641490fb39。
+闸门：联盟链接测试 通过 / 合规检查 通过(16 页) / 设计检查 FAIL 0 STYLE 0(16 页)；台账 6 处定点追加，行数 526 不变、注释头未动。
