@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-07, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-08, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -35,9 +35,6 @@ candidates:
   - keyword: "kling ai pricing"
     intent: "pricing"
     source: google-suggest
-  - keyword: "kling ai reviews"
-    intent: "review"
-    source: google-suggest
   - keyword: "reelshort reviews"
     intent: "review"
     source: google-suggest
@@ -50,10 +47,7 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator from text free"
-    intent: "free"
-    source: google-suggest
-  - keyword: "hailuo ai video generator free"
+  - keyword: "ai video generator from image free"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
@@ -82,6 +76,8 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Ask HN: When did YouTube's local AI community become AI-generated?"
-  - "Show HN: Mu – A self hosted personal workspace"
-  - "Alibaba Cloud unveils HappyWan, a 45-second native audio-video diffusion model"
+  - "Show HN: Mouthfle – Guess the spelling of AI-pronounced nonsense words"
+  - "Tell HN: Mux is now unsuitable for most video, no AI training opt-out"
+  - "Show HN: Privacy friendly gaussian splatting for Mac and iPhone"
+  - "Show HN: Hook and Cliff – which AI short-drama story lanes are growing this week"
+  - "Show HN: Facets – Local-first project management with end-to-end encrypted sync"
