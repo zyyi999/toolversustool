@@ -395,7 +395,7 @@ products:
     site: https://www.colossyan.com
     affiliate: https://www.colossyan.com/affiliate-program
     affiliate_terms: "Starts at 25% recurring on referred subscriptions; higher sales tiers unlock up to 50%. Entry tier is 0-9 referrals (Standard Affiliate Partner, 25%). Commissions run up to a year, 90-day cookie, monthly payouts, Wise preferred with PayPal under certain conditions"
-    applied_at: "2026-11-30T19:06  待审（Impact 通知：Thank you for applying to be a partner of Colossyan）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；12-07 11:3x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）；12-08 11:2x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）；12-08 11:3x 用户过墙实读通知中心：无新回执，仍=待审（未批未拒）"
+    applied_at: "2026-11-30T19:06  待审（Impact 通知：Thank you for applying to be a partner of Colossyan）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；12-07 11:3x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）；12-08 11:2x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）；12-08 11:3x 用户过墙实读通知中心：无新回执，仍=待审（未批未拒）；12-08 13:4x 品牌直邮催审已由用户发出（support@colossyan.com，委婉版，主题含 Impact ID 8349742，正文含 affiliate 披露句与「站内 2 个已发布页」可核对事实），等品牌方回复；Impact 站内批准外仍无新回执（13:3x 补查：Upcoming Changes 0 条、Promo Codes 0 条，见 D-223）"
     # 25% 有双源: 宣传页 FAQ + Impact 后台"已发送"列表(2026-11-30 19:06 显示 Subscription 25%, 类别 B2B/学习)。
     # 50% 仍只是宣传页的高阶顶格, 后台未见, 不许当预期。
     verify_status: rate_confirmed_in_dashboard
