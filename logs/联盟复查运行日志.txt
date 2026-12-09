@@ -624,3 +624,72 @@ M  earnings.csv              +1 琛岋紙12-08锛岀偣鍑?7 / 杞寲 0 / $0.
 
 鍙︼細DSphere 鏈夋柊鐗堝彲鍗囷紙褰撳墠 2.0.10 鈫?2.1.2锛夛紝浣犺鍗囨垜鎵嶅崌銆?
 [2026-12-08 11:36] END exit=0
+[2026-12-09 11:20] START
+
+## 2026-12-09 11:2x 联盟复查（本轮 Impact 过墙成功，六家全部读到真状态）
+
+### 1. 先说最重要的一条：本轮没有 unknown
+Cloudflare 挑战页（403 + 「请验证您是真人」）在约 2 分钟后**自行放行**，我没有点那个复选框（D-194 红线）。
+所以这次六家全是真状态，不是昨天那样的 4 个 unknown。
+放行的判断依据：URL 从 `login.user` 回到 `/secure/member/home/mview.ihtml`、documentStatus 200、顶栏出现账户名与余额。
+**注意一个坑**：铃铛面板第一次点开时正文不在可读区域（`page.find` 搜 PixVerse 返回 searched:0），
+必须真的点一次 `notification-icon` 才会把条目渲染出来；点完才读到 6 条。
+
+### 2. 今日复查结果：0 家新批准
+
+| 家 | 平台 | 状态 | 本轮硬证据 |
+|---|---|---|---|
+| PixVerse | Impact | 已批准（维持） | My Brands 已加入列表**只有 1 行**=PixVerse Affiliate，卡面 Renewal 30%；仪表盘 Renewal/Deposit/Online Sale 均 30%、Sign Up USD0.00、引荐周期 90 DAY |
+| Murf | PartnerStack | 已启用（维持） | /home 状态列=已启用，点击 7（与昨日持平 +0）/注册0/收入$0.00 |
+| Hailuo | Impact | 待审 | 通知中心 7 天窗口内无新回执 + 不在 My Brands |
+| Kling | Impact | 待审 | 最新仍是 12-02「will be reviewed shortly」+ 不在 My Brands |
+| Colossyan | Impact | 待审 | 7 天窗口内**一条都没有** + 不在 My Brands；直邮催审走邮件线，本端未读，回复 unknown |
+| ElevenLabs | PartnerStack | 申请待处理 | 点击 0，五个功能入口仍 disabled，行内提示「请阅读计划的服务条款」今日又出现 |
+
+**方法升级（值得固化）**：Impact 通知中心只有 7 天窗口，单看它容易漏。
+「My Brands（已加入）」是**全量**列表——只有一行，就等于 Hailuo/Kling/Colossyan 都没批。
+两个来源对上了才下结论，比只读通知中心硬。
+
+### 3. 三条 12-06 的空正文通知（我追到底了）
+面板里三条 `Notification 6 Dec` 正文和品牌名都是空的。我点了其中一条，页面回：
+**「Unfortunately there is no link available for this notification.」**
+再看 Invitations 页：邀请 0 / 还价 0 / 合同变更 0；「即将发生的合同变更」0 行。
+所以：**没有任何等我处理的东西**。是什么内容仍不明（正文就是空的），但不影响判定，我没有据此改任何状态。
+
+### 4. 我要纠正昨天台账里的两处错（ElevenLabs 线程）
+昨天 12-08 我写「最新仍是 12-04 AI 客服答复」。今天逐条读页面日期，两处不对：
+1. 那条 AI 自动答复标的是 **12-02 13:12**（Support agent·自动回复），不是 12-04。12-04 是 Murf 的门户引导邮件，我把两条串了。
+2. 线程里**更新的一条是我方（YZ）12-08 13:14 发出的第二封跟进**，昨天复查没记它。
+   正文把申请里填的 pages.dev 预览域更正成了正式域 toolversustool.com（原文：this supersedes the preview-domain URL in my application - that was a deployment artifact）。
+   **两件事我不清楚，写 unknown 不猜**：这封是谁发的（本会话查不到发送授权记录，12-08 的复查是 11:2x/13:3x 做的），以及正文里「12 pages indexed on Google」当时是否核实过。
+   今天实测：本地与线上 sitemap 都是 12 条 URL（1 首页 + 11 篇），数字对得上，但「已被 Google 收录」和「站点有 12 页」不是一回事，我没查收录。
+
+### 5. 收款与账号健康
+- 「我们正在审查您的银行信息」横幅 **11:29 仍在**（昨天预估 12-09 中午解除，还没到点）
+- Impact：今日收益 $0.00 / 待付总额 $0.00 / 余额 $0.00 / $10.00 时自动提款(0%)；客服工单计数 1
+- PartnerStack：Murf + ElevenLabs 顶栏均 **0 未读通知**；网络级「您的计划申请处于搁置状态」横幅仍在（两家共用）
+- PixVerse 具体点击数本轮没读到：仪表盘快照区默认停在 12-05，我**不拿它当「之后没有点击」的证据**，earnings 里那格留空不填
+
+### 6. 接线与闸门
+- 0 家新批准 → 没动 `affiliate_url`、没跑 `生成站点.py`，`site\` 零改动，也就没有需要 `git checkout --` 回滚的东西
+- 线上复测（curl，按 D-183 未点开追踪链）：`/go/pixverse/` 200 → `motivaiprivatelimited.sjv.io/7Xzojy`；`/go/murf/` 200 → `get.murf.ai/9py8hi1r0y6e`；两页 `noindex, nofollow` 完整
+- 三道闸门全绿：`联盟链接测试.py` 通过（含 configured=False 时回落直链的用例）/ `合规检查.py` 通过 16 页 / `设计检查.py` FAIL 0 · STYLE 0，16 页，真实素材产品 8 个
+
+### 7. 改动清单
+```
+M  data/products.yaml          6 行 applied_at 定点追加（13/66/115/262/308/398）
+                               行数 526 不变 · 10 行决策注释未动 · YAML 仍可解析 · affiliate_url 仍 2/13
+M  earnings.csv                +1 行（12-09，点击 7 / 转化 0 / $0.00）
+M  logs/联盟复查运行日志.txt      11:20 START + 本轮详报 + END
+M  logs/联盟复查.txt             覆盖为本轮落盘报告（8 行）
+```
+`applied_at` / `verify_status` 已确认不被 `生成站点.py` 读取，push 这些文件不改动线上产物。
+
+---
+**等你两句话：**
+1. 这 4 个文件 → commit + push？（内容不碰版式，属例行落账）
+2. 12-08 13:14 那封 ElevenLabs 跟进是不是你发的？要不要我把「催 PartnerStack 网络级审批」的话术贴给你看（按红线我不自己发）。
+
+另：DSphere 有新版可升（当前 2.0.10 → 2.1.3），你说升我才升。
+
+[2026-12-09 11:3x] END exit=0
