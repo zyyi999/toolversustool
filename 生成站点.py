@@ -655,7 +655,21 @@ def jsonld_media(p, base_url):
     if r.get("poster"):
         d["thumbnailUrl"] = base_url + str(r["poster"])
     if p.get("hands_on"):
-        d["uploadDate"] = str(p["hands_on"])
+        # GSC 12-09 站内信报两条：「uploadDate 的日期时间值无效」「缺少时区信息」——
+        # 因为这里原样输出的是纯日期 2026-12-01。统一降为「该日历日 + 真实时区」：
+        # 00:00:00+08:00 是日期粒度值在 ISO 8601 里的常规写法，不声称钟点。
+        # 12-07 批次虽有原始文件钟点证据（Colossyan 13:38:53 / Synthesia 13:54:35 /
+        # CapCut 14:08:25 / ElevenLabs 12:47:18），但 12-01 批次只剩复制时间，半数有钟点
+        # 半数没有会形成两套口径，故一律到日粒度；要精修到秒请见 D-235 留的证据表。
+        ho = str(p["hands_on"]).strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", ho):
+            d["uploadDate"] = ho + "T00:00:00+08:00"
+        elif re.match(r"^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}$", ho):
+            d["uploadDate"] = ho.replace(" ", "T") + ":00+08:00"
+        elif re.match(r"^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}$", ho):
+            d["uploadDate"] = ho.replace(" ", "T") + "+08:00"
+        else:
+            d["uploadDate"] = ho  # 已带时区或其他格式，原样放行，不二次加工
     m = re.search(r"(\d+(?:\.\d+)?)\s?s\b", str(r.get("spec", "")))
     if m:
         d["duration"] = "PT%sS" % m.group(1)
