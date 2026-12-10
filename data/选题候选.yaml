@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-09, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-10, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -47,22 +47,13 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator from image free"
-    intent: "free"
-    source: google-suggest
   - keyword: "ai video generator from text free"
-    intent: "free"
-    source: google-suggest
-  - keyword: "ai video generator free chatgpt"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
     intent: "free"
     source: google-suggest
-  - keyword: "capcut ai video generator free"
-    intent: "free"
-    source: google-suggest
-  - keyword: "reelshorts for free"
+  - keyword: "reelshort movies free on youtube"
     intent: "free"
     source: google-suggest
   - keyword: "ai video without watermark free"
@@ -82,7 +73,3 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Automating a Korean lawmaker's office: 1,049 graduation videos, not AI-generated"
-  - "Show HN: Hook and Cliff – which AI short-drama story lanes are growing this week"
-  - "Gotedo Impress Introduces Real-Time Inbox, Projector Designer, Verse Combiner..."
-  - "Show HN: Fastest, most accurate multi-modal search"
