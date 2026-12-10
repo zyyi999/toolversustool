@@ -27,4 +27,12 @@ $rc = $LASTEXITCODE
 
 # 原始输出（含 stderr 与中间旁白）单独落盘，便于排查，不再混进运行日志正文
 if ($out) { ($out | Select-Object -Last 200) | Set-Content $raw -Encoding UTF8 }
+# 报告缺失守卫（2026-12-10，D-242）：无头会话有时无视「必须落盘」指令，只把报告输出到 stdout，
+# 导致 logs\联盟复查.txt 停留在上一天而无人察觉。此处强制校验并留痕，让失败可见。
+$rep = Join-Path $proj "logs\联盟复查.txt"
+$fresh = (Test-Path $rep) -and ((Get-Item $rep).LastWriteTime -ge (Get-Date).Date)
+if (-not $fresh) {
+    "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] WARN 本轮无头会话未更新 logs\联盟复查.txt（文件仍为上一日），本轮结果只在 logs\联盟复查_raw.txt，需人工补查" | Add-Content $log -Encoding UTF8
+}
+
 "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] END exit=$rc  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)" | Add-Content $log -Encoding UTF8
