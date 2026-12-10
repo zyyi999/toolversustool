@@ -2,7 +2,16 @@
 $ErrorActionPreference = "Continue"
 $proj  = "C:\Users\矣\Desktop\TT1\海外联盟自动化"
 $log   = Join-Path $proj "logs\联盟复查运行日志.txt"
+$raw   = Join-Path $proj "logs\联盟复查_raw.txt"
 $pfile = Join-Path $proj "scripts\联盟复查_prompt.txt"
+
+# 编码修正（2026-12-10，D-241）：计划任务的 powershell 在中文 Windows 上按系统 OEM(cp936/GBK)
+# 解码子进程的 UTF-8 输出，导致报告里的中文变成 GBK 乱码；同时 stderr 与模型中间旁白被灌进正文。
+# 报告正文一律以无头会话自己写的 logs\联盟复查.txt 为准，运行日志只留时间戳与退出码。
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$OutputEncoding = $utf8
+try { [Console]::OutputEncoding = $utf8 } catch { }
+try { [Console]::InputEncoding  = $utf8 } catch { }
 
 # 守卫：桌面应用（模型网关 15721）没开着就跳过，不白跑
 if (-not (Get-NetTCPConnection -LocalPort 15721 -State Listen -ErrorAction SilentlyContinue)) {
@@ -11,8 +20,11 @@ if (-not (Get-NetTCPConnection -LocalPort 15721 -State Listen -ErrorAction Silen
 }
 
 "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] START" | Add-Content $log -Encoding UTF8
+
 # prompt 走 stdin，避免多行参数被 cmd 包装层截断
-$out = (Get-Content $pfile -Raw -Encoding UTF8) | codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox --cd $proj - 2>&1 | Select-Object -Last 60
+$out = (Get-Content $pfile -Raw -Encoding UTF8) | codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox --cd $proj - 2>&1
 $rc = $LASTEXITCODE
-$out | Add-Content $log -Encoding UTF8
-"[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] END exit=$rc" | Add-Content $log -Encoding UTF8
+
+# 原始输出（含 stderr 与中间旁白）单独落盘，便于排查，不再混进运行日志正文
+if ($out) { ($out | Select-Object -Last 200) | Set-Content $raw -Encoding UTF8 }
+"[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] END exit=$rc  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)" | Add-Content $log -Encoding UTF8
