@@ -757,3 +757,65 @@ System.Management.Automation.RemoteException
 
 [2026-12-09 11:5x] 更正指针（本会话）：上方 11:34 报告块正文被 PowerShell 编码写坏——中文呈 GBK 乱码，且混入 System.Management.Automation.RemoteException 与 'Let me write it' 等脚本报错文本；文件本身仍是合法 UTF-8（已用 Python 解码验证）。可读记录以 decisions.md 的 D-226/D-227/D-228/D-229 为准。
 另记：本轮发现两个自动端会话在同一天跑了同一轮联盟复查，products.yaml 一度出现每家两条 12-09 记录，已 git checkout 退回 95f2a8f 后只补独有事实；本会话误填的 PixVerse 点击=2（取自 12-05 快照）已撤回。详见 D-229。
+[2026-12-10 11:46] START
+System.Management.Automation.RemoteException
+Time now ~11:56? Let's check date/time for the log. Not writing log yet, so fine.
+System.Management.Automation.RemoteException
+Also mention: 宸茶窇鏃堕暱 10 鍒嗛挓 CF 鏈斁琛岋紝鏄ㄦ棩鏄?~2 鍒嗛挓銆?
+I'll ask: 璇蜂綘鍘婚偅涓爣绛鹃〉锛堟爣棰?璇风◢鍊欌€?锛夌偣涓€涓嬨€岃楠岃瘉鎮ㄦ槸鐪熶汉銆嶇殑鏂规锛屾垜绔嬪埢鎺ョ潃璇?Impact 閫氱煡涓績銆?
+Let me write the final answer concisely in Chinese with ELI5 style.
+codex
+## 鍏堣涓€浠朵簨锛氫綘鐨勬秷鎭垜杩欒竟鏀跺埌鍏ㄦ槸闂彿
+System.Management.Automation.RemoteException
+鍙湁鑻辨枃鍜岃矾寰勮兘璇伙紙`affiliate_url`銆乣products.yaml`銆丏Sphere 鐨勪袱涓悗鍙板湴鍧€銆乣C:\Anaconda3\python.exe`銆乣git checkout --`銆乣-F`銆丏-120锛夈€備腑闂村嚑鏉¤姹傛垜鎷间笉鍏紝**楹荤儲閲嶅彂涓€娆?*銆傛垜鎸夎兘璇诲嚭鏉ョ殑閮ㄥ垎鍏堟妸娲诲共浜嗐€?
+## 浠婂ぉ澶嶆煡缁撴灉锛堟埅鑷?11:56锛?
+**PartnerStack锛氬叏璇诲埌锛岀櫥褰曟€佹甯?*
+System.Management.Automation.RemoteException
+| 璁″垝 | 鐘舵€?| 杩?0澶?|
+|---|---|---|
+| Murf AI | 宸插惎鐢紙涓嶅彉锛?| 鐐瑰嚮 7锛堜笌鏄ㄥぉ鎸佸钩锛?0锛夛紡娉ㄥ唽 0锛忔敹鍏?$0.00锛忓凡鏀粯 $0.00 |
+| Eleven Labs Inc. | 鐢宠寰呭鐞嗭紝缃戠粶瀹℃壒=宸叉嫆缁濓紙缁存寔鎼佺疆锛?| 鐐瑰嚮 0 |
+System.Management.Automation.RemoteException
+- 鏈閫氱煡 **0**锛岄個璇?tab **0**
+- Murf 绾跨▼鏈€鍚庝竴鏉?= 12-04 22:30 鐨?PartnerStack 鑷姩寮曞閭欢锛堝彂浠朵汉鏍囩殑鏄€岀數瀛愰偖浠惰惀閿€娲诲姩銆嶏紝涓嶆槸浜哄伐锛夛紝**娌℃湁鍝佺墝鏂规柊浜哄伐鍥炲**
+- ElevenLabs 绾跨▼鏈€鍚庝竴鏉?= 鎴戞柟 12-08 13:14 鐨勭浜屽皝璺熻繘锛屼箣鍚?*鏃犱换浣曟柊鍥炲** 鈫?D-236 缁撹涓嶅彉锛屼笉鐢ㄥ偓
+- 鏂板啋鍑轰竴寮犳帹鑽愬崱锛?*Alohi**锛團ax.Plus / Sign.Plus锛屾渶楂?$180/鎺ㄨ崘锛夈€傝繖鏄競鍦烘帹鑽愪笉鏄個璇凤紝**鍜屾湰绔?AI 璇煶/瑙嗛閫夐涓嶅鍙ｏ紝鎴戞病鐐广€屽姞鍏ヨ鍒掋€?*
+System.Management.Automation.RemoteException
+**Impact锛氭湰杞涓嶅埌 = unknown**
+System.Management.Automation.RemoteException
+`app.impact.com` 涓€杩涘幓灏辨槸 403 + Cloudflare銆岃楠岃瘉鎮ㄦ槸鐪熶汉銆嶃€傛垜绛変簡 **10 鍒嗛挓**骞?reload 涓€娆★紝URL 涓€鐩村仠鍦?`login.user`锛堟槰澶╃害 2 鍒嗛挓鑷繁鏀捐锛屼粖澶╂病鏀撅級銆傛寜 D-194 鐨勭孩绾挎垜**娌℃湁绋嬪簭鍖栧嬀閫?*閭ｄ釜鏂规銆?
+鈫?PixVerse / Hailuo / Kling / Colossyan 杩?4 瀹朵粖澶╃姸鎬?*鏄?unknown锛屼笉鏄病鎵?*锛屾垜娌″線鍙拌处閲屽啓浠讳綍鐘舵€併€?
+**绾夸笂鎺ョ嚎澶嶆祴锛堟病鐐硅拷韪摼锛屽彧 curl锛?*
+- `/go/pixverse/` 200 鈫?`motivaiprivatelimited.sjv.io/7Xzojy`锛宯oindex + sponsored 瀹屾暣 鉁?- `/go/murf/` 200 鈫?`get.murf.ai/9py8hi1r0y6e`锛宯oindex + sponsored 瀹屾暣 鉁?- 绾夸笂 sitemap 12 鏉?URL 鉁?
+**璐︾洰**锛?1 绡?/ 绱 17003 璇?/ 鑱旂洘閾炬帴宸查厤缃?**2/13** / 鏀剁泭 **$0.00**锛坄earnings.csv` 浠婂ぉ杩樻病琛岋紝鏈€鍚庝竴娆″啓鏄?12-09 11:44锛?
+## 鎴戠幇鍦ㄥ仠鍦ㄨ繖閲岋紝涓変欢浜嬭浣犵偣澶?
+1. **Impact 閭ｄ釜鏂规瑕佷綘浜叉墜鐐逛竴涓嬨€?* 鍘绘爣棰樺彨銆岃绋嶅€欌€︺€嶇殑閭ｄ釜鏍囩椤碉紝鐐逛腑闂淬€岃楠岃瘉鎮ㄦ槸鐪熶汉銆嶇殑鍕俱€傜偣瀹岃窡鎴戣涓€澹帮紝鎴戦┈涓婃帴鐫€璇婚€氱煡涓績銆丮y Brands銆佸伐鍗曞拰鏀剁泭鏍忥紝鎶?4 瀹惰ˉ榻愬啀涓€璧峰啓鏃ュ織銆?2. **`logs/鑱旂洘澶嶆煡杩愯鏃ュ織.txt` 閲?11:46 閭ｆ潯 `START` 鏄皝鍐欑殑锛?* 涓嶆槸鎴戝啓鐨勶紙鎴戞病鎵ц杩囧啓鏂囦欢锛夛紝鏃堕棿鍙堟濂藉拰鎴戣繖涓細璇濆惎鍔ㄥ悓涓€绉掋€傛媴蹇冩槸閲嶆紨 D-229锛?2-09 涓や釜鑷姩绔細璇濆悓涓€澶╄窇鍚屼竴杞紝products.yaml 涓€搴︽瘡瀹朵袱鏉¤褰曪級銆傛墍浠?*鎴戞殏鏃舵病杩藉姞鎶ュ憡鍧椼€佹病鍐?END銆佹病鍔?earnings.csv**銆備綘纭閭ｆ潯鏄粰鎴戠殑锛屾垜灏辩洿鎺ユ帴涓婂幓鍐欍€?3. **浣犳秷鎭 3 鏉￠偅琛屾病璇诲嚭鏉?*锛屽儚鏄€屽鏋滅敓鎴愬櫒鎶?`products.yaml` / `site\` 浠ュ鐨勪笢瑗挎敼浜?鈫?鐢?`git checkout --` 閫€鎺夛紝鍙彁浜よ嚜宸辨敼鐨勶紝XX 涔嬪墠涓嶈 push锛熴€嶁€斺€斿叿浣撴槸鍝竴鏉°€佷互鍙?*浠婂ぉ瑕佷笉瑕?push**锛岃閲嶅彂纭銆?
+椤哄甫锛氭湰鏈哄伐浣滃尯鐜板湪鍙湁涓€涓湭鎻愪氦鏀瑰姩锛屽氨鏄偅鏉?`START`锛坄git status` 骞插噣鍒板彧鍓╁畠锛夈€?tokens used
+180,903
+## 鍏堣涓€浠朵簨锛氫綘鐨勬秷鎭垜杩欒竟鏀跺埌鍏ㄦ槸闂彿
+
+鍙湁鑻辨枃鍜岃矾寰勮兘璇伙紙`affiliate_url`銆乣products.yaml`銆丏Sphere 鐨勪袱涓悗鍙板湴鍧€銆乣C:\Anaconda3\python.exe`銆乣git checkout --`銆乣-F`銆丏-120锛夈€備腑闂村嚑鏉¤姹傛垜鎷间笉鍏紝**楹荤儲閲嶅彂涓€娆?*銆傛垜鎸夎兘璇诲嚭鏉ョ殑閮ㄥ垎鍏堟妸娲诲共浜嗐€?
+## 浠婂ぉ澶嶆煡缁撴灉锛堟埅鑷?11:56锛?
+**PartnerStack锛氬叏璇诲埌锛岀櫥褰曟€佹甯?*
+
+| 璁″垝 | 鐘舵€?| 杩?0澶?|
+|---|---|---|
+| Murf AI | 宸插惎鐢紙涓嶅彉锛?| 鐐瑰嚮 7锛堜笌鏄ㄥぉ鎸佸钩锛?0锛夛紡娉ㄥ唽 0锛忔敹鍏?$0.00锛忓凡鏀粯 $0.00 |
+| Eleven Labs Inc. | 鐢宠寰呭鐞嗭紝缃戠粶瀹℃壒=宸叉嫆缁濓紙缁存寔鎼佺疆锛?| 鐐瑰嚮 0 |
+
+- 鏈閫氱煡 **0**锛岄個璇?tab **0**
+- Murf 绾跨▼鏈€鍚庝竴鏉?= 12-04 22:30 鐨?PartnerStack 鑷姩寮曞閭欢锛堝彂浠朵汉鏍囩殑鏄€岀數瀛愰偖浠惰惀閿€娲诲姩銆嶏紝涓嶆槸浜哄伐锛夛紝**娌℃湁鍝佺墝鏂规柊浜哄伐鍥炲**
+- ElevenLabs 绾跨▼鏈€鍚庝竴鏉?= 鎴戞柟 12-08 13:14 鐨勭浜屽皝璺熻繘锛屼箣鍚?*鏃犱换浣曟柊鍥炲** 鈫?D-236 缁撹涓嶅彉锛屼笉鐢ㄥ偓
+- 鏂板啋鍑轰竴寮犳帹鑽愬崱锛?*Alohi**锛團ax.Plus / Sign.Plus锛屾渶楂?$180/鎺ㄨ崘锛夈€傝繖鏄競鍦烘帹鑽愪笉鏄個璇凤紝**鍜屾湰绔?AI 璇煶/瑙嗛閫夐涓嶅鍙ｏ紝鎴戞病鐐广€屽姞鍏ヨ鍒掋€?*
+
+**Impact锛氭湰杞涓嶅埌 = unknown**
+
+`app.impact.com` 涓€杩涘幓灏辨槸 403 + Cloudflare銆岃楠岃瘉鎮ㄦ槸鐪熶汉銆嶃€傛垜绛変簡 **10 鍒嗛挓**骞?reload 涓€娆★紝URL 涓€鐩村仠鍦?`login.user`锛堟槰澶╃害 2 鍒嗛挓鑷繁鏀捐锛屼粖澶╂病鏀撅級銆傛寜 D-194 鐨勭孩绾挎垜**娌℃湁绋嬪簭鍖栧嬀閫?*閭ｄ釜鏂规銆?
+鈫?PixVerse / Hailuo / Kling / Colossyan 杩?4 瀹朵粖澶╃姸鎬?*鏄?unknown锛屼笉鏄病鎵?*锛屾垜娌″線鍙拌处閲屽啓浠讳綍鐘舵€併€?
+**绾夸笂鎺ョ嚎澶嶆祴锛堟病鐐硅拷韪摼锛屽彧 curl锛?*
+- `/go/pixverse/` 200 鈫?`motivaiprivatelimited.sjv.io/7Xzojy`锛宯oindex + sponsored 瀹屾暣 鉁?- `/go/murf/` 200 鈫?`get.murf.ai/9py8hi1r0y6e`锛宯oindex + sponsored 瀹屾暣 鉁?- 绾夸笂 sitemap 12 鏉?URL 鉁?
+**璐︾洰**锛?1 绡?/ 绱 17003 璇?/ 鑱旂洘閾炬帴宸查厤缃?**2/13** / 鏀剁泭 **$0.00**锛坄earnings.csv` 浠婂ぉ杩樻病琛岋紝鏈€鍚庝竴娆″啓鏄?12-09 11:44锛?
+## 鎴戠幇鍦ㄥ仠鍦ㄨ繖閲岋紝涓変欢浜嬭浣犵偣澶?
+1. **Impact 閭ｄ釜鏂规瑕佷綘浜叉墜鐐逛竴涓嬨€?* 鍘绘爣棰樺彨銆岃绋嶅€欌€︺€嶇殑閭ｄ釜鏍囩椤碉紝鐐逛腑闂淬€岃楠岃瘉鎮ㄦ槸鐪熶汉銆嶇殑鍕俱€傜偣瀹岃窡鎴戣涓€澹帮紝鎴戦┈涓婃帴鐫€璇婚€氱煡涓績銆丮y Brands銆佸伐鍗曞拰鏀剁泭鏍忥紝鎶?4 瀹惰ˉ榻愬啀涓€璧峰啓鏃ュ織銆?2. **`logs/鑱旂洘澶嶆煡杩愯鏃ュ織.txt` 閲?11:46 閭ｆ潯 `START` 鏄皝鍐欑殑锛?* 涓嶆槸鎴戝啓鐨勶紙鎴戞病鎵ц杩囧啓鏂囦欢锛夛紝鏃堕棿鍙堟濂藉拰鎴戣繖涓細璇濆惎鍔ㄥ悓涓€绉掋€傛媴蹇冩槸閲嶆紨 D-229锛?2-09 涓や釜鑷姩绔細璇濆悓涓€澶╄窇鍚屼竴杞紝products.yaml 涓€搴︽瘡瀹朵袱鏉¤褰曪級銆傛墍浠?*鎴戞殏鏃舵病杩藉姞鎶ュ憡鍧椼€佹病鍐?END銆佹病鍔?earnings.csv**銆備綘纭閭ｆ潯鏄粰鎴戠殑锛屾垜灏辩洿鎺ユ帴涓婂幓鍐欍€?3. **浣犳秷鎭 3 鏉￠偅琛屾病璇诲嚭鏉?*锛屽儚鏄€屽鏋滅敓鎴愬櫒鎶?`products.yaml` / `site\` 浠ュ鐨勪笢瑗挎敼浜?鈫?鐢?`git checkout --` 閫€鎺夛紝鍙彁浜よ嚜宸辨敼鐨勶紝XX 涔嬪墠涓嶈 push锛熴€嶁€斺€斿叿浣撴槸鍝竴鏉°€佷互鍙?*浠婂ぉ瑕佷笉瑕?push**锛岃閲嶅彂纭銆?
+椤哄甫锛氭湰鏈哄伐浣滃尯鐜板湪鍙湁涓€涓湭鎻愪氦鏀瑰姩锛屽氨鏄偅鏉?`START`锛坄git status` 骞插噣鍒板彧鍓╁畠锛夈€?
+[2026-12-10 11:55] END exit=0
