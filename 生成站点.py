@@ -500,7 +500,7 @@ def build_go_page(p, outbound):
             "the disclosure page.</p>\n"
             "<p><a href=\"%s\" rel=\"sponsored nofollow noopener\">Continue to %s</a> "
             "if the page does not move on its own.</p>\n"
-            "<p><a href=\"/\">All reviews</a> &middot; <a href=\"/about.html\">About "
+            "<p><a href=\"/\">All reviews</a> &middot; <a href=\"/about/\">About "
             "and disclosure</a></p>\n"
             "</main>\n</body>\n</html>\n") % (n, u, n, u, n)
 
