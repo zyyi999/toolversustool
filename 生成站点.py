@@ -1534,6 +1534,8 @@ def main():
           "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
           "<url><loc>%s/</loc><lastmod>%s</lastmod></url>" % (out, today.isoformat())]
     sm += ["<url><loc>%s/%s/</loc><lastmod>%s</lastmod></url>" % (out, s, today.isoformat()) for s, _ in made]
+    sm.append("<url><loc>%s/about</loc><lastmod>%s</lastmod></url>"
+              % (out, today.isoformat()))  # 单文件页规范形态=不带斜杠（D-253）
     sm.append("</urlset>")
     (SITE / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
 

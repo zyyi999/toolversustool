@@ -126,6 +126,7 @@ topics:
     priority: 10
 
 
+    structured_media: [kling, hailuo]
   - slug: pixverse-pricing-2026
     type: review
     title: "PixVerse Pricing 2026: What One Five-Second Clip Actually Costs"
