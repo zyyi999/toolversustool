@@ -1,8 +1,5 @@
-[2026-12-09 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。本轮 Impact 过墙成功（CF 约 2 分钟后自行放行，未程序化勾选），六家全部读到真状态，无 unknown。
-Impact 通知中心过去7天 6 条=12-06 三条无正文无跳转（点开提示 no link available）+ 12-04 PixVerse 批准 + 12-03 CapCut 拒 + 12-02 Kling 收到申请；My Brands 已加入仅 1 行=PixVerse（Renewal 30%），据此交叉判定 Hailuo/Kling/Colossyan 仍=待审未批；合同变更/即将变更/邀请/还价全 0。
-Murf(PartnerStack) 已启用维持，近90天点击 7（与昨日持平，+0）/注册0/收入$0.00，0 未读通知；links 卡面 home=5、Pricing=1、TTS=1 逐字未变，来源反常仍未解；team 线程无品牌方新人工回复。
-ElevenLabs(PartnerStack) 仍申请待处理，点击0，0 未读通知，五个功能入口仍 disabled；行内提示「请阅读计划的服务条款」今日重新出现；网络级搁置横幅仍在。
-纠正 12-08 台账两处：EL 的 AI 自动答复实为 12-02 13:12（非 12-04）；线程最新一条是我方 12-08 13:14 的第二封跟进（正文把 pages.dev 预览域更正为正式域），12-08 复查没记这条，且本会话查不到它的发送授权记录，发信人与「12 pages indexed」是否核实均 unknown，待用户确认。
-0 家新批准 → 未接线、未跑生成站点.py，site\ 零改动，无需 git checkout 回滚；线上复测 /go/pixverse/ 与 /go/murf/ 均 200、meta refresh 目标未变、noindex+nofollow 完整；本地 site\ 与线上 sitemap 均 12 条 URL（1 首页+11 篇），一致。
-闸门：联盟链接测试 通过 / 合规检查 通过(16 页) / 设计检查 FAIL 0 STYLE 0(16 页, 真实素材产品 8 个)；台账 6 处定点追加（行 13/66/115/262/308/398），行数 526 不变、10 行决策注释未动、diff 等量增删、YAML 仍可解析。
-[注] 银行信息审查横幅 11:29 仍在；Impact 客服工单计数 1；DSphere 有新版可升（当前 2.0.10 → 2.1.3），你说升我才升。
+[2026-12-11 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
+Impact 本轮未能执行=需人工点验证：mview.ihtml 首访即 403 + iframe 内 Turnstile「请验证您是真人」，URL 停在 login.user；按规则未重试、未勾选，PixVerse/Colossyan/Hailuo/Kling 四家本轮未读到=unknown。
+Murf(PartnerStack) 维持已启用，近90天点击 7（持平 +0）/注册0/收入$0.00；team 线程无品牌方新人工回复（最新仍为历史催审+欢迎信 get.murf.ai/9py8hi1r0y6e+门户指引）。
+ElevenLabs(PartnerStack) 仍申请待处理+网络搁置提示在，点击0；team 线程无品牌方新人工回复（最新仍为我方 12-08 13:14 第二封跟进，其后仅 AI 自动答复）。
+0 家新批准 → 未接线、未跑生成站点.py，products.yaml 与 site\ 零改动；线上复测 /go/pixverse/ 与 /go/murf/ 均 200、meta refresh 目标未变、noindex 完整。
