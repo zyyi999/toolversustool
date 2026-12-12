@@ -19,6 +19,16 @@ if (-not (Get-NetTCPConnection -LocalPort 15721 -State Listen -ErrorAction Silen
     exit 0
 }
 
+# 当日去重（2026-12-12 加，配合新增的登录补跑触发器）：
+# 背景：任务原为每天 11:15 触发，StartWhenAvailable=True，但 12-12 实测机器 11:44 才开机，
+#       错过的那次并未补跑（NextRunTime 直接跳到次日），整日无复查且无人察觉。
+#       故新增 AtLogOn 触发器兜底；本段保证同一天最多真跑一次，避免 11:15 与登录各跑一遍。
+$todayTag = "[" + (Get-Date -Format 'yyyy-MM-dd')
+if ((Test-Path $log) -and ((Get-Content $log -Encoding UTF8 | Select-String -SimpleMatch ($todayTag)).Count -gt 0)) {
+    "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] SKIPPED: 今日已有运行记录（登录补跑去重）" | Add-Content $log -Encoding UTF8
+    exit 0
+}
+
 "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] START" | Add-Content $log -Encoding UTF8
 
 # prompt 走 stdin，避免多行参数被 cmd 包装层截断
