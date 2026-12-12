@@ -1,5 +1,6 @@
-[2026-12-11 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
-Impact 本轮未能执行=需人工点验证：mview.ihtml 首访即 403 + iframe 内 Turnstile「请验证您是真人」，URL 停在 login.user；按规则未重试、未勾选，PixVerse/Colossyan/Hailuo/Kling 四家本轮未读到=unknown。
-Murf(PartnerStack) 维持已启用，近90天点击 7（持平 +0）/注册0/收入$0.00；team 线程无品牌方新人工回复（最新仍为历史催审+欢迎信 get.murf.ai/9py8hi1r0y6e+门户指引）。
-ElevenLabs(PartnerStack) 仍申请待处理+网络搁置提示在，点击0；team 线程无品牌方新人工回复（最新仍为我方 12-08 13:14 第二封跟进，其后仅 AI 自动答复）。
-0 家新批准 → 未接线、未跑生成站点.py，products.yaml 与 site\ 零改动；线上复测 /go/pixverse/ 与 /go/murf/ 均 200、meta refresh 目标未变、noindex 完整。
+[2026-12-12 11:5x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
+IndexNow: hash 相同，跳过（site/sitemap.xml SHA-256 与 logs\indexnow_lasthash.txt 一致，未跑 IndexNow提交.py）。
+Impact 本轮未能执行=需人工点验证：mview.ihtml 首访即 Cloudflare「验证您是真人」，等待约 75s URL 仍停在 login.user；按规则未勾选未重试，PixVerse/Colossyan/Hailuo/Kling 四家本轮未读到=unknown。
+Murf(PartnerStack) 维持已启用，近90天点击 7（持平 +0）/注册0/收入$0.00，team 线程无品牌方新人工回复；ElevenLabs 仍申请待处理，线程最新仍为我方 12-08 跟进+AI 自动答复，无品牌方新人工回复；顶栏未读通知 0；/home 新出现「Alohi」品牌邀请卡（Network Focus，Up to $180/referral），仅记录未触碰（禁新申请）。
+GSC（上一轮报告无 GSC 行，本轮为首个基线）：7 天窗口 2026-12-03~12-09 展示 54/点击 0/平均排名 21.6；索引报告页面标注「上次更新日期：2026-12-07」（滞后快照）：已编入索引 11 / 未编入索引 7（5 个原因），对比 12-09 人工读数已索引 12（快照 12-04）为 -1。
+对账：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓；线上复测 /go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e，noindex 完整；今日非 1 号，RDAP 域名季度巡检跳过。
