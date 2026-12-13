@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-12, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-13, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -73,8 +73,3 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "One-shot fifteen minute game creation as an AI benchmark"
-  - "HappyWan: Merging Wan and HappyHorse to solve temporal 45s video generation"
-  - "Alibaba Cloud unveils HappyWan, a 45-second native audio-video diffusion model"
-  - "Building the FFmpeg for AI-generated media"
-  - "One-shot fifteen minute game creation as an AI benchmark"
