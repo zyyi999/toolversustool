@@ -4,6 +4,7 @@
 1. 检查 6 家联盟申请的最新状态。
 2. 若有品牌已批准且 affiliate_url 还没填 → 执行接线（见下）。
 3. 把结果覆盖写入 C:\Users\矣\Desktop\TT1\海外联盟自动化\logs\联盟复查.txt —— **这条必须完成**，报告不落盘就是任务失败，不许只在回复里说。
+4. **同步纪律（12-13 D-311③）**：commit/push 前先 `git fetch`；远端领先时**只准 `git pull --rebase`，禁止产生 merge commit**（12-13 11:1x 任务 push 时发现 CI 前一晚 23:5x 已推 `680c15d`，普通 pull 生成了 merge 提交 `ce89db9`——CI 的 schedule 实测延迟 12-15h，所以早晨 push 时远端常领先，这是常态不是异常）。rebase 冲突解不了 → `git rebase --abort`，报告留本地并在报告里写「同步冲突，push 待人工」。
 
 ## 怎么查（遵循 affiliate-ops 技能 C:\Users\矣\.codex\skills\affiliate-ops\SKILL.md）
 1. 用 DSphere 浏览器。先验登录态：打开 https://app.impact.com/secure/member/home/mview.ihtml ，

@@ -34,7 +34,7 @@
 
 - 本机在线时段：`11:00~23:00`（D-96 确认；旧 D-21 的 22:30 作废）
 - 定时生产在云端（GitHub Actions，UTC 01:30 = 北京 09:30），**本机断电不影响产出**
-  **（D-134 实测 12-02：schedule 上线以来 0/2 按点触发过，当前线上站点由手动 push 产生；CI 是备份不是主引擎，别把收益预期押在它身上）(D-134 measured on 12-02: since going live, schedule has fired on time 0/2 times; the current online site was produced by a manual push; CI is a backup, not the main engine — don't pin revenue expectations on it)**
+  **（D-134 实测 12-02：schedule 上线以来 0/2 按点触发过，当前线上站点由手动 push 产生；CI 是备份不是主引擎，别把收益预期押在它身上）(D-134 measured on 12-02: since going live, schedule has fired on time 0/2 times; the current online site was produced by a manual push; CI is a backup, not the main engine — don't pin revenue expectations on it)****（12-13 D-311② 复测：schedule 自 12-09 起每日跑成但延迟 12-15h，不按点；CI 真实可出产物，「备份非主引擎」结论不变）**
 - 运行用 `C:\Anaconda3\python.exe`，别用 PATH 里的 WindowsApps python
 - 复杂逻辑一律落成 `.py` 再跑，不在 PowerShell 里拼单行（含引号/中文/换行会被降级到 cmd 执行）
 - git 提交信息含引号/换行 → 用 `git commit -F <UTF-8文件>`，不要用 `-m`
