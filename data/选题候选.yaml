@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-13, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-14, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -34,9 +34,6 @@ candidates:
     source: google-suggest
   - keyword: "kling ai pricing"
     intent: "pricing"
-    source: google-suggest
-  - keyword: "kling ai reviews"
-    intent: "review"
     source: google-suggest
   - keyword: "reelshort reviews"
     intent: "review"
