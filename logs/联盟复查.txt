@@ -1,6 +1,6 @@
-﻿[2026-12-13 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
-IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 77fb96… 变为 e4e5fd…，起因 49c7b37 全站 lastmod→12-12、URL 集合未变；新 hash 已写回 logs\indexnow_lasthash.txt）。
-Impact 本轮需人工点验证=跳过：mview.ihtml 首访即 403+Cloudflare「验证您是真人」，URL 停在 login.user；按规则未勾选、未重试、未等待，PixVerse/Colossyan/Hailuo/Kling 本轮未读到=unknown（PixVerse 台账维持已批准已接线）。
-PartnerStack 无变化：/home Murf=已启用（近90天 点击7 持平/注册0/收入$0.00/已支付$0.00）、ElevenLabs=申请待处理且网络级「已拒绝」横幅仍在；/murfai 与 /elevenlabsinc 线程均无品牌方新人工回复（最新分别停在 12-04 系统邮件、我方 12-08 跟进）；未读通知 0、邀请 0；Alohi 邀请卡仍在（仅记录未触碰，禁新申请）。
-GSC：7 天窗口（至 12-11）展示 51/点击 0/平均排名 20.5，对比上轮基线 54/0/21.6 = 展示 -3、点击 ±0、排名升 0.7；索引报告「上次更新日期」仍=2026-12-07（滞后快照 3 天未刷新）：已编入索引 11/未编入索引 7（5 个原因：重定向3/noindex1/robots1/备用1/已抓取未编1），与上轮持平。
-对账：线上 sitemap 13 条 = 本地 13 条 ✓（逐行一致，仅线上少 15 字节换行/编码差异）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 均未变；今日非 1 号，RDAP 域名季度巡检跳过。
+[2026-12-14 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
+IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 e4e5fd… 变为 dbbece…，起因 CI 479ce51 夜间自动生成刷新 lastmod/URL 集合；新 hash 已写回 logs\indexnow_lasthash.txt 并复验一致）。
+Impact 本轮需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即 documentStatus 403 + iframe 内 Cloudflare「正在进行安全验证／验证您不是自动程序」，URL 停在 login.user、authentication=sign-in-required(BOT_PROTECTION)；按红线未勾选、未重试、未等待，PixVerse/Colossyan/Hailuo/Kling 本轮未读到=unknown（PixVerse 台账维持已批准已接线，不臆断变化）。
+PartnerStack 无变化：/home Murf AI=已启用（近90天 点击7／注册0／收入$0.00／待处理$0.00／已支付$0.00，四项与上轮逐字持平）、Eleven Labs Inc.=申请待处理且网络级「PartnerStack 网络审批状态：已拒绝」横幅与「您的计划申请处于搁置状态」仍在；/murfai/messages/team 最新一条仍是 12-04 系统欢迎邮件（其后无品牌方人工回复），/elevenlabsinc/messages/team 最新一条仍是我方 12-08 跟进（AI 客服自动答复标注 12-02），两线程均无品牌方新人工回复；未读通知 0、邀请 0；Alohi 邀请卡仍在（仅记录，未点「加入计划／再次申请」）。
+GSC 本轮未能读取=unknown：本机代理未运行（127.0.0.1:7897 无监听、google.com 直连 curl=000），search-console 两个页签均停在浏览器错误页（browser-error-page），未编造数字。7 天展示/点击/平均排名与索引报告（含「上次更新日期」）本轮无读值，与上轮基线 51/0/20.5、索引快照 12-07（11/7）的差值无法计算，需开代理后补读。
+对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 两条接线链均未变；本轮开工前 fetch 见远端领先 1（CI 479ce51），以 merge --ff-only 纯快进对齐，未产生 merge commit、未 stash 任务正在写的运行日志（D-258）；今日非 1 号，RDAP 域名季度巡检跳过。

@@ -826,3 +826,6 @@ System.Management.Automation.RemoteException
 [2026-12-12 18:01] SKIPPED: 今日已有运行记录（登录补跑去重）
 [2026-12-13 11:15] START
 [2026-12-13 11:21] END exit=0  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)
+[2026-12-13 13:30] SKIPPED: 今日已有运行记录（登录补跑去重）
+[2026-12-14 11:15] START
+[2026-12-14 11:2x] END exit=0  (报告正文见 logs\联盟复查.txt)
