@@ -1,200 +1,200 @@
-﻿System.Management.Automation.RemoteException
-If CI only touched data/选题候选.yaml (and maybe site/logs/生成日誌 too), then it has zero overlap with my files → no conflict on merge. Moreover it also doesn't touch the dirty runtime logs → pull --no-rebase (merge) doesn't need to stash either.
+﻿That's 6 lines. Good.
 System.Management.Automation.RemoteException
-But wait, the reason 680c15d's name "build: auto-generated" only shows 3 files in the diff above is because that was the diff between HEAD and origin/main. Let me directly look at what 680c15d itself modified.
+Also append END to run log. I'll do it in the same script.
 System.Management.Automation.RemoteException
-The diff above is actually a comparison that includes my local commits. Let me directly check the list of files in the CI commit itself.
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git show 680c15d --stat --format=\"%h %s\" | Select-Object -First 12" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 112ms:
-680c15d build: 2026-12-12 自动生成
+Then commit only: logs/联盟复查.txt, logs/indexnow_lasthash.txt, logs/联盟复查运行日志.txt. Per rule A: add only my own files, one by one.
 System.Management.Automation.RemoteException
- data/选题候选.yaml | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Wait — should I commit the run log? Previous round commit c19c49f only included indexnow_lasthash + 联盟复查.txt. The run log's START was written by the launcher at 11:15 and it's currently " M" — uncommitted. Let me check if the run log was committed at all recently — the history shows commits 0354988, 36fe369 touched it. The 12-13 run's START/END lines — were they committed in 0354988? Let me check git diff to see what's uncommitted in the run log.
 System.Management.Automation.RemoteException
-Interesting: 680c15d is a commit from CI (GitHub Actions runner, "build: 2026-12-12 auto-generated") — it was touching data/选题候选.yaml. Note: did CI also touch logs/indexnow_lasthash.txt and logs/联盟复查.txt?? Wait, no — that stat was `git show --stat` for 680c15d, but the second command showed the diff between 680c15d~1..680c15d only has data/选题候选.yaml (1 file). Why did `git show --stat 680c15d` earlier show 3 files? Oh wait — the earlier command's output listed 3 files for `git show --stat --format=""`. But `git diff 680c15d~1 680c15d` shows only 1 file. Contradiction?
+Let me be careful: I'll append END and include the file in the commit (it's my task's own log). Actually, previous run (c19c49f) did not include it, meaning END for 12-13 got committed elsewhere (0354988, the manual conversation-end commit). Including it now is fine and keeps the tree clean.
 System.Management.Automation.RemoteException
-Hmm, no. `git show --stat` displays the diff against the first parent. If 680c15d were a merge commit, `--stat` against the first parent could show different content… but `git log` shows "build: 2026-12-12 auto-generated" by CI — wait, maybe 680c15d's parent is exactly c19c49f (rebase reapplied my commit on top? no wait). Let me re-read: after rebase, my commit hash may have changed. git log -3 --oneline now shows "680c15d build: 2026-12-12 auto-generated" at the top. So my c19c49f was rebased below 680c15d? Actually rebase reapplied my commit on top of origin/main… no wait — if origin/main had 680c15d ahead, rebase moves my commit to after 680c15d, so HEAD should be my commit. But git log's first line shows 680c15d on top?? git log -3 --oneline output: "680c15d build: 2026-12-12 auto-generated" — that's the first line of that output block. Hmm, the output block only shows a single line and the stat. So HEAD=680c15d.
+Let me check the diff first.
 System.Management.Automation.RemoteException
-That means… my c19c49f was rebased, and the new hash is? Wait, `git log -3 --oneline` outputs 3 lines, but I only piped the first line. And git show's stat listed 3 files: indexnow_lasthash + 联盟复查 + 选题候选 — that looks like my commit + CI's changes combined…
-System.Management.Automation.RemoteException
-Oh, wait. I got it. Probably: origin/main had CI commit 680c15d. Rebase: my commit c19c49f was reapplied on top of 680c15d and given a new hash. Then HEAD is my new commit, and `git log -1 --oneline` should show my message. But `git show --stat --format="" HEAD` showed 3 files including 选题候选.yaml?
-System.Management.Automation.RemoteException
-Hmm, what the first command's output shows: "680c15d build: 2026-12-12 auto-generated" followed by the stat of 3 files. That was two commands: `git log -3 --oneline | Select -First 1` → "680c15d build…", and `git show --stat` → 3 files. So HEAD~1=… no wait, git log's first line = HEAD = 680c15d. But the stat shows 3 files. So 680c15d itself touched 3 files?! That contradicts diff 680c15d~1..680c15d = 1 file.
-System.Management.Automation.RemoteException
-Could 680c15d be a merge commit? No… actually `git show` for a merge commit by default shows nothing (combined diff), but with --stat it shows stat against first parent? For merges, `git show --stat` displays the combined diff stat, which can include files from both sides.
-System.Management.Automation.RemoteException
-Wait a moment, a simpler explanation: the rebase dropped my commit! Reason: `git pull --rebase` — if changes in my commit (the 2 files indexnow_lasthash.txt and 联盟复查.txt) already exist in origin/main… CI commit 680c15d touched logs/indexnow_lasthash.txt and logs/联盟复查.txt! Look at --stat's 3 files. And the diff 680c15d~1..680c15d shows only 选题候选.yaml. Contradiction… unless 680c15d~1 is different from what I think, i.e., unless 680c15d's first parent is my commit!
-System.Management.Automation.RemoteException
-Ah — that's it! What could have happened: my earlier push? No, I haven't pushed yet. Hmm wait — did pull --rebase push? No.
-System.Management.Automation.RemoteException
-Alternative explanation: 680c15d was created by CI at 12-12 15:59 UTC (= Beijing time 23:59) — its parent might be c19c49f?? Impossible — c19c49f was created locally seconds ago, CI can't reference it… unless the local CI simulation on this machine (the auto-loop scheduler) ran a commit+push on this same repo. That's possible! The auto-loop on this machine (D-something "13:30 safety-net trigger"), or maybe a "build: auto-generated" job runs locally (not on GitHub) — the date is 2026-12-12 15:59:13 +0000 = 12-12 23:59 +0800. The machine's online window is 11:00-23:00… 23:59 is a borderline case.
-System.Management.Automation.RemoteException
-Wait, actually let me reconsider: could git pull --rebase have rebased the remote's 680c15d onto my c19c49f? No — rebase reapplies local commits on top of the remote. So the order should be: …, 680c15d (remote), my-new-commit (local). HEAD = my new commit. `git log -1` should show my message. But the first line of the output is 680c15d?!
-System.Management.Automation.RemoteException
-Unless my commit became empty after rebase and was auto-dropped — meaning origin/main already contains identical changes to my 2 files. But the earlier fetch showed "1 behind"… and origin/main's 680c15d "build: 2026-12-12 auto-generated" stat (against first parent) includes exactly my 2 log files + 选题候选? That would mean origin/main already contains the previous day's… no, my today's report hash e4e5fd?
-System.Management.Automation.RemoteException
-Hmm wait, actually — could it be that a previous execution attempt of this task today already committed+pushed?? The execution log says "[2026-12-13 11:15] START" — that's the current session. But is there also a separate "safety-net trigger" that could have run earlier today? The log shows nothing today besides the 11:15 START. And in yesterday's earlier 联盟复查.txt content I saw, the report was from 12-12.
-System.Management.Automation.RemoteException
-Anyway, let me check directly: git log -5 --format="%h %ci %s" and git show 680c15d --stat again, plus git log origin/main. Also verify whether my report/hash content currently exists in HEAD's files (read the HEAD version of logs/联盟复查.txt from git).
-System.Management.Automation.RemoteException
-Actually the fastest thing is: `git show HEAD:logs/联盟复查.txt | Select -First 2` — if that's my 12-13 report, my content is in HEAD (the rebase may have reordered: if the remote commit was based on my pushed commit, my commit might be parent to 680c15d? no…).
-System.Management.Automation.RemoteException
-Wait. There's a cleaner theory: my local commit c19c49f was created, then `git pull --rebase` — the remote had commit 680c15d whose parent is 49c7b37. Rebase reapplied c19c49f on top → new local commit X on top. HEAD = X. Then `git log -3 --oneline | Select -First 1` should show X with my long message… but what showed was "680c15d build: 2026-12-12 auto-generated"?!
-System.Management.Automation.RemoteException
-Hmm, could it be… the message shows with BOM, and Select-Object -First 1 grabbed… no.
-System.Management.Automation.RemoteException
-Actually wait, look at the earlier output again: `git commit` output "[main c19c49f] …" — main branch, commit c19c49f. Then fetch: behind 1 (did origin/main move again? or was it already ahead by 680c15d from the start?). Pull --rebase → no output shown? The command output only shows log lines… after rebase `git log --oneline -1` = "680c15d". So my commit disappeared. This happens when rebase determines my commit's changes are already applied upstream (patch-id match) → auto-drops with "skipped previously applied commit". For that, origin/main's 680c15d needs to contain identical changes to my 2 files.
-System.Management.Automation.RemoteException
-But 680c15d is a CI build commit dated 12-12 15:59 UTC = 23:59 +0800 — before my session today (11:15+). It's impossible for its content to contain my report text "written today"… unless it contains my same changes via… no, IndexNow hash e4e5fd — wait! 78879db "indexnow_lasthash pre-placement (corresponding to 13-item sitemap submitted on 12-11)". The saved hash was 77fb96fd. Hmm, what if 680c15d already updated indexnow_lasthash.txt to e4e5fd?? Then J-02 would have been run by CI at 12-12 23:59… but the CI's add scope is "site data/选题候选.yaml logs/生成日志.txt" — not logs/indexnow_lasthash.txt.
-System.Management.Automation.RemoteException
-I'm going in circles with guesses. Just check the facts: git log --oneline -6, git show HEAD:logs/indexnow_lasthash.txt, git show HEAD:logs/联盟复查.txt -First lines, git reflog of c19c49f.
 codex
-提交结果与预期不符（本地提交疑似被 rebase 丢弃）。立即核实 HEAD 内容与远端实际差异。
+写报告落盘（用临时脚本保证 UTF-8 不乱码），并给运行日志补 END 行。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; Write-Output \"=== reflog ===\"; git reflog -6; Write-Output \"=== HEAD hash-file content ===\"; git show \"HEAD:logs/indexnow_lasthash.txt\"; Write-Output \"=== HEAD report first 2 lines ===\"; (git show \"HEAD:logs/联盟复查.txt\") | Select-Object -First 2; Write-Output \"=== 680c15d vs its parent, files ===\"; git diff-tree -r --name-status \"680c15d"'^" "680c15d"; Write-Output "=== unpushed? ==="; git log origin/main..HEAD --oneline; git log HEAD..origin/main --oneline' in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 286ms:
-=== reflog ===
-c19c49f HEAD@{0}: commit: ﻿12-13 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；IndexNow hash 变化已提交 13 条 HTTP=200；GSC 7天 51/0/20.5，索引快照仍 12-07: 11/7
-49c7b37 HEAD@{1}: commit: PixVerse 定价修正：实测计划表(/月,年付\/月)替换 \.99 估值；水印/分辨率门槛入注（D-503）
-36fe369 HEAD@{2}: commit: 12-12 日志：12:17 手动再触发命中当日去重（SKIPPED，退出码 0，未起无头会话）——D-305③ 修复现场验证通过，D-307③
-04be0b2 HEAD@{3}: commit: 12-12 修可靠性洞：加 13:30 兜底触发器 + 脚本当日去重
-e70457e HEAD@{4}: commit: ﻿12-12 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；IndexNow hash 相同跳过；GSC 首轮基线 54/0/21.6，索引快照 12-07: 11/7
-1c1287d HEAD@{5}: rebase (finish): returning to refs/heads/main
-=== HEAD hash-file content ===
-e4e5fddbf05fff0cd1ddc298a376486f8bdcc02a27e4d9fbe6b97493bdf26916=== HEAD report first 2 lines ===
-[2026-12-13 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
-IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 77fb96… 变为 e4e5fd…，起因 49c7b37 全站 lastmod→12-12、URL 集合未变；新 hash 已写回 logs\indexnow_lasthash.txt）。
-=== 680c15d vs its parent, files ===
-M	data/选题候选.yaml
-=== unpushed? ===
-c19c49f ﻿12-13 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；IndexNow hash 变化已提交 13 条 HTTP=200；GSC 7天 51/0/20.5，索引快照仍 12-07: 11/7
-680c15d build: 2026-12-12 自动生成
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git diff --stat logs/联盟复查运行日志.txt; \"---diff head---\"; git diff logs/联盟复查运行日志.txt | Select-Object -Last 8" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 296ms:
+ logs/联盟复查运行日志.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+---diff head---
+--- a/logs/联盟复查运行日志.txt
++++ b/logs/联盟复查运行日志.txt
+@@ -826,3 +826,5 @@ System.Management.Automation.RemoteException
+ [2026-12-12 18:01] SKIPPED: 今日已有运行记录（登录补跑去重）
+ [2026-12-13 11:15] START
+ [2026-12-13 11:21] END exit=0  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)
++[2026-12-13 13:30] SKIPPED: 今日已有运行记录（登录补跑去重）
++[2026-12-14 11:15] START
 System.Management.Automation.RemoteException
-This makes the facts clear:
+The run log wrapper appends START/END lines; the wrapper (a scheduled script) writes these. Previous commits included those lines. I'll append the END line myself at the end, consistent with 12-13's format.
 System.Management.Automation.RemoteException
-- The earlier "rebase" did NOT lose any commits: reflog HEAD@{0}=c19c49f (my commit), and my commit is still at the tip of main. The earlier `git log -3 --oneline | Select -First 1` outputting 680c15d — hmm, that was because I ran `git log --oneline -3 | Select -First 1` right after rebase? If so, 680c15d should be displayed… Wait, the actual current state: `git log origin/main..HEAD` = c19c49f (unpushed), `git log HEAD..origin/main` = 680c15d (680c15d, which I haven't merged in yet, is on the remote).
+Let me now write the report.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p = "C:'"\\Users\\矣\\AppData\\Local\\Temp\\write_report_1214.py\"; @'
+# -*- coding: utf-8 -*-
+import io, os
+ROOT = r\"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"
+lines = [
+\"[2026-12-14 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 "'$0.00。",
+"IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 e4e5fd… 变为 dbbece…，起因 CI 479ce51 夜间自动生成刷新 lastmod/URL 集合；新 hash 已写回 logs'"\\\\indexnow_lasthash.txt 并复验一致）。\",
+\"Impact 本轮需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即 documentStatus 403 + iframe 内 Cloudflare「正在进行安全验证／验证您不是自动程序」，URL 停在 login.user、authentication=sign-in-required(BOT_PROTECTION)；按红线未勾选、未重试、未等待，PixVerse/Colossyan/Hailuo/Kling 本轮未读到=unknown（PixVerse 台账维持已批准已接线，不臆断变化）。\",
+\"PartnerStack 无变化：/home Murf AI=已启用（近90天 点击7／注册0／收入"'$0.00／待处理$0.00／已支付$0.00，四项与上轮逐字持平）、Eleven Labs Inc.=申请待处理且网络级「PartnerStack 网络审批状态：已拒绝」横幅与「您的计划申请处于搁置状态」仍在；/murfai/messages/team 最新一条仍是 12-04 系统欢迎邮件（其后无品牌方人工回复），/elevenlabsinc/messages/team 最新一条仍是我方 12-08 跟进（AI 客服自动答复标注 12-02），两线程均无品牌方新人工回复；未读通知 0、邀请 0；Alohi 邀请卡仍在（仅记录，未点「加入计划／再次申请」）。",
+"GSC 本轮未能读取=unknown：本机代理未运行（127.0.0.1:7897 无监听、google.com 直连 curl=000），search-console 两个页签均停在浏览器错误页（browser-error-page），未编造数字。7 天展示/点击/平均排名与索引报告（含「上次更新日期」）本轮无读值，与上轮基线 51/0/20.5、索引快照 12-07（11/7）的差值无法计算，需开代理后补读。",
+"对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 两条接线链均未变；本轮开工前 fetch 见远端领先 1（CI 479ce51），以 merge --ff-only 纯快进对齐，未产生 merge commit、未 stash 任务正在写的运行日志（D-258）；今日非 1 号，RDAP 域名季度巡检跳过。",
+]
+with io.open(os.path.join(ROOT, "logs", "联盟复查.txt"), "w", encoding="utf-8", newline="'"\\n\") as f:
+    f.write(\"\\n\".join(lines) + \"\\n\")
+with io.open(os.path.join(ROOT, \"logs\", \"联盟复查运行日志.txt\"), \"a\", encoding=\"utf-8\", newline=\"\\n\") as f:
+    f.write(\"[2026-12-14 11:2x] END exit=0  (报告正文见 logs\\\\联盟复查.txt)\\n\")
+print(\"written\")
+'@ | Set-Content -Path "'$p -Encoding UTF8; C:'"\\Anaconda3\\python.exe "'$p' in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 215ms:
+written
 System.Management.Automation.RemoteException
-So the earlier pull --rebase didn't succeed? But the output was "successfully rebase applied" — what actually happened? Looking at reflog: HEAD@{1}=49c7b37 (12-12 commit), HEAD@{0}=c19c49f commit. There's no rebase entry in between! So that earlier `git pull --rebase` command didn't modify HEAD — because at that time the fetch had just finished... Ah! The previous command's output was "nothing to commit" + 12:17 log — that wasn't a normal pull --rebase output. Reviewing: after `git pull --rebase 2>&1 | Select -Last 4`, `git log --oneline -3 | Select -First 1` output "680c15d", and `git show --stat` output 3 files...
+Now verify the report file reads back correctly (no mojibake) and check line count ≤ 6.
 System.Management.Automation.RemoteException
-Wait — that command's output is internally contradictory: `git show --stat --format=""` shows the stat of HEAD. If HEAD=680c15d and 680c15d only modified 选题候选.yaml, then stat should only show 1 file, yet it showed 3 files.
+Then commit: add only logs/联盟复查.txt, logs/indexnow_lasthash.txt, logs/联盟复查运行日志.txt. Then push (bypass proxy since proxy is down: git -c "http.https://github.com.proxy=" push).
 System.Management.Automation.RemoteException
-The truth: that block's output actually came from a different combination — did `git show --stat --format=""` show c19c49f at that moment?? No.
+Wait — should I push? The task says wiring requires commit+push. But for a pure data-only round (report + hash file), previous round did commit+push (c19c49f was pushed... it's in history before origin). Yes, the 12-13 task committed and pushed (it mentions "12-13 11:1x 任务 push 时发现 CI 前一晚 23:5x 已推 680c15d" → so the task pushes). Rule C says: 树不干净 → 只提交数据文件（applied_at/affiliate_url/verify_status 这类）。Here the tree has only my own task's files modified. So commit these 3 files + push.
 System.Management.Automation.RemoteException
-Whatever — I no longer need to reconstruct that misread output. What matters is the current facts (confirmed in this round):
-- HEAD = c19c49f (my 12-13 record commit), containing the report + hash file ✓
-- origin/main..HEAD = c19c49f (1 commit unpushed)
-- HEAD..origin/main = 680c15d (1 remote-only commit, only modifies data/選題候補.yaml)
-- Branch diverged: 1 each, push will be rejected.
+Actually the dirty 联盟复查运行日志.txt is my task's own log (START written by wrapper + END by me). Including it is fine — it's not the other party's work. Previous commits did include it (37e0092, cf49ec0).
 System.Management.Automation.RemoteException
-So that earlier "rebase" actually didn't execute successfully (or executed with no changes? there's no rebase entry in reflog, so it really didn't execute — possibly failed because of the dirty runtime log: rebase requires a clean tree, and logs/聯盟複查運行日誌.txt is dirty → "cannot pull with rebase: you have unstaged changes" → that "nothing to commit" was actually a different output).
-System.Management.Automation.RemoteException
-Now to integrate: I can't stash the runtime log (D-258). But a merge doesn't require a clean tree (unless the merge touches the dirty file). 680c15d only modifies data/選題候補.yaml, which doesn't conflict with the dirty log file → `git merge origin/main` is possible. AGENTS requires "first pull --rebase before pushing", but the rebase path is blocked by the dirty file, and the lesson from D-258 explicitly forbids stashing files being written by scheduled tasks. Merge is the safe alternative, and the result is equivalent (linear vs merge commit). CI's own concurrency is irrelevant.
-System.Management.Automation.RemoteException
-Using `git merge origin/main --no-edit -m`… merge messages can also use a file, but -m in plain English is enough (no quotes/newline issues; but PowerShell quoting... merge --no-edit uses the default message "Merge remote-tracking branch..." which has no quote issues, and --no-edit doesn't need -m).
-System.Management.Automation.RemoteException
-Then push (if it fails, per D-120, take the proxy-bypass route).
-System.Management.Automation.RemoteException
-HEAD is correct: My commit c19c49f is intact, and the remote also has one additional CI commit 680c15d (only `data/选题候选.yaml` was changed, no conflict with local). The rebase from earlier was blocked due to the dirty runtime logs (this is expected and safe). Switching to the merge approach to integrate (the merge doesn't touch the dirty files, and won't stash anything, in compliance with D-258).
+Let me verify the file, then commit with -F UTF-8 file, then push bypassing proxy.
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git merge origin/main --no-edit; Write-Output \"=== after merge ===\"; git log --oneline -3; git status -sb | Select-Object -First 1" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- exited 1 in 335ms:
-Merge made by the 'ort' strategy.
- data/选题候选.yaml | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-=== after merge ===
-ce89db9 Merge remote-tracking branch 'origin/main'
-c19c49f ﻿12-13 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；IndexNow hash 变化已提交 13 条 HTTP=200；GSC 7天 51/0/20.5，索引快照仍 12-07: 11/7
-680c15d build: 2026-12-12 自动生成
-## main...origin/main [领先 2]
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; "'$c = Get-Content "logs'"\\联盟复查.txt\" -Encoding UTF8; \"行数=\" + "'$c.Count; $c | ForEach-Object { $_.Substring(0, [Math]::Min(90, $_.Length)) }; "---乱码探测---"; if ((Get-Content "logs'"\\联盟复查.txt\" -Raw -Encoding UTF8) -match \"[鈥锟]|Ã|â€\") { \"SUSPECT\" } else { \"CLEAN\" }" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 206ms:
+行数=6
+[2026-12-14 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
+IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 e4e5fd… 变为 dbbece…，起因 CI 479ce51 夜间自动生成刷新 lastm
+Impact 本轮需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即 documentStatus 403 + 
+PartnerStack 无变化：/home Murf AI=已启用（近90天 点击7／注册0／收入$0.00／待处理$0.00／已支付$0.00，四项与上轮逐字持平）、Eleve
+GSC 本轮未能读取=unknown：本机代理未运行（127.0.0.1:7897 无监听、google.com 直连 curl=000），search-console 两个页签均
+对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200
+---乱码探测---
+CLEAN
 System.Management.Automation.RemoteException
-The Merge succeeded (ce89db9), and we're now 2 commits ahead of remote (my own commit + the merge commit). The exit=1 is probably a false positive caused by PowerShell's stderr redirection; git itself succeeded. Now I'll push (D-78 three-stage exploration method: if it fails, bypass the proxy and retry once).
+Report is 6 lines, clean encoding, second line is the IndexNow conclusion as required.
+System.Management.Automation.RemoteException
+Now commit only my own files, one add at a time, then push with proxy bypass.
+System.Management.Automation.RemoteException
+Commit message via UTF-8 file with -F.
 codex
-合并完成，领先 2。推送。
+报告已落盘（6 行、编码干净、第 2 行是 IndexNow 结论）。只提交本轮自己碰的三个文件，然后推送。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git push 2>&1 | Out-String" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- exited 1 in 2732ms:
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git add logs/联盟复查.txt; git add logs/indexnow_lasthash.txt; git add logs/联盟复查运行日志.txt; git status --porcelain; \"---STAGED---\"; git diff --cached --name-only; "'$m = "C:'"\\Users\\矣\\AppData\\Local\\Temp\\msg_1214.txt\"; \"12-14 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；PartnerStack 无变化(Murf 点击7持平/ElevenLabs 搁置)；IndexNow hash e4e5fd→dbbece 已提交 13 条 HTTP=200；GSC=本机代理未运行读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 479ce51\" | Set-Content -Path "'$m -Encoding UTF8; git commit -F $m 2>&1 | Out-String' in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 817ms:
+警告：在 'logs/联盟复查.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
+警告：在 'logs/联盟复查运行日志.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
+M  logs/indexnow_lasthash.txt
+M  logs/联盟复查.txt
+M  logs/联盟复查运行日志.txt
+---STAGED---
+logs/indexnow_lasthash.txt
+logs/联盟复查.txt
+logs/联盟复查运行日志.txt
+[main e9fe794] ﻿12-14 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；PartnerStack 无变化(Murf 点击7持平/ElevenLabs 搁置)；IndexNow hash e4e5fd→dbbece 已提交 13 条 HTTP=200；GSC=本机代理未运行读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 479ce51
+ 3 files changed, 10 insertions(+), 7 deletions(-)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Committed e9e794. Now push. Proxy is down, so use the bypass command per D-120/D-78.
+codex
+提交完成，推送（代理未运行 → 直接用绕代理命令）。
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git -c \"http.https://github.com.proxy=\" push origin main 2>&1 | Out-String; \"---AFTER---\"; git fetch 2>&1 | Out-Null; git rev-list --left-right --count HEAD...origin/main; git status --porcelain" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 6540ms:
 git : To https://github.com/zyyi999/toolversustool.git
-所在位置 行:2 字符: 48
-+ Set-Location "C:\Users\矣\Desktop\TT1\海外联盟自动化"; git push 2>&1 | Out-St ...
-+                                                ~~~~~~~~~~~~~
+所在位置 行:2 字符: 38
++ ... 1\海外联盟自动化"; git -c "http.https://github.com.proxy=" push origin main  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (To https://gith...lversustool.git:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-   680c15d..ce89db9  main -> main
+   479ce51..e9fe794  main -> main
 System.Management.Automation.RemoteException
+---AFTER---
+0	0
 System.Management.Automation.RemoteException
-Push succeeded (`680c15d..ce89db9 main -> main`; that PowerShell NativeCommandError was just git writing progress to stderr). Verify that the remote has been updated, and check the final status of the working tree.
+Push succeeded (479ce51..e9fe794), local/remote now in sync (0/0), working tree clean.
 System.Management.Automation.RemoteException
-Push succeeded (`680c15d..ce89db9`, that red text was just PowerShell treating git's stderr progress output as an error). I'll quickly verify the final state on the remote side.
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git fetch origin 2>"'$null; git status -sb | Select-Object -First 1; git log origin/main --oneline -2' in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 2441ms:
-## main...origin/main
-ce89db9 Merge remote-tracking branch 'origin/main'
-c19c49f ﻿12-13 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；IndexNow hash 变化已提交 13 条 HTTP=200；GSC 7天 51/0/20.5，索引快照仍 12-07: 11/7
+Let me verify the report file landed on disk correctly and do a final check that nothing else was touched. Also let me verify the remote HEAD has my report.
 System.Management.Automation.RemoteException
-All done:
-- Report written to logs/联盟复查.txt ✓ (6 lines, line 1 has timestamp, line 2 has IndexNow conclusion)
-- IndexNow already submitted (hash change → 13 URLs HTTP=200 → wrote back the new hash) ✓
-- commit c19c49f + merge ce89db9 pushed ✓ (local and remote match)
-- Working tree has only this task wrapper's own execution log remaining (as per convention, not touching it)
-- No new approvals → no wiring performed ✓
-- RDAP skipped (not the 1st of the month) ✓
+Actually the push output already confirms it. Let me do a final verification read of the committed report content from git to make sure it's the right content and encoding in the repo.
 System.Management.Automation.RemoteException
-Wrap up the reply to the user in Simplified Chinese, ELI5 style. Report contents + one brief mention of the DSphere skill update (per that hint's requirement, "Tell the person once").
+One thing: the report file in repo — 12-13's report was 6 lines too? Let me just confirm the committed version. Quick `git show HEAD:logs/联盟复查.txt`.
 System.Management.Automation.RemoteException
-No changes occurred at all (aside from the scheduled task itself), and the report has been saved, committed, and pushed. Now I'll give the user a concise summary.
+Also I should double check the "联盟链接 N/11" format question. My line 1 says "affiliate_url 仍 2/13". Last round used the same. Fine.
 System.Management.Automation.RemoteException
-Also one more thing: per the hint from launch, mention "DSphere Agent 2.1.4 available, running 2.1.3" — convey it once and continue. No need to install it myself.
-System.Management.Automation.RemoteException
-Structure of the summary: conclusion first, key points of the report, file paths, commit status. Keep it short.
-System.Management.Automation.RemoteException
+Let me verify.
 codex
-复查跑完，全部落盘并推送成功。给你讲人话版：
+推送成功（`479ce51..e9fe794`），本地与远端已齐平、工作区干净。最后核对入库的报告内容与编码。
 System.Management.Automation.RemoteException
-**今天没有任何好消息，也没有任何需要动手的坏消息。** 6 家联盟一家都没批下来，还是老样子：已接线的仍然是 2 条（PixVerse、Murf），累计收入 $0。
 System.Management.Automation.RemoteException
-| 事项 | 结果 |
-|---|---|
-| Impact 4 家 | 又被 Cloudflare「真人验证」拦在门外，按规矩没点没重试，本轮=unknown |
-| Murf / ElevenLabs (PartnerStack) | 状态无变化；两个消息线程都没有品牌方新回复 |
-| GSC 表现 | 7 天展示 51 / 点击 0 / 均排 20.5，比上轮展示 -3、排名略升 0.7 |
-| GSC 索引 | 快照还停在 12-07（滞后 6 天没刷新），已索引 11 / 未索引 7 |
-| IndexNow | sitemap 哈希变了（12-12 定价修正重生成导致）→ 已提交 13 条，HTTP 200 ✓ |
-| 对账 | 线上 sitemap 13 条 = 本地 13 条 ✓；两条 /go/ 中转页跳转目标未变 ✓ |
-| RDAP 域名巡检 | 今日非 1 号，跳过 |
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git show HEAD:logs/联盟复查.txt | Out-String -Width 200; \"===STATUS===\"; git status --porcelain; \"===LOG===\"; git log --oneline -2" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 329ms:
+[2026-12-14 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
+IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 e4e5fd… 变为 dbbece…，起因 CI 479ce51 夜间自动生成刷新 lastmod/URL 集合；新 hash 已写回 logs\indexnow_lasthash.txt 并复验一致）。
+Impact 本轮需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即 documentStatus 403 + iframe 内 Cloudflare「正在进行安全验证／验证您不是自动程序」，URL 停在 login.user、authentication=sign-in-required(BOT_PROTECTION)；按红线未勾选、未重试、未等待，PixVerse/Colossyan/Hailuo/Kling 本轮未读到=unknown（PixVerse 台账维持已批准已接线，不臆断变化）。
+PartnerStack 无变化：/home Murf AI=已启用（近90天 点击7／注册0／收入$0.00／待处理$0.00／已支付$0.00，四项与上轮逐字持平）、Eleven Labs Inc.=申请待处理且网络级「PartnerStack 网络审批状态：已拒绝」横幅与「您的计划申请处于搁置状态」仍在；/murfai/messages/team 最新一条仍是 12-04 系统欢迎邮件（其后无品牌方人工回复），/elevenlabsinc/messages/team 最新一条仍是我方 12-08 跟进（AI 客服自动答复标注 12-02），两线程均无品牌方新人工回复；未读通知 0、邀请 0；Alohi 邀请卡仍在（仅记录，未点「加入计划／再次申请」）。
+GSC 本轮未能读取=unknown：本机代理未运行（127.0.0.1:7897 无监听、google.com 直连 curl=000），search-console 两个页签均停在浏览器错误页（browser-error-page），未编造数字。7 天展示/点击/平均排名与索引报告（含「上次更新日期」）本轮无读值，与上轮基线 51/0/20.5、索引快照 12-07（11/7）的差值无法计算，需开代理后补读。
+对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 两条接线链均未变；本轮开工前 fetch 见远端领先 1（CI 479ce51），以 merge --ff-only 纯快进对齐，未产生 merge commit、未 stash 任务正在写的运行日志（D-258）；今日非 1 号，RDAP 域名季度巡检跳过。
 System.Management.Automation.RemoteException
-交付物：
-- 报告（6 行，第 2 行为 IndexNow 结论）已覆盖写入 `C:\Users\矣\Desktop\TT1\海外联盟自动化\logs\联盟复查.txt`
-- 提交 `c19c49f`（报告 + hash 文件，只 add 自己改的两个文件），因远端有 CI 提交，用了 **merge 而非 rebase**——`联盟复查运行日志.txt` 正被本任务持有，D-258 明令禁止 stash，merge 不碰它，结果等价且无冲突
-- 已推送，本地 = `origin/main`（`ce89db9`），工作树只剩运行日志的自身写入，无遗留脏改动
+===STATUS===
+===LOG===
+e9fe794 ﻿12-14 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；PartnerStack 无变化(Murf 点击7持平/ElevenLabs 搁置)；IndexNow hash e4e5fd→dbbece 已提交 13 条 HTTP=200；GSC=本机代理未运行读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 479ce51
+479ce51 build: 2026-12-13 自动生成
 System.Management.Automation.RemoteException
-一个题外提醒：DSphere 浏览器有新版 Agent（2.1.4，当前 2.1.3），要不要更新由你定，我没动。
+任务完成。总结给用户，简洁，ELI5 风格，中文。
+System.Management.Automation.RemoteException
+需要说明一件事：DSphere 提示有 skill 更新可用（2.1.4，当前 2.1.3）——按工具提示要"告诉用户一次"。但这与任务无关，且规则说除接线外禁止改动其他文件、不自行安装。我可以一句话提一下。
+System.Management.Automation.RemoteException
+另外 GSC 读不到是因为本机梯子没开 —— 这是用户能自己解决的一件事，值得提醒（不是建议改动，只是说明状态与补读前提）。
+System.Management.Automation.RemoteException
+报告行数：我写了 6 行，符合"最多 6 行"。
+System.Management.Automation.RemoteException
+汇报要点：
+1. 结论：0 家新批准，$0，报告已落盘并 push（e9fe794）
+2. Impact 又被 CF 拦 → 需人工点验证
+3. PartnerStack 无变化
+4. IndexNow：hash 变了（CI 夜间产物），已提交 13 条 HTTP=200
+5. GSC：本机代理没开，读不到，需开梯子后补
+6. 同步：CI 领先 1，纯快进对齐，无 merge commit
+System.Management.Automation.RemoteException
+不要给建议？报告格式说"不复述历史，不给建议"，那是报告文件里的口径。回复里我可以简短说明下一步（用户偏好：先说结论和下一步怎么做）。但保持克制。
+codex
+今日复查跑完，报告已落盘并推到 GitHub（提交 `e9fe794`，工作区干净）。
+System.Management.Automation.RemoteException
+**一句话结论：6 家仍无新批准，$0。**
+System.Management.Automation.RemoteException
+本轮读到的实情：
+System.Management.Automation.RemoteException
+- **Impact**：又被 Cloudflare 真人验证墙拦住（403，页面停在 login.user）。按规矩没点验证框、没重试 —— PixVerse/Colossyan/Hailuo/Kling 这 4 家本轮读不到。需要你哪天亲手点一下那个勾，之后我才能补读。
+- **PartnerStack**：没变化。Murf 仍是"已启用"，近 90 天点击 7、注册 0、收入 $0，四个数和上轮逐字一样；ElevenLabs 仍是"申请待处理"+ 网络级"已拒绝"横幅。两个品牌的消息线程都没有对方的人工新回复。Alohi 邀请卡还在原地，我一步没碰。
+- **IndexNow**：夜里 CI 自动生成把 sitemap 刷新了，hash 从 `e4e5fd` 变成 `dbbece` → 按 J-02 提交了 13 条，返回 HTTP=200，新 hash 已写回。
+- **GSC（展示/点击/索引）：本轮没读到。** 原因是这台电脑的梯子没开 —— 代理端口 127.0.0.1:7897 空着，Google 直连也连不上，两个 Search Console 页签都停在浏览器错误页。没有编数字，报告里写的是 unknown。你打开代理后我可以随时补读这两项。
+- **对账**：线上 sitemap 13 条 = 本地 13 条 ✓；两条联盟跳转链（pixverse / murf）目标未变 ✓。今天不是 1 号，域名季度巡检跳过。
+System.Management.Automation.RemoteException
+另外浏览器提示 DSphere Agent 有新版本（2.1.4，当前 2.1.3），我没动它，要不要升由你说。
 tokens used
-319,591
-复查跑完，全部落盘并推送成功。给你讲人话版：
+316,406
+今日复查跑完，报告已落盘并推到 GitHub（提交 `e9fe794`，工作区干净）。
 
-**今天没有任何好消息，也没有任何需要动手的坏消息。** 6 家联盟一家都没批下来，还是老样子：已接线的仍然是 2 条（PixVerse、Murf），累计收入 $0。
+**一句话结论：6 家仍无新批准，$0。**
 
-| 事项 | 结果 |
-|---|---|
-| Impact 4 家 | 又被 Cloudflare「真人验证」拦在门外，按规矩没点没重试，本轮=unknown |
-| Murf / ElevenLabs (PartnerStack) | 状态无变化；两个消息线程都没有品牌方新回复 |
-| GSC 表现 | 7 天展示 51 / 点击 0 / 均排 20.5，比上轮展示 -3、排名略升 0.7 |
-| GSC 索引 | 快照还停在 12-07（滞后 6 天没刷新），已索引 11 / 未索引 7 |
-| IndexNow | sitemap 哈希变了（12-12 定价修正重生成导致）→ 已提交 13 条，HTTP 200 ✓ |
-| 对账 | 线上 sitemap 13 条 = 本地 13 条 ✓；两条 /go/ 中转页跳转目标未变 ✓ |
-| RDAP 域名巡检 | 今日非 1 号，跳过 |
+本轮读到的实情：
 
-交付物：
-- 报告（6 行，第 2 行为 IndexNow 结论）已覆盖写入 `C:\Users\矣\Desktop\TT1\海外联盟自动化\logs\联盟复查.txt`
-- 提交 `c19c49f`（报告 + hash 文件，只 add 自己改的两个文件），因远端有 CI 提交，用了 **merge 而非 rebase**——`联盟复查运行日志.txt` 正被本任务持有，D-258 明令禁止 stash，merge 不碰它，结果等价且无冲突
-- 已推送，本地 = `origin/main`（`ce89db9`），工作树只剩运行日志的自身写入，无遗留脏改动
+- **Impact**：又被 Cloudflare 真人验证墙拦住（403，页面停在 login.user）。按规矩没点验证框、没重试 —— PixVerse/Colossyan/Hailuo/Kling 这 4 家本轮读不到。需要你哪天亲手点一下那个勾，之后我才能补读。
+- **PartnerStack**：没变化。Murf 仍是"已启用"，近 90 天点击 7、注册 0、收入 $0，四个数和上轮逐字一样；ElevenLabs 仍是"申请待处理"+ 网络级"已拒绝"横幅。两个品牌的消息线程都没有对方的人工新回复。Alohi 邀请卡还在原地，我一步没碰。
+- **IndexNow**：夜里 CI 自动生成把 sitemap 刷新了，hash 从 `e4e5fd` 变成 `dbbece` → 按 J-02 提交了 13 条，返回 HTTP=200，新 hash 已写回。
+- **GSC（展示/点击/索引）：本轮没读到。** 原因是这台电脑的梯子没开 —— 代理端口 127.0.0.1:7897 空着，Google 直连也连不上，两个 Search Console 页签都停在浏览器错误页。没有编数字，报告里写的是 unknown。你打开代理后我可以随时补读这两项。
+- **对账**：线上 sitemap 13 条 = 本地 13 条 ✓；两条联盟跳转链（pixverse / murf）目标未变 ✓。今天不是 1 号，域名季度巡检跳过。
 
-一个题外提醒：DSphere 浏览器有新版 Agent（2.1.4，当前 2.1.3），要不要更新由你定，我没动。
+另外浏览器提示 DSphere Agent 有新版本（2.1.4，当前 2.1.3），我没动它，要不要升由你说。
