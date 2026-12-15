@@ -65,11 +65,11 @@ products:
     affiliate: https://hailuoai.video/affiliate
     affiliate_terms: "10-30% commission, tiered by volume"
     applied_at: "2026-12-01T11:31  待审（Impact 通知：Your application to join Hailuo AI has been received）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；12-07 11:3x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）；12-08 11:2x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）；12-08 11:3x 用户过墙实读通知中心：无新回执，仍=待审（未批未拒）；12-09 11:2x Impact 本轮复查成功（CF 自行放行，过程见 pixverse 条）：通知中心「过去 7 天」内无 Hailuo 任何新回执，仍=待审（未批未拒）；交叉验证 My Brands（已加入）仅 1 行=PixVerse，Hailuo 不在其中；Invitations 邀请/还价/合同变更均 0，即将发生的合同变更 0 行；12-09 12:02 存草稿、14:4x 用户确认已从 z172760@outlook.com 发出品牌直邮催审（收件 partner@minimaxi.com，主题含 Impact ID 8349742，正文含 12-01 真实生成样片 /media/hailuo.mp4、Hailuo 出现 4 个已发布页、affiliate 披露句、纯自然流量五否口径；收录那句按红线收着写=「12 页已提交 GSC 收录、12-08 请求过一批」，未引用 12-04 快照当今日实测），等品牌方回复；12-10 12:1x 后台「已发送」列表实读（比通知中心更硬的全量源）：状态仍=invite 待审，**且带出从未记录过的后台佣金原文=HailuoAI App for Android : Subscribe 10% / iOS : Subscribe 10% / Subscribe 10%，30天EPC $0.00**——与其宣传页「10-30% commission, tiered by volume」不一致，后台只挂 10%，**今后不得按 30% 作预期**（affiliate_terms 维持原文引用，但预期口径以本条为准）"
-    fetched_at: "2026-12-01"
+    fetched_at: "2026-12-13"
     verify_status: needs_signup
     facts:
       free_tier: "Measured 2026-12-01 on a real account: 150 credits granted after Google sign-in, and one 5s generation costs 60 - so roughly two clips, not a daily refill"
-      paid_from: "Starts around $9.99/month"
+      paid_from: "Standard $10.50/mo billed monthly, or $8.40/mo billed annually ($100.80/yr). Read 13 Dec 2026 from an anonymous logged-out render of hailuoai.video/zh-Intl/subscribe - the marketing teaser 'from $9.99/mo' does not match the vendor's own plan grid, so we quote the grid"
       max_clip: "Measured export from the 2K / 5s / 16:9 setting: 2560x1440, 5.17s, 24 fps, h264, plus an AAC 32 kHz stereo audio track; about 10 MB"
       watermark_on_free: true  # confirmed on the actual export 2026-12-01: "MINIMAX | Hailuo AI" logo, bottom-right
       commercial_use: "Paid plans grant commercial rights"
@@ -78,7 +78,7 @@ products:
       free_tier: "150 credits, no daily refill"
       max_clip: "5 s generated; longer not checked"
       watermark_on_free: "Yes, bottom-right"
-      paid_from: "About $9.99/mo"
+      paid_from: "$10.50/mo ($8.40 annual)"
       commercial_use: "Paid plans grant the rights"
       signature: "People and physics"
     media_verified: true
@@ -114,18 +114,18 @@ products:
     affiliate: https://kling.ai/app/commission-share
     affiliate_terms: "Affiliate programme available; rates shown after signup"
     applied_at: "2026-12-02T12:17  待审（Impact 通知：Thank you for applying to be a partner of Lohas Games Pte. Ltd.）；12-04 11:20 复查：通知中心；12-06 12:00 首访即被拦、12:03 重新载入仍在挑战页，本轮复查未能执行：Impact 后台被 Cloudflare 真人验证拦住（app.impact.com 403 + iframe 内「请验证您是真人」，程序化勾选必被 Turnstile 拒绝）；12-06 12:2x 用户过 CF+登录后实读通知中心：无新回执，仍=待审（未批未拒）；12-07 11:3x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）；12-08 11:2x Impact 本轮复查未能执行=unknown（CF Turnstile 拦，详见 pixverse 条，未臆断状态）；12-08 11:3x 用户过墙实读通知中心：无新回执，仍=待审（未批未拒）；12-09 11:2x Impact 本轮复查成功（过程见 pixverse 条）：通知中心内 Kling 最新回执仍是 12-02「Thank you for applying to be a partner of Lohas Games Pte. Ltd.. Your application will be reviewed shortly.」，其后无新条目，仍=待审（未批未拒）；交叉验证 My Brands（已加入）仅 1 行=PixVerse，Kling 不在其中；Invitations 三类计数均 0；12-10 12:1x 后台「已发送」列表实读：状态仍=invite 待审，佣金原文=Android : Actual deduction 10% / IOS : Actual deduction 10% / Online Sale 10%，**30天EPC $0.20**（三家待审里唯一有 EPC 数据的）"
-    fetched_at: "2026-12-01"
+    fetched_at: "2026-12-15"
     verify_status: needs_signup
     facts:
       free_tier: "Measured 2026-12-01: a free account held 66 credits and a 720p / 5s / 16:9 single clip cost 50 (the price is printed on the generate button, and the balance dropped 66 to 16). Billed by the second. Same 50 credits as PixVerse charges for the same length and resolution"
       paid_from: "Starts around $10/month"
-      max_clip: "Measured export at the 720p / 5s default: 1280x720, 5.04s, 24 fps, h264, with an AAC 44.1 kHz stereo track; about 9.7 MB"
+      max_clip: "Measured export at the 720p / 5s default: 1280x720, 5.04s, 24 fps, h264, with an AAC 44.1 kHz stereo track; about 9.7 MB. Updated 15 Dec 2026: Kling 4.5 Preview (announced that day, official email + klingai.com) states up to 45 s per generation plus a 480p Draft-to-1080p flow, for subscribers - not yet run by us, so the measured line above still stands"
       watermark_on_free: true  # confirmed on the actual export 2026-12-01: "KlingAI 4.0" logo, bottom-right
       commercial_use: "Paid plans required for commercial use"
       signature: "Longer coherent shots, lip-sync features"
     facts_short:
       free_tier: "66 credits on the account we used"
-      max_clip: "5 s generated; longer not checked"
+      max_clip: "5 s run 1 Dec; 4.5 Preview (15 Dec) up to 45 s, subscribers, not run by us"
       watermark_on_free: "Yes, bottom-right"
       paid_from: "About $10/mo"
       commercial_use: "Paid plans required"
