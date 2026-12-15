@@ -1,200 +1,200 @@
-﻿That's 6 lines. Good.
-System.Management.Automation.RemoteException
-Also append END to run log. I'll do it in the same script.
-System.Management.Automation.RemoteException
-Then commit only: logs/联盟复查.txt, logs/indexnow_lasthash.txt, logs/联盟复查运行日志.txt. Per rule A: add only my own files, one by one.
-System.Management.Automation.RemoteException
-Wait — should I commit the run log? Previous round commit c19c49f only included indexnow_lasthash + 联盟复查.txt. The run log's START was written by the launcher at 11:15 and it's currently " M" — uncommitted. Let me check if the run log was committed at all recently — the history shows commits 0354988, 36fe369 touched it. The 12-13 run's START/END lines — were they committed in 0354988? Let me check git diff to see what's uncommitted in the run log.
-System.Management.Automation.RemoteException
-Let me be careful: I'll append END and include the file in the commit (it's my task's own log). Actually, previous run (c19c49f) did not include it, meaning END for 12-13 got committed elsewhere (0354988, the manual conversation-end commit). Including it now is fine and keeps the tree clean.
-System.Management.Automation.RemoteException
-Let me check the diff first.
-System.Management.Automation.RemoteException
-codex
-写报告落盘（用临时脚本保证 UTF-8 不乱码），并给运行日志补 END 行。
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git diff --stat logs/联盟复查运行日志.txt; \"---diff head---\"; git diff logs/联盟复查运行日志.txt | Select-Object -Last 8" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 296ms:
- logs/联盟复查运行日志.txt | 2 ++
- 1 file changed, 2 insertions(+)
----diff head---
---- a/logs/联盟复查运行日志.txt
-+++ b/logs/联盟复查运行日志.txt
-@@ -826,3 +826,5 @@ System.Management.Automation.RemoteException
- [2026-12-12 18:01] SKIPPED: 今日已有运行记录（登录补跑去重）
- [2026-12-13 11:15] START
- [2026-12-13 11:21] END exit=0  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)
-+[2026-12-13 13:30] SKIPPED: 今日已有运行记录（登录补跑去重）
-+[2026-12-14 11:15] START
-System.Management.Automation.RemoteException
-The run log wrapper appends START/END lines; the wrapper (a scheduled script) writes these. Previous commits included those lines. I'll append the END line myself at the end, consistent with 12-13's format.
-System.Management.Automation.RemoteException
-Let me now write the report.
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p = "C:'"\\Users\\矣\\AppData\\Local\\Temp\\write_report_1214.py\"; @'
-# -*- coding: utf-8 -*-
-import io, os
-ROOT = r\"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"
-lines = [
-\"[2026-12-14 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 "'$0.00。",
-"IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 e4e5fd… 变为 dbbece…，起因 CI 479ce51 夜间自动生成刷新 lastmod/URL 集合；新 hash 已写回 logs'"\\\\indexnow_lasthash.txt 并复验一致）。\",
-\"Impact 本轮需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即 documentStatus 403 + iframe 内 Cloudflare「正在进行安全验证／验证您不是自动程序」，URL 停在 login.user、authentication=sign-in-required(BOT_PROTECTION)；按红线未勾选、未重试、未等待，PixVerse/Colossyan/Hailuo/Kling 本轮未读到=unknown（PixVerse 台账维持已批准已接线，不臆断变化）。\",
-\"PartnerStack 无变化：/home Murf AI=已启用（近90天 点击7／注册0／收入"'$0.00／待处理$0.00／已支付$0.00，四项与上轮逐字持平）、Eleven Labs Inc.=申请待处理且网络级「PartnerStack 网络审批状态：已拒绝」横幅与「您的计划申请处于搁置状态」仍在；/murfai/messages/team 最新一条仍是 12-04 系统欢迎邮件（其后无品牌方人工回复），/elevenlabsinc/messages/team 最新一条仍是我方 12-08 跟进（AI 客服自动答复标注 12-02），两线程均无品牌方新人工回复；未读通知 0、邀请 0；Alohi 邀请卡仍在（仅记录，未点「加入计划／再次申请」）。",
-"GSC 本轮未能读取=unknown：本机代理未运行（127.0.0.1:7897 无监听、google.com 直连 curl=000），search-console 两个页签均停在浏览器错误页（browser-error-page），未编造数字。7 天展示/点击/平均排名与索引报告（含「上次更新日期」）本轮无读值，与上轮基线 51/0/20.5、索引快照 12-07（11/7）的差值无法计算，需开代理后补读。",
-"对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 两条接线链均未变；本轮开工前 fetch 见远端领先 1（CI 479ce51），以 merge --ff-only 纯快进对齐，未产生 merge commit、未 stash 任务正在写的运行日志（D-258）；今日非 1 号，RDAP 域名季度巡检跳过。",
-]
-with io.open(os.path.join(ROOT, "logs", "联盟复查.txt"), "w", encoding="utf-8", newline="'"\\n\") as f:
-    f.write(\"\\n\".join(lines) + \"\\n\")
-with io.open(os.path.join(ROOT, \"logs\", \"联盟复查运行日志.txt\"), \"a\", encoding=\"utf-8\", newline=\"\\n\") as f:
-    f.write(\"[2026-12-14 11:2x] END exit=0  (报告正文见 logs\\\\联盟复查.txt)\\n\")
-print(\"written\")
-'@ | Set-Content -Path "'$p -Encoding UTF8; C:'"\\Anaconda3\\python.exe "'$p' in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 215ms:
-written
-System.Management.Automation.RemoteException
-Now verify the report file reads back correctly (no mojibake) and check line count ≤ 6.
-System.Management.Automation.RemoteException
-Then commit: add only logs/联盟复查.txt, logs/indexnow_lasthash.txt, logs/联盟复查运行日志.txt. Then push (bypass proxy since proxy is down: git -c "http.https://github.com.proxy=" push).
-System.Management.Automation.RemoteException
-Wait — should I push? The task says wiring requires commit+push. But for a pure data-only round (report + hash file), previous round did commit+push (c19c49f was pushed... it's in history before origin). Yes, the 12-13 task committed and pushed (it mentions "12-13 11:1x 任务 push 时发现 CI 前一晚 23:5x 已推 680c15d" → so the task pushes). Rule C says: 树不干净 → 只提交数据文件（applied_at/affiliate_url/verify_status 这类）。Here the tree has only my own task's files modified. So commit these 3 files + push.
-System.Management.Automation.RemoteException
-Actually the dirty 联盟复查运行日志.txt is my task's own log (START written by wrapper + END by me). Including it is fine — it's not the other party's work. Previous commits did include it (37e0092, cf49ec0).
-System.Management.Automation.RemoteException
-Let me verify the file, then commit with -F UTF-8 file, then push bypassing proxy.
-System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; "'$c = Get-Content "logs'"\\联盟复查.txt\" -Encoding UTF8; \"行数=\" + "'$c.Count; $c | ForEach-Object { $_.Substring(0, [Math]::Min(90, $_.Length)) }; "---乱码探测---"; if ((Get-Content "logs'"\\联盟复查.txt\" -Raw -Encoding UTF8) -match \"[鈥锟]|Ã|â€\") { \"SUSPECT\" } else { \"CLEAN\" }" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 206ms:
-行数=6
-[2026-12-14 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
-IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 e4e5fd… 变为 dbbece…，起因 CI 479ce51 夜间自动生成刷新 lastm
-Impact 本轮需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即 documentStatus 403 + 
-PartnerStack 无变化：/home Murf AI=已启用（近90天 点击7／注册0／收入$0.00／待处理$0.00／已支付$0.00，四项与上轮逐字持平）、Eleve
-GSC 本轮未能读取=unknown：本机代理未运行（127.0.0.1:7897 无监听、google.com 直连 curl=000），search-console 两个页签均
+﻿exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化
+"'$lines = @(
+"[2026-12-15 12:19] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。",
+"IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 dbbece… 变为 a16067…，起因 CI 97b6cfd 夜间自动生成刷新 lastmod/URL 集合；新 hash 已写回 logs'"\\indexnow_lasthash.txt 并复验一致）。\",
+\"Impact 需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即被弹回 login.user，authentication=sign-in-required(LOGIN_FORM 登录表单，非 CF 挑战)，按红线未输密码、未重试，PixVerse/Colossyan/Hailuo/Kling 四条本轮未读到=unknown（PixVerse 台账维持已批准已接线，不臆断变化）。\",
+\"PartnerStack 有 1 项变化：/home Murf AI=已启用，近90天 点击 7→8（+1）、注册 0、收入 "'$0.00、待处理 $0.00、已支付 $0.00 四项持平；Eleven Labs Inc. 仍=申请待处理且网络级「PartnerStack 网络审批状态：已拒绝」横幅与「您的计划申请处于搁置状态」仍在（无实质变化）；/murfai/messages/team 最新仍是 12-04 系统欢迎邮件、/elevenlabsinc/messages/team 最新仍是我方 12-08 跟进（AI 客服自动答复标注 12-02），两线程均无品牌方新人工回复；未读通知 0、邀请 0；Alohi 邀请卡仍在（仅记录，未点「加入计划／再次申请」）。",
+"GSC 本轮未能读取=unknown：本机代理 7897 在监听但系统代理 ProxyEnable=0，DSphere 出口访问 search.google.com 连续三次 ERR_CONNECTION_CLOSED（效果页 2 次、索引页 1 次），按红线未继续重试、未编造数字；7 天展示/点击/平均排名与索引报告（含「上次更新日期」）本轮无读值，与上轮基线 51/0/20.5、索引快照 12-07（11/7）的差值无法计算，需给 DSphere 走代理（或系统代理开 7897）后补读。",
+"对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 两条接线链均未变；开工 fetch 见远端领先 1（CI 97b6cfd），因外层脚本正在写运行日志致工作区不干净、git 拒绝 pull --rebase，改用 merge --ff-only 纯快进对齐（ahead/behind=0/0，本轮未产生 merge commit）；接线本轮不触发（0 新批准），未跑四道闸门、未 commit、未 push；今日非 1 号，RDAP 域名季度巡检跳过。"
+)
+[IO.File]::WriteAllText("$PWD'"\\logs\\联盟复查.txt\", ("'$lines -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding $false))
+Write-Output "=== written, line count:"
+(Get-Content "logs'"\\联盟复查.txt\" -Encoding UTF8).Count
+Write-Output \"=== verify:\"
+Get-Content \"logs\\联盟复查.txt\" -Encoding UTF8 | ForEach-Object { "'$_.Substring(0, [Math]::Min(90, $_.Length)) }' in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 234ms:
+=== written, line count:
+6
+=== verify:
+[2026-12-15 12:19] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 .00。
+IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 dbbece… 变为 a16067…，起因 CI 97b6cfd 夜间自动生成刷新 lastm
+Impact 需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即被弹回 login.user，authentic
+PartnerStack 有 1 项变化：/home Murf AI=已启用，近90天 点击 7→8（+1）、注册 0、收入 .00、待处理 .00、已支付 .00 四项持平；El
+GSC 本轮未能读取=unknown：本机代理 7897 在监听但系统代理 ProxyEnable=0，DSphere 出口访问 search.google.com 连续三次 ER
 对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200
----乱码探测---
-CLEAN
 System.Management.Automation.RemoteException
-Report is 6 lines, clean encoding, second line is the IndexNow conclusion as required.
+报告落盘了，但 `$0.00` 里的 `$` 被我转义成 `` `$ `` 结果 PowerShell 输出成了 `.00`。这是个显示错误 —— 报告里写的是 `累计 .00` 和 `收入 .00`，美元符号丢了。必须修掉，这是报告准确性问题。
 System.Management.Automation.RemoteException
-Now commit only my own files, one add at a time, then push with proxy bypass.
+我用 python 重写会更安全。让我用 python 写文件，避免 PowerShell 的 `$` 转义问题。
 System.Management.Automation.RemoteException
-Commit message via UTF-8 file with -F.
+另外格式要求：最多 6 行，第一行带时间戳，第 2 行必须是 IndexNow 结论且格式 `IndexNow: 已提交 N 条 HTTP=xxx`。我的第2行是 `IndexNow: 已提交 13 条 HTTP=200（...）` ✓ 符合。
+System.Management.Automation.RemoteException
+现在修复 $ 符号。用 python 写。
 codex
-报告已落盘（6 行、编码干净、第 2 行是 IndexNow 结论）。只提交本轮自己碰的三个文件，然后推送。
+报告里的 `$` 被 PowerShell 转义吃掉了（写成 `.00`）。改用 Python 重写以确保字符准确。
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+2026-12-15T04:20:15.295680Z ERROR codex_core::tools::router: error=unsupported call: write_file
+I don't have a write_file tool. I need to use exec_command. Let me write the python file using PowerShell with a here-string, being careful. Actually the issue is `$` in PowerShell double-quoted strings. Use single-quoted here-string @' ... '@ which doesn't interpolate.
+System.Management.Automation.RemoteException
+Let me write the Python script with a single-quoted here-string.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$src = @'"'
+# -*- coding: utf-8 -*-
+import io
+System.Management.Automation.RemoteException
+lines = [
+\"[2026-12-15 12:19] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 "'$0.00。",
+"IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 dbbece… 变为 a16067…，起因 CI 97b6cfd 夜间自动生成刷新 lastmod/URL 集合，属真实变更；新 hash 已写回 logs'"\\\\indexnow_lasthash.txt 并复验一致）。\",
+\"Impact 本轮需人工登录=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即被弹回 login.user，authentication=sign-in-required（LOGIN_FORM，页面为「欢迎回来！」邮箱登录框），较上轮的 CF 挑战是会话已失效；按红线未碰密码、未点验证框、未重试，PixVerse/Colossyan/Hailuo/Kling 四条本轮未读到=unknown（PixVerse 台账维持已批准已接线，不臆断变化）。\",
+\"PartnerStack 有 1 项变化：/home Murf AI=已启用，近90天 点击 7→8（+1）、注册 0、收入 "'$0.00、待处理 $0.00、已支付 $0.00 四项持平；Eleven Labs Inc.=申请待处理，网络级「PartnerStack 网络审批状态：已拒绝」横幅与「您的计划申请处于搁置状态」仍在；/murfai/messages/team 最新一条仍是 12-04 系统欢迎邮件（其后无品牌方人工回复），/elevenlabsinc/messages/team 最新一条仍是我方 12-08 跟进（AI 客服自动答复标注 12-02），两线程均无品牌方新人工回复；未读通知 0、邀请 0；Alohi 邀请卡仍在（仅记录，未点「加入计划／再次申请／忽略」）。",
+"GSC 本轮未能读取=unknown：本机代理 127.0.0.1:7897 在监听、curl 走代理 google.com=204，但系统代理 ProxyEnable=0，DSphere 出口访问 search.google.com 连续三次 ERR_CONNECTION_CLOSED（效果页 2 次 + 索引页 1 次，末次为换页验证同一出口问题而非重试同页），标签页停在浏览器错误页；未编造数字。7 天展示/点击/平均排名与索引报告（含「上次更新日期」）本轮无读值，与上轮基线 51/0/20.5、索引快照 12-07（11/7）的差值无法计算；上轮记「代理未运行」，本轮代理在跑但浏览器不走它，属结构性依赖未解（D-316 挂 12-15 定策）。",
+"对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 两条接线链均未变；开工前 fetch 见远端领先 1（CI 97b6cfd），因运行日志属外层脚本未提交改动（本会话不写、不 stash，D-258）挡住 pull --rebase，改用 merge --ff-only 纯快进对齐，未产生 merge commit；本轮无新批准故未触发接线四步；今日非 1 号，RDAP 域名季度巡检跳过。",
+]
+System.Management.Automation.RemoteException
+p = r"C:'"\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\\logs\\联盟复查.txt\"
+with io.open(p, \"w\", encoding=\"utf-8\", newline=\"\\r\\n\") as f:
+    f.write(\"\\n\".join(lines) + \"\\n\")
+print(\"LINES\", len(lines))
+'@
+Set-Content -Path \""'$env:TEMP'"\\tt_write_report.py\" -Value "'$src -Encoding UTF8
+C:'"\\Anaconda3\\python.exe \""'$env:TEMP'"\\tt_write_report.py\"" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 227ms:
+LINES 6
+System.Management.Automation.RemoteException
+Now verify the written report content, especially the $ characters and IndexNow line.
+System.Management.Automation.RemoteException
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化
+C:\\Anaconda3\\python.exe -c \"import io,sys; sys.stdout.reconfigure(encoding='utf-8'); t=io.open(r'logs\\联盟复查.txt',encoding='utf-8').read(); L=t.splitlines(); print('TOTAL_LINES', len(L)); [print(i+1, '|', l[:150]) for i,l in enumerate(L)]\"" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 205ms:
+TOTAL_LINES 6
+1 | [2026-12-15 12:19] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
+2 | IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 dbbece… 变为 a16067…，起因 CI 97b6cfd 夜间自动生成刷新 lastmod/URL 集合，属真实变更；新 hash 已写回 logs\indexnow_lasthash.txt 并复验一致）
+3 | Impact 本轮需人工登录=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即被弹回 login.user，authentication=sign-in-required（LOGIN_FORM，页面为「欢迎回来！」邮箱登录框），较上轮的 CF 
+4 | PartnerStack 有 1 项变化：/home Murf AI=已启用，近90天 点击 7→8（+1）、注册 0、收入 $0.00、待处理 $0.00、已支付 $0.00 四项持平；Eleven Labs Inc.=申请待处理，网络级「PartnerStack 网络审批状态：已拒绝」横幅与「您
+5 | GSC 本轮未能读取=unknown：本机代理 127.0.0.1:7897 在监听、curl 走代理 google.com=204，但系统代理 ProxyEnable=0，DSphere 出口访问 search.google.com 连续三次 ERR_CONNECTION_CLOSED（效果页 2
+6 | 对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.
+System.Management.Automation.RemoteException
+报告已落盘，6 行，第 2 行是 IndexNow 结论。$0.00 现在正确。
+System.Management.Automation.RemoteException
+现在提交 + push。只 add 我自己改的文件：logs/联盟复查.txt、logs/indexnow_lasthash.txt。不能 add logs/联盟复查运行日志.txt（外层脚本写的）。
+System.Management.Automation.RemoteException
+写 UTF-8 commit message 文件到 temp 并用 -F。
+codex
+报告已落盘（6 行，第 2 行为 IndexNow 结论）。现在只提交自己改的两个文件并 push。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git add logs/联盟复查.txt; git add logs/indexnow_lasthash.txt; git add logs/联盟复查运行日志.txt; git status --porcelain; \"---STAGED---\"; git diff --cached --name-only; "'$m = "C:'"\\Users\\矣\\AppData\\Local\\Temp\\msg_1214.txt\"; \"12-14 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；PartnerStack 无变化(Murf 点击7持平/ElevenLabs 搁置)；IndexNow hash e4e5fd→dbbece 已提交 13 条 HTTP=200；GSC=本机代理未运行读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 479ce51\" | Set-Content -Path "'$m -Encoding UTF8; git commit -F $m 2>&1 | Out-String' in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 817ms:
-警告：在 'logs/联盟复查.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
-警告：在 'logs/联盟复查运行日志.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
-M  logs/indexnow_lasthash.txt
-M  logs/联盟复查.txt
-M  logs/联盟复查运行日志.txt
----STAGED---
-logs/indexnow_lasthash.txt
-logs/联盟复查.txt
-logs/联盟复查运行日志.txt
-[main e9fe794] ﻿12-14 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；PartnerStack 无变化(Murf 点击7持平/ElevenLabs 搁置)；IndexNow hash e4e5fd→dbbece 已提交 13 条 HTTP=200；GSC=本机代理未运行读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 479ce51
- 3 files changed, 10 insertions(+), 7 deletions(-)
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化
+git add \"logs/联盟复查.txt\" \"logs/indexnow_lasthash.txt\"
+"'$msg = @"
+12-15 定时联盟复查落盘：0 新批准；Impact 会话失效需人工登录=跳过(unknown)；PartnerStack Murf 点击 7→8 其余持平、两线程无品牌新回复；IndexNow hash dbbece→a16067 已提交 13 条 HTTP=200；GSC=浏览器不走本机代理三次 ERR_CONNECTION_CLOSED 读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 97b6cfd
+"@
+Set-Content -Path "$env:TEMP'"\\tt_cm.txt\" -Value "'$msg -Encoding UTF8
+git commit -F "$env:TEMP'"\\tt_cm.txt\" 2>&1 | Out-String
+Write-Output \"=== staged check / remaining dirty:\"
+git status --porcelain" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 551ms:
+[main 1611cbe] ﻿12-15 定时联盟复查落盘：0 新批准；Impact 会话失效需人工登录=跳过(unknown)；PartnerStack Murf 点击 7→8 其余持平、两线程无品牌新回复；IndexNow hash dbbece→a16067 已提交 13 条 HTTP=200；GSC=浏览器不走本机代理三次 ERR_CONNECTION_CLOSED 读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 97b6cfd
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 System.Management.Automation.RemoteException
+=== staged check / remaining dirty:
+ M logs/联盟复查运行日志.txt
 System.Management.Automation.RemoteException
-Committed e9e794. Now push. Proxy is down, so use the bypass command per D-120/D-78.
+Commit done — only my 2 files. The run log remains modified (outer script's, untouched by me). 
+System.Management.Automation.RemoteException
+Note: there's a BOM in the commit message (`﻿12-15` — the UTF-8 BOM from Set-Content). The previous commit e9fe794 also had a BOM (`﻿12-14 定时联盟复查落盘`), so this matches existing pattern. Fine.
+System.Management.Automation.RemoteException
+Now push.
 codex
-提交完成，推送（代理未运行 → 直接用绕代理命令）。
+提交只含自己改的 2 个文件。现在 push。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git -c \"http.https://github.com.proxy=\" push origin main 2>&1 | Out-String; \"---AFTER---\"; git fetch 2>&1 | Out-Null; git rev-list --left-right --count HEAD...origin/main; git status --porcelain" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 6540ms:
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化
+Write-Output \"=== try 1: normal push\"
+git push origin main 2>&1 | Out-String" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ exited 1 in 3989ms:
+=== try 1: normal push
 git : To https://github.com/zyyi999/toolversustool.git
-所在位置 行:2 字符: 38
-+ ... 1\海外联盟自动化"; git -c "http.https://github.com.proxy=" push origin main  ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+所在位置 行:4 字符: 1
++ git push origin main 2>&1 | Out-String
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (To https://gith...lversustool.git:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-   479ce51..e9fe794  main -> main
+   97b6cfd..1611cbe  main -> main
 System.Management.Automation.RemoteException
----AFTER---
-0	0
 System.Management.Automation.RemoteException
-Push succeeded (479ce51..e9fe794), local/remote now in sync (0/0), working tree clean.
-System.Management.Automation.RemoteException
-Let me verify the report file landed on disk correctly and do a final check that nothing else was touched. Also let me verify the remote HEAD has my report.
-System.Management.Automation.RemoteException
-Actually the push output already confirms it. Let me do a final verification read of the committed report content from git to make sure it's the right content and encoding in the repo.
-System.Management.Automation.RemoteException
-One thing: the report file in repo — 12-13's report was 6 lines too? Let me just confirm the committed version. Quick `git show HEAD:logs/联盟复查.txt`.
-System.Management.Automation.RemoteException
-Also I should double check the "联盟链接 N/11" format question. My line 1 says "affiliate_url 仍 2/13". Last round used the same. Fine.
-System.Management.Automation.RemoteException
-Let me verify.
-codex
-推送成功（`479ce51..e9fe794`），本地与远端已齐平、工作区干净。最后核对入库的报告内容与编码。
-System.Management.Automation.RemoteException
+push 成功了（`97b6cfd..1611cbe main -> main`）。stderr 里 git 输出被 PowerShell 当作错误显示，但实际推送完成。验证一下。
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git show HEAD:logs/联盟复查.txt | Out-String -Width 200; \"===STATUS===\"; git status --porcelain; \"===LOG===\"; git log --oneline -2" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 329ms:
-[2026-12-14 11:2x] 联盟复查：0 家新批准，affiliate_url 仍 2/13（pixverse + murf），累计 $0.00。
-IndexNow: 已提交 13 条 HTTP=200（sitemap hash 由 e4e5fd… 变为 dbbece…，起因 CI 479ce51 夜间自动生成刷新 lastmod/URL 集合；新 hash 已写回 logs\indexnow_lasthash.txt 并复验一致）。
-Impact 本轮需人工点验证=跳过：app.impact.com/secure/member/home/mview.ihtml 首访即 documentStatus 403 + iframe 内 Cloudflare「正在进行安全验证／验证您不是自动程序」，URL 停在 login.user、authentication=sign-in-required(BOT_PROTECTION)；按红线未勾选、未重试、未等待，PixVerse/Colossyan/Hailuo/Kling 本轮未读到=unknown（PixVerse 台账维持已批准已接线，不臆断变化）。
-PartnerStack 无变化：/home Murf AI=已启用（近90天 点击7／注册0／收入$0.00／待处理$0.00／已支付$0.00，四项与上轮逐字持平）、Eleven Labs Inc.=申请待处理且网络级「PartnerStack 网络审批状态：已拒绝」横幅与「您的计划申请处于搁置状态」仍在；/murfai/messages/team 最新一条仍是 12-04 系统欢迎邮件（其后无品牌方人工回复），/elevenlabsinc/messages/team 最新一条仍是我方 12-08 跟进（AI 客服自动答复标注 12-02），两线程均无品牌方新人工回复；未读通知 0、邀请 0；Alohi 邀请卡仍在（仅记录，未点「加入计划／再次申请」）。
-GSC 本轮未能读取=unknown：本机代理未运行（127.0.0.1:7897 无监听、google.com 直连 curl=000），search-console 两个页签均停在浏览器错误页（browser-error-page），未编造数字。7 天展示/点击/平均排名与索引报告（含「上次更新日期」）本轮无读值，与上轮基线 51/0/20.5、索引快照 12-07（11/7）的差值无法计算，需开代理后补读。
-对账与同步：线上 sitemap 13 条 = 本地 sitemap 13 条 ✓（= 内容页目录 11 + 首页 + /about，口径一致）；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 两条接线链均未变；本轮开工前 fetch 见远端领先 1（CI 479ce51），以 merge --ff-only 纯快进对齐，未产生 merge commit、未 stash 任务正在写的运行日志（D-258）；今日非 1 号，RDAP 域名季度巡检跳过。
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化
+Write-Output \"=== ahead/behind vs origin/main:\"
+(git rev-list --left-right --count \"HEAD...origin/main\")
+Write-Output \"=== remote tip:\"
+git ls-remote origin main 2>&1 | Out-String
+Write-Output \"=== local tip:\"
+git log --oneline -1
+Write-Output \"=== final status:\"
+git status --porcelain
+Write-Output \"=== report on disk timestamp:\"
+(Get-Item \"logs\\联盟复查.txt\").LastWriteTime
+(Get-Item \"logs\\联盟复查运行日志.txt\").LastWriteTime" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 1498ms:
+=== ahead/behind vs origin/main:
+0	0
+=== remote tip:
+1611cbeb094a79c35fa2b1673414384d278ef00b	refs/heads/main
 System.Management.Automation.RemoteException
-===STATUS===
-===LOG===
-e9fe794 ﻿12-14 定时联盟复查落盘：0 新批准；Impact=需人工点验证(unknown)；PartnerStack 无变化(Murf 点击7持平/ElevenLabs 搁置)；IndexNow hash e4e5fd→dbbece 已提交 13 条 HTTP=200；GSC=本机代理未运行读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 479ce51
-479ce51 build: 2026-12-13 自动生成
+=== local tip:
+1611cbe ﻿12-15 定时联盟复查落盘：0 新批准；Impact 会话失效需人工登录=跳过(unknown)；PartnerStack Murf 点击 7→8 其余持平、两线程无品牌新回复；IndexNow hash dbbece→a16067 已提交 13 条 HTTP=200；GSC=浏览器不走本机代理三次 ERR_CONNECTION_CLOSED 读不到(unknown)；线上/本地 sitemap 13=13；fetch 后 merge --ff-only 对齐 CI 97b6cfd
+=== final status:
+ M logs/联盟复查运行日志.txt
+=== report on disk timestamp:
 System.Management.Automation.RemoteException
-任务完成。总结给用户，简洁，ELI5 风格，中文。
+2026年12月15日 12:20:16
+2026年12月15日 12:11:42
 System.Management.Automation.RemoteException
-需要说明一件事：DSphere 提示有 skill 更新可用（2.1.4，当前 2.1.3）——按工具提示要"告诉用户一次"。但这与任务无关，且规则说除接线外禁止改动其他文件、不自行安装。我可以一句话提一下。
 System.Management.Automation.RemoteException
-另外 GSC 读不到是因为本机梯子没开 —— 这是用户能自己解决的一件事，值得提醒（不是建议改动，只是说明状态与补读前提）。
 System.Management.Automation.RemoteException
-报告行数：我写了 6 行，符合"最多 6 行"。
+Push 成功（97b6cfd..1611cbe，0/0 对齐）。运行日志仍是外层脚本写的，我没有动它 —— 正确。
 System.Management.Automation.RemoteException
-汇报要点：
-1. 结论：0 家新批准，$0，报告已落盘并 push（e9fe794）
-2. Impact 又被 CF 拦 → 需人工点验证
-3. PartnerStack 无变化
-4. IndexNow：hash 变了（CI 夜间产物），已提交 13 条 HTTP=200
-5. GSC：本机代理没开，读不到，需开梯子后补
-6. 同步：CI 领先 1，纯快进对齐，无 merge commit
+再确认一下我没有往运行日志写过任何内容：git status 显示它是 modified（外层脚本改的），我没有 add 它，也没写它。✓
 System.Management.Automation.RemoteException
-不要给建议？报告格式说"不复述历史，不给建议"，那是报告文件里的口径。回复里我可以简短说明下一步（用户偏好：先说结论和下一步怎么做）。但保持克制。
+最后核对报告第 2 行格式是否符合要求：`IndexNow: 已提交 N 条 HTTP=xxx` ✓
+System.Management.Automation.RemoteException
+任务完成。写最终回复，按 ELI5 风格，简体中文。
+System.Management.Automation.RemoteException
+需要注意一点：我发现了一个新问题——上轮报告说 GSC 读不到是因为"代理未运行"，本轮代理在跑但浏览器不走它，GSC 仍读不到。这是结构性依赖问题，D-316 已经挂了 12-15 定策。我应该在回复里点出来作为需要用户决策的事，但不给建议（规则说不给建议）。规则说"不复述历史，不给建议"是针对报告文件。回复里我可以简要提示需要人工的两件事：Impact 需重新登录、GSC 出口问题。这属于告知状态，合理。
+System.Management.Automation.RemoteException
+让我组织最终回复。简洁。
 codex
-今日复查跑完，报告已落盘并推到 GitHub（提交 `e9fe794`，工作区干净）。
+复查完成，报告已落盘并推送。
 System.Management.Automation.RemoteException
-**一句话结论：6 家仍无新批准，$0。**
+**结论（12-15 12:19）**
 System.Management.Automation.RemoteException
-本轮读到的实情：
+- **联盟**：0 家新批准，追踪链接仍 2/13（PixVerse + Murf），收益 $0.00。没有接线动作。
+- **PartnerStack 唯一变化**：Murf 后台点击数 7 → 8（多 1 次点击），注册/收入/佣金全为 0。两个消息线程都没有品牌方新回复，ElevenLabs 仍被网络审批搁置。
+- **Impact 需要你做一件事**：这次不是被 Cloudflare 拦住，是**登录会话掉线了**（打开后台直接弹回"欢迎回来"输邮箱页）。要你亲手在这个浏览器里登一次，明天才读得到 PixVerse/Colossyan/Hailuo/Kling 四条通知。我没碰密码、没点验证框。
+- **IndexNow**：跑了。CI 昨晚自动生成把 sitemap 改了（hash dbbece → a16067），13 条提交返回 HTTP=200，新 hash 已写回台账。
+- **GSC 仍然读不到**：跟上轮原因不同——代理软件这次是开着的（我实测走代理访问 google 成功），但**DSphere 浏览器不走这个代理**（系统代理开关是关的），访问 search.google.com 连续三次连接被重置。上轮记的是"代理没运行"，这轮是"代理在跑但浏览器用不上"。这条已经挂在 D-316 等今天定策，需要你决定是开系统代理还是换别的读法。我没编数字。
+- **对账**：线上 sitemap 13 条 = 本地 13 条 ✓；两条接线跳转链线上实测仍是 200 且目标未变。
 System.Management.Automation.RemoteException
-- **Impact**：又被 Cloudflare 真人验证墙拦住（403，页面停在 login.user）。按规矩没点验证框、没重试 —— PixVerse/Colossyan/Hailuo/Kling 这 4 家本轮读不到。需要你哪天亲手点一下那个勾，之后我才能补读。
-- **PartnerStack**：没变化。Murf 仍是"已启用"，近 90 天点击 7、注册 0、收入 $0，四个数和上轮逐字一样；ElevenLabs 仍是"申请待处理"+ 网络级"已拒绝"横幅。两个品牌的消息线程都没有对方的人工新回复。Alohi 邀请卡还在原地，我一步没碰。
-- **IndexNow**：夜里 CI 自动生成把 sitemap 刷新了，hash 从 `e4e5fd` 变成 `dbbece` → 按 J-02 提交了 13 条，返回 HTTP=200，新 hash 已写回。
-- **GSC（展示/点击/索引）：本轮没读到。** 原因是这台电脑的梯子没开 —— 代理端口 127.0.0.1:7897 空着，Google 直连也连不上，两个 Search Console 页签都停在浏览器错误页。没有编数字，报告里写的是 unknown。你打开代理后我可以随时补读这两项。
-- **对账**：线上 sitemap 13 条 = 本地 13 条 ✓；两条联盟跳转链（pixverse / murf）目标未变 ✓。今天不是 1 号，域名季度巡检跳过。
-System.Management.Automation.RemoteException
-另外浏览器提示 DSphere Agent 有新版本（2.1.4，当前 2.1.3），我没动它，要不要升由你说。
+**同步**：开工时远端领先 1（CI 的 97b6cfd）。因为运行日志归外层脚本、我没写也没 stash，`pull --rebase` 被它挡住，改用 `merge --ff-only` 纯快进对齐，**没有产生 merge commit**。提交只 add 了 `logs/联盟复查.txt` 和 `logs/indexnow_lasthash.txt` 两个文件，push 成功（1611cbe，与远端 0/0 一致）。今天不是 1 号，域名季度巡检跳过。
 tokens used
-316,406
-今日复查跑完，报告已落盘并推到 GitHub（提交 `e9fe794`，工作区干净）。
+191,432
+复查完成，报告已落盘并推送。
 
-**一句话结论：6 家仍无新批准，$0。**
+**结论（12-15 12:19）**
 
-本轮读到的实情：
+- **联盟**：0 家新批准，追踪链接仍 2/13（PixVerse + Murf），收益 $0.00。没有接线动作。
+- **PartnerStack 唯一变化**：Murf 后台点击数 7 → 8（多 1 次点击），注册/收入/佣金全为 0。两个消息线程都没有品牌方新回复，ElevenLabs 仍被网络审批搁置。
+- **Impact 需要你做一件事**：这次不是被 Cloudflare 拦住，是**登录会话掉线了**（打开后台直接弹回"欢迎回来"输邮箱页）。要你亲手在这个浏览器里登一次，明天才读得到 PixVerse/Colossyan/Hailuo/Kling 四条通知。我没碰密码、没点验证框。
+- **IndexNow**：跑了。CI 昨晚自动生成把 sitemap 改了（hash dbbece → a16067），13 条提交返回 HTTP=200，新 hash 已写回台账。
+- **GSC 仍然读不到**：跟上轮原因不同——代理软件这次是开着的（我实测走代理访问 google 成功），但**DSphere 浏览器不走这个代理**（系统代理开关是关的），访问 search.google.com 连续三次连接被重置。上轮记的是"代理没运行"，这轮是"代理在跑但浏览器用不上"。这条已经挂在 D-316 等今天定策，需要你决定是开系统代理还是换别的读法。我没编数字。
+- **对账**：线上 sitemap 13 条 = 本地 13 条 ✓；两条接线跳转链线上实测仍是 200 且目标未变。
 
-- **Impact**：又被 Cloudflare 真人验证墙拦住（403，页面停在 login.user）。按规矩没点验证框、没重试 —— PixVerse/Colossyan/Hailuo/Kling 这 4 家本轮读不到。需要你哪天亲手点一下那个勾，之后我才能补读。
-- **PartnerStack**：没变化。Murf 仍是"已启用"，近 90 天点击 7、注册 0、收入 $0，四个数和上轮逐字一样；ElevenLabs 仍是"申请待处理"+ 网络级"已拒绝"横幅。两个品牌的消息线程都没有对方的人工新回复。Alohi 邀请卡还在原地，我一步没碰。
-- **IndexNow**：夜里 CI 自动生成把 sitemap 刷新了，hash 从 `e4e5fd` 变成 `dbbece` → 按 J-02 提交了 13 条，返回 HTTP=200，新 hash 已写回。
-- **GSC（展示/点击/索引）：本轮没读到。** 原因是这台电脑的梯子没开 —— 代理端口 127.0.0.1:7897 空着，Google 直连也连不上，两个 Search Console 页签都停在浏览器错误页。没有编数字，报告里写的是 unknown。你打开代理后我可以随时补读这两项。
-- **对账**：线上 sitemap 13 条 = 本地 13 条 ✓；两条联盟跳转链（pixverse / murf）目标未变 ✓。今天不是 1 号，域名季度巡检跳过。
-
-另外浏览器提示 DSphere Agent 有新版本（2.1.4，当前 2.1.3），我没动它，要不要升由你说。
+**同步**：开工时远端领先 1（CI 的 97b6cfd）。因为运行日志归外层脚本、我没写也没 stash，`pull --rebase` 被它挡住，改用 `merge --ff-only` 纯快进对齐，**没有产生 merge commit**。提交只 add 了 `logs/联盟复查.txt` 和 `logs/indexnow_lasthash.txt` 两个文件，push 成功（1611cbe，与远端 0/0 一致）。今天不是 1 号，域名季度巡检跳过。
