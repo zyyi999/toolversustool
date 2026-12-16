@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-15, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-16, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -44,10 +44,13 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator from text free"
+  - keyword: "ai video generator free no restrictions"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free no restrictions"
+  - keyword: "ai video generator from image free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "hailuo ai video generator free"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
@@ -70,9 +73,5 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Has it become harder to think in a tech job b4 being told to use AI?"
-  - "Diffusers.js: local image, video and music generation in the browser"
-  - "Show HN: I built a tracker for Pokémon card leaks"
-  - "Show HN: A score-synced annotated listening guide for classical music"
-  - "Show HN: Pond, A local-first library for everything you save online"
-  - "Show HN: Dez – AI multimedia studio in a plain text editor"
+  - "Deevid AI – AI Video and Image Generator"
+  - "Show HN: WikiTV – Watch any Wikipedia article as a live-generated TV show"
