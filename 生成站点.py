@@ -421,6 +421,14 @@ def build_review(topic, products, cfg, seed):
     parts.append("</tbody></table>")
     for line in (p.get("price_notes") or []):
         parts.append("<p>%s</p>" % unconfirmed_text(line, p.get("fetched_at")))
+
+    for note in (p.get("time_notes") or []):
+        try:
+            until = dt.date.fromisoformat(str(note.get("until", "")))
+        except ValueError:
+            continue  # 截止日缺失或解析不出就不渲染：宁缺不谎
+        if dt.date.today() <= until:
+            parts.append("<p>%s</p>" % unconfirmed_text(str(note.get("text", "")), p.get("fetched_at")))
     parts.append("<h2>Who it is for</h2>")
     parts.append('<p class="lead"><b>%s</b> %s.</p>' %
                  (pick(VERDICT_LEADS, seed + 20 + sum(ord(ch) for ch in p["id"]) % 7),

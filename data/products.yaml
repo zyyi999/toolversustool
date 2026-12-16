@@ -47,6 +47,9 @@ products:
         - "Switching 16:9 to 9:16 changed the price by nothing"
         - "Duration slider tops out at 15 s"
         - "Watermark present in every frame"
+    time_notes:
+      - until: "2026-12-20"
+        text: "One dated fact, live only through 20 Dec 2026: PixVerse's official affiliate email (16 Dec 2026) says Standard and above members - existing, and new subscribers inside the window - automatically get a free V7 generation allowance, granted per account and window, covering 480p and 720p. The email's own comparison: 30 s of 720p output is priced in-app at US$1.20 ($0.04 per second). V7 itself is listed at 3-60 s (60 s and 2K in Preview), 480p-2K, eight aspect ratios including 9:16, with native audio. We have not run V7 ourselves, so this stays a vendor statement with a date, not a test result."
     verdict:
       best_for: "Stylised clips, anime motion, meme effects"
       weak_at: "Photorealistic long shots"
