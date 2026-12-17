@@ -1,6 +1,6 @@
-【2026-12-16 11:22 联盟复查】Impact 本轮未读到=需人工（app.impact.com 首访被 Cloudflare「验证您是真人」挑战页挡住，等待后弹回 login.user；按红线未碰密码/未点验证框/未重试）；PixVerse/Colossyan/Hailuo/Kling 四条=unknown，PixVerse 台账维持已批准已接线；本轮 0 新批准，affiliate_url 仍 2/13，累计 $0.00。
-IndexNow: 已提交 13 条 HTTP=200（本地 sitemap SHA-256 由 a16067… 变为 b68e6a…，起因=CI ad2e193（12-15 自动构建）刷新 lastmod，URL 集合仍 13 条未变，与上轮 97b6cfd→a16067 同类真实元数据变更；已按 J-02 跑 IndexNow提交.py，新 hash 写回 logs\indexnow_lasthash.txt 并复验一致）。
-线上核对：线上 sitemap 13 条 = 本地 13 条 = 内容页 11+首页+/about ✓；线上正文与 HEAD blob 同为 49b045…，与工作区文件 b68e6a… 的差异经实测为行尾归一化口径（.gitattributes text=auto 的 blob 转换），非内容漂移——我初判「线上部署落后 f1bd7bc」不成立，撤回，非 P0，无需人工部署；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 均未变。
-PartnerStack 有 2 项变化：①/home 出现新卡片 Riverside（网络焦点，Earn up to 20% revenue share，「您的计划申请处于搁置状态/网络审批状态：已拒绝」），台账无此计划记录=待确认，本轮未点「加入计划/忽略/再次申请」，新增申请不属本任务；②Eleven Labs Inc. 状态文案由上轮「申请待处理」变为「申请搁置」。Murf AI=已启用、近90天点击 8 持平、注册/收入/待处理/已支付全 0；/murfai 与 /elevenlabsinc 两线程均无品牌方新人工回复（最新仍为 12-04 Murf 系统欢迎邮件、12-08 我方跟进）；未读通知 0、邀请 tab 计数 0。
-GSC 7 天：展示 51→66（+15）、点击 0 持平、平均排名 20.5→21.1（-0.6，变差）——基线 51/0/20.5 取自 12-13 人工读，12-14/12-15 两轮因浏览器不走本机代理 ERR_CONNECTION_CLOSED 无读值，本轮 search.google.com 可直达已恢复；索引报告「上次更新日期：2026-12-11」（滞后快照，非今日）：已编入索引 11→13（+2）、未编入索引 64 个原因（原因表可见：网页会自动重定向 3／被 noindex 标记排除 1／已被 robots.txt 屏蔽 1／备用网页有适当规范标记 1／已抓取-尚未编入索引 0，合计远小于 64，长尾原因本轮未逐行展开）。
-对账与同步：开工 fetch 远端=本地（0/0）无需 rebase；本轮无新批准故接线四步未触发；改动仅 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt（后者为 J-02 约定写回），联盟复查运行日志.txt 属外层脚本产出、本会话未写未提交；今日非 1 号，RDAP 域名季度巡检跳过。
+【2026-12-17 11:19 联盟复查】Impact 需人工点验证，PixVerse、Colossyan、Hailuo、Kling 状态未知。
+IndexNow: 已提交 13 条 HTTP=200
+PartnerStack 跳回登录页，Murf、ElevenLabs 状态及回复未知；本轮未接线。
+GSC 7 天（12月9日至15日）较上轮报告：展示 -49，点击不变，平均排名提升 0.3 位。
+GSC 索引（上次更新日期：2026-12-14）：已编入 13 页，未编入 6 页，4 个原因。
+线上与本地 sitemap 一致：13 条，含 11 个内容页、首页和关于页。
