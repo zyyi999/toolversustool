@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-16, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-17, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -44,7 +44,10 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free no restrictions"
+  - keyword: "ai video generator from text free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "ai video generator free chatgpt"
     intent: "free"
     source: google-suggest
   - keyword: "ai video generator from image free"
@@ -54,6 +57,12 @@ candidates:
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "kling ai 4.5 free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "capcut ai video generator free"
     intent: "free"
     source: google-suggest
   - keyword: "ai video without watermark free"
@@ -73,5 +82,6 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Deevid AI – AI Video and Image Generator"
-  - "Show HN: WikiTV – Watch any Wikipedia article as a live-generated TV show"
+  - "Diffusers.js: local image, video and music generation in browser"
+  - "Show HN: Take over your agent's headless Chrome when it gets stuck"
+  - "Show HN: Tracy – draw and talk to brief an AI agent on your Mac"
