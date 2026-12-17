@@ -49,83 +49,75 @@
     }
   }
 
-  /* ── 2 拖一把 ─────────────────────────────────── */
-  if (strip) {
-    var vids = vidsIn(strip);
-    var stills = Array.prototype.slice.call(strip.querySelectorAll("img.still"));
-    var head = document.getElementById("head");
-    var hint = document.getElementById("hint");
-    var DUR = 5.0;
-
-    if (!vids.length) { strip.removeAttribute("tabindex"); strip.removeAttribute("role"); }
-    else {
-      root.className += " scrub";
-      vids.forEach(function (v) {
-        v.preload = "metadata";
-        /* 解码失败(或该浏览器不认 h264)就把这一格退回静帧, 不能留个黑洞 */
-        v.addEventListener("error", function () {
-          var w = v.closest ? v.closest(".well") : v.parentNode;
-          if (w) { w.className += " novid"; }
-        });
-        v.addEventListener("loadedmetadata", function () {
-          if (isFinite(v.duration) && v.duration > 0) { DUR = Math.min(DUR, v.duration); }
-        });
+  /* 时间轴与横向翻页分开，手机滑动只切换工具。 */
+  var timeline = document.getElementById('timeline');
+  if (strip && timeline) {
+    var videos = vidsIn(strip);
+    var hint = document.getElementById('hint');
+    var clock = document.getElementById('timecode');
+    var instructions = hint.textContent;
+    function syncFrames() {
+      var seconds = timeline.valueAsNumber;
+      clock.textContent = seconds.toFixed(2) + ' / ' + timeline.max + ' s';
+      timeline.setAttribute('aria-valuetext', seconds.toFixed(2) + ' seconds');
+      videos.forEach(function (v) {
+        if (!v.error && v.readyState >= 1) { seek(v, seconds); }
       });
-
-      function apply(t) {
-        var frac = Math.max(0, Math.min(1, t / DUR));
-        if (head) { head.style.left = (frac * 100).toFixed(2) + "%"; }
-        strip.setAttribute("aria-valuenow", t.toFixed(1));
-        strip.setAttribute("aria-valuetext", t.toFixed(1) + " seconds");
-        for (var i = 0; i < vids.length; i++) { seek(vids[i], t); }
-        for (var j = 0; j < stills.length; j++) { stills[j].style.opacity = "0"; }
-      }
-      function fromEvent(e) {
-        var r = strip.getBoundingClientRect();
-        var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-        apply(Math.max(0, Math.min(1, x / r.width)) * DUR);
-      }
-      /* 带内还有可点的按钮(凭证)。若在它们身上 setPointerCapture, 事件会被画面带
-         抢走, 按钮的 click 永远不触发 —— 实测踩过。 */
-      function interactive(t) {
-        while (t && t !== strip) {
-          if (t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "INPUT") { return true; }
-          t = t.parentElement;
-        }
-        return false;
-      }
-      var down = false;
-      strip.addEventListener("pointerdown", function (e) {
-        if (interactive(e.target)) { return; }
-        down = true;
-        vids.forEach(prime);
-        if (hint) { hint.classList.add("gone"); }
-        fromEvent(e);
-        if (strip.setPointerCapture) { try { strip.setPointerCapture(e.pointerId); } catch (err) {} }
-      });
-      strip.addEventListener("pointermove", function (e) { if (down) { fromEvent(e); } });
-      strip.addEventListener("pointerup", function () { down = false; });
-      strip.addEventListener("pointercancel", function () { down = false; });
-      strip.addEventListener("keydown", function (e) {
-        var step = 0;
-        if (e.key === "ArrowRight") { step = 0.25; }
-        else if (e.key === "ArrowLeft") { step = -0.25; }
-        else if (e.key === "Home") { vids.forEach(prime); apply(0); e.preventDefault(); return; }
-        else if (e.key === "End") { vids.forEach(prime); apply(DUR); e.preventDefault(); return; }
-        if (!step) { return; }
-        e.preventDefault();
-        vids.forEach(prime);
-        if (hint) { hint.classList.add("gone"); }
-        /* 注意: parseFloat("0.0") || 2 会把 0 当假值, 按 Home 之后再按箭头会跳回中段。
-           必须用 isFinite 判, 不能用 || 兜默认值。 */
-        var cur = parseFloat(strip.getAttribute("aria-valuenow"));
-        if (!isFinite(cur)) { cur = 2; }
-        apply(Math.max(0, Math.min(DUR, cur + step)));
-      });
-      if (hint && window.matchMedia && matchMedia("(hover:hover)").matches === false) {
-        hint.innerHTML = "<b>swipe</b> across the " + (cells.length === 3 ? "three" : cells.length) + " frames";
-      }
     }
+    function fallback(v) {
+      v.closest('.well').classList.add('novid');
+      hint.textContent = instructions + ' Still image only: ' + videos.filter(function (clip) {
+        return clip.error;
+      }).map(function (clip) {
+        return clip.closest('.cell').querySelector('.tool').textContent;
+      }).join(', ') + '.';
+      timeline.disabled = videos.every(function (clip) { return clip.error; });
+    }
+    timeline.parentElement.hidden = false;
+    root.classList.add('scrub');
+    hint.textContent = instructions + ' Move the slider to compare the same moment.';
+    videos.forEach(function (v) {
+      v.addEventListener('error', function () { fallback(v); });
+      v.addEventListener('loadedmetadata', function () {
+        if (v.duration > 0 && v.duration < Number(timeline.max)) {
+          timeline.max = String(Math.floor(v.duration * 100) / 100);
+        }
+        syncFrames();
+      });
+      if (v.error) { fallback(v); } else { v.preload = 'metadata'; }
+    });
+    timeline.addEventListener('input', syncFrames);
+    syncFrames();
+    function dragFrame(e) {
+      var rect = strip.getBoundingClientRect();
+      timeline.value = (e.clientX - rect.left) / rect.width * Number(timeline.max);
+      syncFrames();
+    }
+    strip.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || !e.target.closest('.well') || strip.scrollWidth > strip.clientWidth) { return; }
+      strip.setPointerCapture(e.pointerId);
+      dragFrame(e);
+    });
+    strip.addEventListener('pointermove', function (e) {
+      if (strip.hasPointerCapture(e.pointerId) && e.target === strip) { dragFrame(e); }
+    });
+  }
+
+  var switcher = document.querySelector('.switcher');
+  if (strip && switcher) {
+    var tools = Array.from(switcher.children);
+    var panels = strip.querySelectorAll('.cell');
+    switcher.hidden = false;
+    tools.forEach(function (button, index) {
+      button.addEventListener('click', function () {
+        strip.scrollLeft = panels[index].offsetLeft;
+      });
+    });
+    strip.addEventListener('scroll', function () {
+      tools.forEach(function (button, index) {
+        button.setAttribute('aria-pressed', Math.abs(strip.scrollLeft - panels[index].offsetLeft) < strip.clientWidth / 2);
+      });
+    });
   }
 
   /* ── 3 滚动即播放(文章页舞台) ────────────────────
@@ -141,13 +133,15 @@
     if (!ok) {
       root.className += " no-moment";
     } else {
+      root.classList.add('stage-on');
       window.gsap.registerPlugin(window.ScrollTrigger);
       var MD = 5.0;
       mvs.forEach(function (v) {
+        v.addEventListener('loadeddata', function () { v.closest('.mcell').classList.add('ready'); });
         v.preload = "metadata";
         v.addEventListener("error", function () {
           var w = v.closest ? v.closest(".mcell") : v.parentNode;
-          if (w) { w.style.display = "none"; }
+          if (w) { w.classList.remove('ready'); }
         });
         v.addEventListener("loadedmetadata", function () {
           if (isFinite(v.duration) && v.duration > 0) { MD = Math.min(MD, v.duration); }
@@ -177,28 +171,44 @@
     }
   }
 
-  /* ── 4 凭证摊开 ───────────────────────────────── */
-  var stamps = document.querySelectorAll("button.stamp");
-  Array.prototype.forEach.call(stamps, function (b) {
-    var box = b.nextElementSibling;
-    if (!box || String(box.className).indexOf("receipt") < 0) { return; }
-    b.addEventListener("click", function () {
-      var open = b.getAttribute("aria-expanded") === "true";
-      b.setAttribute("aria-expanded", open ? "false" : "true");
-      box.className = open ? "receipt" : "receipt on";
+  /* 目录默认完整显示，无脚本时仍能打开所有文章。 */
+  var filters = document.querySelector('.filters');
+  if (filters) {
+    var query = document.getElementById('query');
+    var source = document.getElementById('source');
+    var rows = Array.from(document.querySelectorAll('.ledger .lrow'));
+    function filterChecks() {
+      var term = query.value.trim().toLowerCase();
+      var matches = 0;
+      rows.forEach(function (row) {
+        var kind = row.querySelector('.tag.live') ? 'run' : 'docs';
+        row.hidden = (source.value && source.value !== kind) || !row.textContent.toLowerCase().includes(term);
+        if (!row.hidden) { matches++; }
+      });
+      document.getElementById('results').textContent = matches ? matches + ' of ' + rows.length : 'No matches. Try another tool.';
+    }
+    filters.hidden = false;
+    query.addEventListener('input', filterChecks);
+    source.addEventListener('change', filterChecks);
+    document.getElementById('reset').addEventListener('click', function () {
+      query.value = source.value = '';
+      filterChecks();
+      query.focus();
     });
-  });
+    filterChecks();
+  }
 
   /* ── 5 复制 prompt ────────────────────────────── */
   var cp = document.getElementById("copy");
   if (cp) {
+    cp.hidden = !cp.dataset.copy;
     cp.addEventListener("click", function () {
       var txt = cp.getAttribute("data-copy") || "";
       var note = document.getElementById("copynote");
       function done() {
         cp.textContent = "Copied";
         cp.className = "btn ghost done";
-        if (note) { note.textContent = "Now paste it into the tool and see whether you get what we got."; }
+        if (note) { note.textContent = "Prompt copied."; }
       }
       function legacy() {
         var ta = document.createElement("textarea");
@@ -208,8 +218,11 @@
         var okc = false;
         try { okc = document.execCommand("copy"); } catch (e) { okc = false; }
         document.body.removeChild(ta);
-        if (okc) { done(); } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(txt).then(done, function () { cp.textContent = "Select and copy"; });
+        cp.focus();
+        if (okc) { done(); } else {
+          window.getSelection().selectAllChildren(document.querySelector('.prompt .txt, .pp .q'));
+          if (!note) { cp.textContent = 'Copy selected text'; return; }
+          note.textContent = 'Copy the selected text manually.';
         }
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {

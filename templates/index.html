@@ -6,7 +6,7 @@
 <meta name="page-type" content="tech">
 <meta name="site-kind" content="tech">
 <title>{{ site_name }} - {{ tagline }}</title>
-<meta name="description" content="Same prompt, {{ hero_word|lower }} AI video tools, our own exported files. What 60 credits actually buys, measured.">
+<meta name="description" content="Compare {{ hero_word|lower }} AI video exports from the same prompt. Inspect resolution, watermarks and credit costs side by side.">
 <link rel="canonical" href="{{ base_url }}/">
 <meta name='impact-site-verification' value='c1b8bcb3-764b-463c-be71-429a8591fe0c'>
 <link rel="alternate" type="application/rss+xml" title="{{ site_name }}" href="{{ base_url }}/rss.xml">
@@ -17,29 +17,32 @@
 </head>
 <body>
 <header class="nav"><div class="wrap"><div class="mast">
-  <a class="mark" href="{{ base_url }}/">{{ site_name }}<i> / verified output</i></a>
-  <nav class="mast-r"><span>{{ counts.posts }} checks filed</span><span class="keep">{{ counts.run }} tools run for real</span><b>{{ checked }}</b></nav>
+  <a class="mark" href="/">{{ site_name }}</a>
+  <nav class="mast-r" aria-label="Main"><a href="#checks">All {{ counts.posts }} checks</a><a href="/about">Method &amp; disclosure</a></nav>
 </div></div></header>
 
 <main>
 <div class="wrap"><div class="hero" data-enter>
-<h1 class="claim">Same prompt. {{ hero_word }} tools.<br><u>{{ hero_word }} different films.</u></h1>
-
-<div class="prompt">
-  <div class="lab">The prompt</div>
-  <div>
-    <div class="txt">{{ hero_prompt }} &mdash; typed identically into every tool above, one generation each, no re-rolls.</div>
+<div class="intro">
+  <h1 class="claim">One prompt.<br><u>{{ hero_word }} AI videos.</u></h1>
+  <div class="prompt">
+    <div class="lab">The prompt</div>
+    <div class="txt">{{ hero_prompt }}</div>
     <div class="actions">
-      <a class="btn" href="{{ base_url }}/{{ hero_slug }}/">{{ hero_cta }}</a>
-      <button class="btn ghost" id="copy" type="button" data-copy="{{ hero_prompt }}">Copy the prompt</button>
-      <span class="note" id="copynote">Then check us against your own render.</span>
+      <a class="btn" href="/{{ hero_slug }}/">{{ hero_cta }}</a>
+      <button class="btn ghost" id="copy" type="button" data-copy="{{ hero_prompt }}" hidden>Copy prompt</button>
+      <span class="note" id="copynote" role="status"></span>
     </div>
   </div>
 </div>
-
-<section class="strip grab" id="sheet" data-visual tabindex="0" role="slider" style="--n:{{ hero|length }}"
-         aria-label="{{ hero|length }} real clips made from one prompt. Drag, or use arrow keys, to scrub every clip in sync."
-         aria-valuemin="0" aria-valuemax="{{ hero_dur }}" aria-valuenow="2" aria-valuetext="2.0 seconds">
+<div class="bench">
+<div class="switcher" hidden>{% for c in hero %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ c.name }}</button>{% endfor %}</div>
+<div class="transport" hidden>
+  <label for="timeline">Compare frames</label>
+  <input type="range" id="timeline" min="0" max="{{ hero_dur }}" value="0" step="0.01">
+  <span id="timecode">0.00 / {{ hero_dur }} s</span>
+</div>
+<section class="strip grab" tabindex="0" id="sheet" data-visual style="--n:{{ hero|length }}" aria-label="Video exports">
   {% for c in hero %}<figure class="cell">
     <div class="well">
       <img class="still" src="{{ c.poster }}" alt="{{ c.alt }}" width="900" height="506">
@@ -50,21 +53,22 @@
       <span class="tool">{{ c.name }}</span>
       <div class="spec">{% for s in c.spec %}<span>{{ s }}</span>{% endfor %}</div>
       <div class="spec"><span>{{ c.cost }}</span><span>watermark {{ c.wm }}</span></div>
-      <button class="stamp" type="button" aria-expanded="false">We ran this {{ checked_short }}</button>
-      <div class="receipt"><ul>{% for r in c.receipts %}<li>{{ r }}</li>{% endfor %}</ul></div>
+      <details class="reading"><summary class="stamp">Run details{% if prods[c.id].hands_on %} / {{ prods[c.id].hands_on }}{% endif %}</summary>
+        <div class="receipt on"><ul>{% for r in c.receipts %}<li>{{ r }}</li>{% endfor %}</ul></div>
+      </details>
     </figcaption>
   </figure>{% endfor %}
 </section>
-<div class="rail" aria-hidden="true"><div class="head" id="head"></div></div>
-<div class="hintwrap"><p class="hint" id="hint"><b>drag</b> the {{ hero_word|lower }} frames &mdash; they are the {{ hero_word|lower }} exported files</p></div>
+<p class="bench-note" id="hint">One run per tool. Specs refer to the original exports, not the web previews.</p>
+</div>
 </div></div>
 <div class="wrap">
 {{ slabs_html | safe }}
 
-<div class="pull"><p>The free tier is one clip,<br><em>and then a decision.</em></p></div>
+{% if meter %}<div class="pull"><p>How far do the<br><em>free credits go?</em></p></div>
 
-{% if meter %}<div class="metersec">
-<div class="secthead">What the free balance buys</div>
+<div class="metersec">
+<div class="secthead">Clips at the settings we used</div>
 <div class="meter">
   {% for m in meter %}<div class="mrow">
     <div class="mname">{{ m.name }}</div>
@@ -74,16 +78,22 @@
 </div></div>{% endif %}
 
 <div class="band topo"><div class="in">
-  <div class="bh"><h2>How these numbers got here</h2><div class="bd">Written by us</div></div>
-  <p>Every figure on this site came out of a file on our own machine. The credit maths is the balance before and after one generation, and you can repeat it yourself in ten minutes with a free account &mdash; that is the whole point of publishing it.</p>
-  <p>Where we only read the vendor&#39;s page, <b>we say so and show no picture</b>. A stock still would tell you something that never happened.</p>
-  <div class="proof"><span class="txt">The texture behind this paragraph is decoration. Nothing textured on this site is ever evidence.</span></div>
+  <div class="bh"><h2>How we checked the exports</h2><div class="bd"><a href="/about">Read our method</a></div></div>
+  <p>We read resolution and duration from the exported files and checked each video for a watermark. The clip counts above are estimates: starting credits divided by the cost of one generation, rounded down.</p>
+  <p>When we use only a vendor’s documentation, we label the comparison <b>Vendor pages only</b> and show no sample image.</p>
 </div></div>
-
-<section class="ledger">
-  <div class="secthead">Latest checks</div>
-  {% if diagram %}{{ diagram | safe }}{% endif %}
-  {% for r in rows %}<a class="lrow" href="{{ base_url }}/{{ r.slug }}/">
+{% if diagram %}{{ diagram | safe }}{% endif %}
+<section class="ledger" id="checks">
+  <h2 class="secthead">All checks</h2>
+  <div class="filters" hidden>
+    <input type="search" id="query" aria-label="Search by tool or topic" placeholder="Search by tool or topic">
+    <select id="source" aria-label="Evidence type">
+      <option value="">All evidence</option><option value="run">Includes our tests</option><option value="docs">Vendor pages only</option>
+    </select>
+    <button type="button" id="reset">Reset</button>
+    <span id="results" role="status"></span>
+  </div>
+  {% for r in rows %}<a class="lrow" href="/{{ r.slug }}/">
     <div><div class="t">{{ r.title }}</div><div class="d">{{ r.desc }}</div></div>
     <div class="tools">{% for n in r.tools %}{{ n }}<br>{% endfor %}</div>
     <div class="when">
@@ -94,11 +104,11 @@
 </section>
 
 <div class="band valley"><div class="in">
-  <div class="bh"><h2>Start with the one that argues</h2><div class="bd">{{ hero|length }} exports, one sentence, raw readings attached</div></div>
-  <p>The {{ way_word|lower }}-way page carries the frames, the credit arithmetic and the ffprobe output for each tool. Read it, then run the same prompt yourself and see whether you land on the same {{ way_word|lower }} films.</p>
+  <div class="bh"><h2>Compare the video exports</h2><div class="bd">{{ hero|length }} exports, one sentence, raw readings attached</div></div>
+  <p>See how the tools interpreted the same scene, what each generation cost and where the watermarks appeared.</p>
   <div class="actions">
-    <a class="btn" href="{{ base_url }}/{{ hero_slug }}/">{{ closing_cta }}</a>
-    <a class="tlink" href="{{ base_url }}/about">How we check</a>
+    <a class="btn" href="/{{ hero_slug }}/">{{ closing_cta }}</a>
+    <a class="tlink" href="/about">How we check</a>
   </div>
 </div></div>
 </div>
@@ -107,7 +117,7 @@
 <footer class="foot closing"><div class="f">
   <span>{{ site_name }} &mdash; independent comparisons, affiliate funded</span>
   <span>Some outbound links earn us a commission. <b>It never changes a verdict.</b></span>
-  <span><a href="{{ base_url }}/about">About &amp; disclosure</a> &middot; <a href="{{ base_url }}/rss.xml">RSS</a></span>
+  <span><a href="/about">About &amp; disclosure</a> &middot; <a href="/rss.xml">RSS</a></span>
 </div></footer>
 
 <script src="/assets/vendor/gsap.min.js"></script>

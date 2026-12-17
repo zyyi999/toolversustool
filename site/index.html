@@ -6,39 +6,42 @@
 <meta name="page-type" content="tech">
 <meta name="site-kind" content="tech">
 <title>Tool Versus Tool - Documentation-backed comparisons of AI video and creator tools</title>
-<meta name="description" content="Same prompt, three AI video tools, our own exported files. What 60 credits actually buys, measured.">
+<meta name="description" content="Compare three AI video exports from the same prompt. Inspect resolution, watermarks and credit costs side by side.">
 <link rel="canonical" href="https://toolversustool.com/">
 <meta name='impact-site-verification' value='c1b8bcb3-764b-463c-be71-429a8591fe0c'>
 <link rel="alternate" type="application/rss+xml" title="Tool Versus Tool" href="https://toolversustool.com/rss.xml">
 <link rel="icon" href="/assets/favicon.svg?v=dcf4fd0e0181" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=10641490fb39">
+<link rel="stylesheet" href="/assets/site.css?v=7d3495356d8b">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo.woff2?v=8f704806dbed" crossorigin>
 <link rel="preload" as="image" href="/media/pixverse.jpg?v=227950245c3b"></head>
 <body>
 <header class="nav"><div class="wrap"><div class="mast">
-  <a class="mark" href="https://toolversustool.com/">Tool Versus Tool<i> / verified output</i></a>
-  <nav class="mast-r"><span>11 checks filed</span><span class="keep">9 tools run for real</span><b>7 December 2026</b></nav>
+  <a class="mark" href="/">Tool Versus Tool</a>
+  <nav class="mast-r" aria-label="Main"><a href="#checks">All 11 checks</a><a href="/about">Method &amp; disclosure</a></nav>
 </div></div></header>
 
 <main>
 <div class="wrap"><div class="hero" data-enter>
-<h1 class="claim">Same prompt. Three tools.<br><u>Three different films.</u></h1>
-
-<div class="prompt">
-  <div class="lab">The prompt</div>
-  <div>
-    <div class="txt">A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds &mdash; typed identically into every tool above, one generation each, no re-rolls.</div>
+<div class="intro">
+  <h1 class="claim">One prompt.<br><u>Three AI videos.</u></h1>
+  <div class="prompt">
+    <div class="lab">The prompt</div>
+    <div class="txt">A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds</div>
     <div class="actions">
-      <a class="btn" href="https://toolversustool.com/pixverse-vs-hailuo-vs-kling/">Read the 3-way test</a>
-      <button class="btn ghost" id="copy" type="button" data-copy="A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds">Copy the prompt</button>
-      <span class="note" id="copynote">Then check us against your own render.</span>
+      <a class="btn" href="/pixverse-vs-hailuo-vs-kling/">Read the 3-way test</a>
+      <button class="btn ghost" id="copy" type="button" data-copy="A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds" hidden>Copy prompt</button>
+      <span class="note" id="copynote" role="status"></span>
     </div>
   </div>
 </div>
-
-<section class="strip grab" id="sheet" data-visual tabindex="0" role="slider" style="--n:3"
-         aria-label="3 real clips made from one prompt. Drag, or use arrow keys, to scrub every clip in sync."
-         aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" aria-valuetext="2.0 seconds">
+<div class="bench">
+<div class="switcher" hidden><button type="button" aria-pressed="true">PixVerse</button><button type="button" aria-pressed="false">Hailuo AI</button><button type="button" aria-pressed="false">Kling AI</button></div>
+<div class="transport" hidden>
+  <label for="timeline">Compare frames</label>
+  <input type="range" id="timeline" min="0" max="5" value="0" step="0.01">
+  <span id="timecode">0.00 / 5 s</span>
+</div>
+<section class="strip grab" tabindex="0" id="sheet" data-visual style="--n:3" aria-label="Video exports">
 <figure class="cell">
     <div class="well">
       <img class="still" src="/media/pixverse.jpg?v=227950245c3b" alt="Frame from our own PixVerse export: rain, neon, reflections - no crowd. Measured 1280x720 / 5.04 s / 24 fps / 3.6 MB." width="900" height="506">
@@ -49,8 +52,9 @@
       <span class="tool">PixVerse</span>
       <div class="spec"><span>1280x720</span><span>5.04 s</span><span>24 fps</span><span>3.6 MB</span></div>
       <div class="spec"><span>50 credits for 5 s at 720P</span><span>watermark top-right</span></div>
-      <button class="stamp" type="button" aria-expanded="false">We ran this 7 Dec 2026</button>
-      <div class="receipt"><ul><li>ffprobe: h264 1280x720, 24/1 fps, aac 32000 Hz stereo, 5.041667 s, 3.6 MB</li><li>Credit matrix read in-app: 720P 1s=10 / 5s=50; 540P 1s=8 / 5s=38 / 15s=113; 360P 1s=5 / 5s=25 / 15s=75</li><li>Switching 16:9 to 9:16 changed the price by nothing</li><li>Duration slider tops out at 15 s</li><li>Watermark present in every frame</li></ul></div>
+      <details class="reading"><summary class="stamp">Run details / 2026-12-01</summary>
+        <div class="receipt on"><ul><li>ffprobe: h264 1280x720, 24/1 fps, aac 32000 Hz stereo, 5.041667 s, 3.6 MB</li><li>Credit matrix read in-app: 720P 1s=10 / 5s=50; 540P 1s=8 / 5s=38 / 15s=113; 360P 1s=5 / 5s=25 / 15s=75</li><li>Switching 16:9 to 9:16 changed the price by nothing</li><li>Duration slider tops out at 15 s</li><li>Watermark present in every frame</li></ul></div>
+      </details>
     </figcaption>
   </figure><figure class="cell">
     <div class="well">
@@ -62,8 +66,9 @@
       <span class="tool">Hailuo AI</span>
       <div class="spec"><span>2560x1440</span><span>5.17 s</span><span>24 fps</span><span>9.9 MB</span></div>
       <div class="spec"><span>60 credits for one 5 s clip</span><span>watermark bottom-right</span></div>
-      <button class="stamp" type="button" aria-expanded="false">We ran this 7 Dec 2026</button>
-      <div class="receipt"><ul><li>ffprobe: h264 2560x1440, 24/1 fps, aac 32000 Hz stereo, 5.166667 s, 9.9 MB</li><li>Credits: 150 granted after Google sign-in, minus 60 for this one generation</li><li>Watermark present in every frame of the exported file</li><li>Generated 2026-12-01 on our own account; the file is kept locally</li></ul></div>
+      <details class="reading"><summary class="stamp">Run details / 2026-12-01</summary>
+        <div class="receipt on"><ul><li>ffprobe: h264 2560x1440, 24/1 fps, aac 32000 Hz stereo, 5.166667 s, 9.9 MB</li><li>Credits: 150 granted after Google sign-in, minus 60 for this one generation</li><li>Watermark present in every frame of the exported file</li><li>Generated 2026-12-01 on our own account; the file is kept locally</li></ul></div>
+      </details>
     </figcaption>
   </figure><figure class="cell">
     <div class="well">
@@ -75,12 +80,13 @@
       <span class="tool">Kling AI</span>
       <div class="spec"><span>1280x720</span><span>5.04 s</span><span>24 fps</span><span>9.4 MB</span></div>
       <div class="spec"><span>50 credits for 5 s at 720p</span><span>watermark bottom-right</span></div>
-      <button class="stamp" type="button" aria-expanded="false">We ran this 7 Dec 2026</button>
-      <div class="receipt"><ul><li>ffprobe: h264 1280x720, 24/1 fps, aac 44100 Hz stereo, 5.041667 s, 9.4 MB</li><li>Credits: 66 before the generation, 16 after. The 50 price is printed on the generate button</li><li>Billed by the second, same 50 that PixVerse charges at the same length and resolution</li><li>Watermark present in every frame</li></ul></div>
+      <details class="reading"><summary class="stamp">Run details / 2026-12-01</summary>
+        <div class="receipt on"><ul><li>ffprobe: h264 1280x720, 24/1 fps, aac 44100 Hz stereo, 5.041667 s, 9.4 MB</li><li>Credits: 66 before the generation, 16 after. The 50 price is printed on the generate button</li><li>Billed by the second, same 50 that PixVerse charges at the same length and resolution</li><li>Watermark present in every frame</li></ul></div>
+      </details>
     </figcaption>
   </figure></section>
-<div class="rail" aria-hidden="true"><div class="head" id="head"></div></div>
-<div class="hintwrap"><p class="hint" id="hint"><b>drag</b> the three frames &mdash; they are the three exported files</p></div>
+<p class="bench-note" id="hint">One run per tool. Specs refer to the original exports, not the web previews.</p>
+</div>
 </div></div>
 <div class="wrap">
 <div class="slabs">
@@ -89,10 +95,10 @@
   <div class="slab hot"><div class="big">0</div><div class="lab"><b>clean frames.</b> All three stamp a logo on the free export &mdash; read off the exported pixels.</div></div>
 </div>
 
-<div class="pull"><p>The free tier is one clip,<br><em>and then a decision.</em></p></div>
+<div class="pull"><p>How far do the<br><em>free credits go?</em></p></div>
 
 <div class="metersec">
-<div class="secthead">What the free balance buys</div>
+<div class="secthead">Clips at the settings we used</div>
 <div class="meter">
 <div class="mrow">
     <div class="mname">PixVerse</div>
@@ -108,75 +114,81 @@
     <div class="mnum"><b>1 clip</b> &middot; 66 credits, 50 each, <em>16 left</em></div>
   </div></div></div>
 <div class="band topo"><div class="in">
-  <div class="bh"><h2>How these numbers got here</h2><div class="bd">Written by us</div></div>
-  <p>Every figure on this site came out of a file on our own machine. The credit maths is the balance before and after one generation, and you can repeat it yourself in ten minutes with a free account &mdash; that is the whole point of publishing it.</p>
-  <p>Where we only read the vendor&#39;s page, <b>we say so and show no picture</b>. A stock still would tell you something that never happened.</p>
-  <div class="proof"><span class="txt">The texture behind this paragraph is decoration. Nothing textured on this site is ever evidence.</span></div>
+  <div class="bh"><h2>How we checked the exports</h2><div class="bd"><a href="/about">Read our method</a></div></div>
+  <p>We read resolution and duration from the exported files and checked each video for a watermark. The clip counts above are estimates: starting credits divided by the cost of one generation, rounded down.</p>
+  <p>When we use only a vendor’s documentation, we label the comparison <b>Vendor pages only</b> and show no sample image.</p>
 </div></div>
-
-<section class="ledger">
-  <div class="secthead">Latest checks</div>
-<div class="diagram"><div class="dbox"><div class="din"><div class="dinput"><b>ONE PROMPT, TYPED IDENTICALLY</b><span>A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds</span></div><div class="dfan"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H150" stroke="#14161A" stroke-width="1" fill="none"/><path d="M150 32 C 200 32, 200 8, 400 8" stroke="#DDE1E6" stroke-width="1" fill="none"/><path d="M150 32 L 400 32" stroke="#DDE1E6" stroke-width="1" fill="none"/><path d="M150 32 C 200 32, 200 56, 400 56" stroke="#DDE1E6" stroke-width="1" fill="none"/><circle cx="150" cy="32" r="3" fill="#14161A"/><circle cx="330" cy="8" r="2.5" fill="#A32E1E"/><circle cx="330" cy="32" r="2.5" fill="#A32E1E"/><circle cx="330" cy="56" r="2.5" fill="#A32E1E"/></svg></div></div><div class="dlanes" style="--n:3"><div class="dlane"><div class="dhead"><b>PixVerse</b><i>1280x720</i></div><div class="dbar"><u style="width:83.3%"></u></div><div class="dout"><b>rain, neon, reflections - no crowd</b></div></div><div class="dlane"><div class="dhead"><b>Hailuo AI</b><i>2560x1440</i></div><div class="dbar"><u style="width:40.0%"></u></div><div class="dout"><b>crowd, umbrellas, a taxi</b></div></div><div class="dlane"><div class="dhead"><b>Kling AI</b><i>1280x720</i></div><div class="dbar"><u style="width:75.8%"></u></div><div class="dout"><b>drone: a high aerial of the crossing</b></div></div></div><div class="dlegend"><span>bar = credits burned by one clip <b>50/60</b> / <b>60/150</b> / <b>50/66</b></span> <span>clips before you pay <b>1</b> / <b>2</b> / <b>1</b></span> <span>clean frames <em>0</em></span> <span>one generation each, no re-rolls</span></div></div></div><a class="lrow" href="https://toolversustool.com/pixverse-vs-hailuo-vs-kling/">
+<div class="diagram"><div class="dbox"><div class="din"><div class="dinput"><b>ONE PROMPT, TYPED IDENTICALLY</b><span>A cinematic drone shot over a neon-lit rainy Tokyo street at night, 5 seconds</span></div><div class="dfan"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H150" stroke="#14161A" stroke-width="1" fill="none"/><path d="M150 32 C 200 32, 200 8, 400 8" stroke="#DDE1E6" stroke-width="1" fill="none"/><path d="M150 32 L 400 32" stroke="#DDE1E6" stroke-width="1" fill="none"/><path d="M150 32 C 200 32, 200 56, 400 56" stroke="#DDE1E6" stroke-width="1" fill="none"/><circle cx="150" cy="32" r="3" fill="#14161A"/><circle cx="330" cy="8" r="2.5" fill="#A32E1E"/><circle cx="330" cy="32" r="2.5" fill="#A32E1E"/><circle cx="330" cy="56" r="2.5" fill="#A32E1E"/></svg></div></div><div class="dlanes" style="--n:3"><div class="dlane"><div class="dhead"><b>PixVerse</b><i>1280x720</i></div><div class="dbar"><u style="width:83.3%"></u></div><div class="dout"><b>rain, neon, reflections - no crowd</b></div></div><div class="dlane"><div class="dhead"><b>Hailuo AI</b><i>2560x1440</i></div><div class="dbar"><u style="width:40.0%"></u></div><div class="dout"><b>crowd, umbrellas, a taxi</b></div></div><div class="dlane"><div class="dhead"><b>Kling AI</b><i>1280x720</i></div><div class="dbar"><u style="width:75.8%"></u></div><div class="dout"><b>drone: a high aerial of the crossing</b></div></div></div><div class="dlegend"><span>bar = credits burned by one clip <b>50/60</b> / <b>60/150</b> / <b>50/66</b></span> <span>clips before you pay <b>1</b> / <b>2</b> / <b>1</b></span> <span>clean frames <em>0</em></span> <span>one generation each, no re-rolls</span></div></div></div><section class="ledger" id="checks">
+  <h2 class="secthead">All checks</h2>
+  <div class="filters" hidden>
+    <input type="search" id="query" aria-label="Search by tool or topic" placeholder="Search by tool or topic">
+    <select id="source" aria-label="Evidence type">
+      <option value="">All evidence</option><option value="run">Includes our tests</option><option value="docs">Vendor pages only</option>
+    </select>
+    <button type="button" id="reset">Reset</button>
+    <span id="results" role="status"></span>
+  </div>
+<a class="lrow" href="/pixverse-vs-hailuo-vs-kling/">
     <div><div class="t">PixVerse vs Hailuo vs Kling: Which AI Video Generator Is Worth Paying For in 2026</div><div class="d">One prompt, three exports, and what 60 credits actually buys at 720P.</div></div>
     <div class="tools">PixVerse<br>Hailuo AI<br>Kling AI<br></div>
     <div class="when">
 <img class="peek" src="/media/hailuo.jpg?v=43442cf24ca6" alt="Frame from our own Hailuo AI export: crowd, umbrellas, a taxi. Measured 2560x1440 / 5.17 s / 24 fps / 9.9 MB." width="220" height="64">      <span class="tag live">Real clips</span><em>12 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/best-ai-video-generator-no-watermark/">
+  </a><a class="lrow" href="/best-ai-video-generator-no-watermark/">
     <div><div class="t">Best AI Video Generator Without a Watermark in 2026: What Our Own Exports Show</div><div class="d">All three free exports carry a logo. We looked at the frames, not the FAQ.</div></div>
     <div class="tools">PixVerse<br>Hailuo AI<br>Kling AI<br>CapCut<br></div>
     <div class="when">
 <img class="peek" src="/media/kling.jpg?v=971214eb0fa8" alt="Frame from our own Kling AI export: drone: a high aerial of the crossing. Measured 1280x720 / 5.04 s / 24 fps / 9.4 MB." width="220" height="64">      <span class="tag live">Real clips</span><em>7 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/capcut-ai-vs-pixverse/">
+  </a><a class="lrow" href="/capcut-ai-vs-pixverse/">
     <div><div class="t">CapCut AI vs PixVerse: Do You Need Both to Post AI Clips?</div><div class="d">We cut our own PixVerse clip on CapCut&#39;s free plan and exported it clean at 1080p - no CapCut mark, no promo tail.</div></div>
     <div class="tools">CapCut<br>PixVerse<br></div>
     <div class="when">
 <img class="peek" src="/media/capcut.jpg?v=2243dabe72b3" alt="Frame from our own CapCut export: Our PixVerse clip, trimmed - the PixVerse.ai badge comes along, CapCut adds nothing. Measured 1916x1080 / 30 fps / 3.09 s / 3.3 MB." width="220" height="64">      <span class="tag live">Real clips</span><em>7 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/reelshort-vs-dramabox-creator-payout/">
+  </a><a class="lrow" href="/reelshort-vs-dramabox-creator-payout/">
     <div><div class="t">ReelShort vs DramaBox for Creators: Which Short Drama App Actually Pays?</div><div class="d">Neither app publishes a creator payout rate on its own site. Here is what each does publish, with the date we checked.</div></div>
     <div class="tools">ReelShort<br>DramaBox<br></div>
     <div class="when">
       <span class="tag">Vendor pages only</span><em>29 Nov 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/how-to-make-ai-video-for-tiktok/">
+  </a><a class="lrow" href="/how-to-make-ai-video-for-tiktok/">
     <div><div class="t">How to Make an AI Video for TikTok in 2026, Step by Step</div><div class="d">Five steps, and the two limits that decide the edit before you start.</div></div>
     <div class="tools">PixVerse<br>CapCut<br></div>
     <div class="when">
 <img class="peek" src="/media/pixverse.jpg?v=227950245c3b" alt="Frame from our own PixVerse export: rain, neon, reflections - no crowd. Measured 1280x720 / 5.04 s / 24 fps / 3.6 MB." width="220" height="64">      <span class="tag live">Real clips</span><em>7 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/murf-vs-elevenlabs/">
+  </a><a class="lrow" href="/murf-vs-elevenlabs/">
     <div><div class="t">Murf vs ElevenLabs: Which AI Voice Tool Is Worth Paying For in 2026</div><div class="d">Same 72-word script, same day: ElevenLabs handed us a downloadable MP3, Murf stopped us at the Export button.</div></div>
     <div class="tools">Murf<br>ElevenLabs<br></div>
     <div class="when">
 <img class="peek" src="/media/murf.png?v=1917c1fc1d44" alt="Screenshot of Murf&#39;s Select Export Format dialog on our own free account: Video, Voice Only, Voice + Music and Script tabs, .MP3 .WAV .FLAC a-LAW mu-LAW .OGG formats and Low/Medium/High quality all listed, above the line You are on free plan. Upgrade to one of the paid plans to export your projects and much more" width="220" height="64">      <span class="tag live">All run by us</span><em>7 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/synthesia-review-2026/">
+  </a><a class="lrow" href="/synthesia-review-2026/">
     <div><div class="t">Synthesia Review 2026: What the AI Avatar Platform Actually Costs</div><div class="d">What the credit meter converts into, what the page actually charges in yuan, and the free download we made without an account.</div></div>
     <div class="tools">Synthesia<br></div>
     <div class="when">
 <img class="peek" src="/media/synthesia.jpg?v=639d8a07eb10" alt="Frame from our own Synthesia export: Syren turned the script into design cards - &#39;same prompt&#39; and &#39;same settings&#39; set in type - then added a promo end card. Measured 1920x1080 / 30 fps / 41.23 s / 12.9 MB." width="220" height="64">      <span class="tag live">Real clips</span><em>7 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/colossyan-vs-synthesia/">
+  </a><a class="lrow" href="/colossyan-vs-synthesia/">
     <div><div class="t">Colossyan vs Synthesia: Which AI Avatar Platform Fits Training Videos in 2026</div><div class="d">Both gave us a free 1080p download from the same script on 7 Dec 2026 - then stamped different things on it.</div></div>
     <div class="tools">Colossyan<br>Synthesia<br></div>
     <div class="when">
 <img class="peek" src="/media/colossyan.jpg?v=f1712faf8b98" alt="Frame from our own Colossyan export: US-Selah reading the pasted script over a blank library scene. Measured 1920x1080 / 30 fps / 27.97 s / 4.1 MB." width="220" height="64">      <span class="tag live">Real clips</span><em>7 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/speechify-vs-elevenlabs-vs-murf/">
+  </a><a class="lrow" href="/speechify-vs-elevenlabs-vs-murf/">
     <div><div class="t">Speechify vs ElevenLabs vs Murf: Reader App or Voiceover Studio?</div><div class="d">Three free tiers measured against the same script on 7 Dec 2026 - each one says no to something different.</div></div>
     <div class="tools">Speechify<br>ElevenLabs<br>Murf<br></div>
     <div class="when">
 <img class="peek" src="/media/murf.png?v=1917c1fc1d44" alt="Screenshot of Murf&#39;s Select Export Format dialog on our own free account: Video, Voice Only, Voice + Music and Script tabs, .MP3 .WAV .FLAC a-LAW mu-LAW .OGG formats and Low/Medium/High quality all listed, above the line You are on free plan. Upgrade to one of the paid plans to export your projects and much more" width="220" height="64">      <span class="tag live">All run by us</span><em>7 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/kling-ai-vs-hailuo-ai/">
+  </a><a class="lrow" href="/kling-ai-vs-hailuo-ai/">
     <div><div class="t">Kling AI vs Hailuo AI: Which AI Video Generator Is Worth Paying For in 2026</div><div class="d">One prompt, two free accounts: Kling held 66 credits, Hailuo 150. Here is what each one actually bought.</div></div>
     <div class="tools">Kling AI<br>Hailuo AI<br></div>
     <div class="when">
 <img class="peek" src="/media/hailuo.jpg?v=43442cf24ca6" alt="Frame from our own Hailuo AI export: crowd, umbrellas, a taxi. Measured 2560x1440 / 5.17 s / 24 fps / 9.9 MB." width="220" height="64">      <span class="tag live">Real clips</span><em>13 Dec 2026</em>
     </div>
-  </a><a class="lrow" href="https://toolversustool.com/pixverse-pricing-2026/">
+  </a><a class="lrow" href="/pixverse-pricing-2026/">
     <div><div class="t">PixVerse Pricing 2026: What One Five-Second Clip Actually Costs</div><div class="d">We ran it on a free account: 60 credits in, 50 gone on one 5s 720p clip. The plan grid renders client-side, so this page quotes measured credits instead of invented prices.</div></div>
     <div class="tools">PixVerse<br></div>
     <div class="when">
@@ -185,11 +197,11 @@
   </a></section>
 
 <div class="band valley"><div class="in">
-  <div class="bh"><h2>Start with the one that argues</h2><div class="bd">3 exports, one sentence, raw readings attached</div></div>
-  <p>The three-way page carries the frames, the credit arithmetic and the ffprobe output for each tool. Read it, then run the same prompt yourself and see whether you land on the same three films.</p>
+  <div class="bh"><h2>Compare the video exports</h2><div class="bd">3 exports, one sentence, raw readings attached</div></div>
+  <p>See how the tools interpreted the same scene, what each generation cost and where the watermarks appeared.</p>
   <div class="actions">
-    <a class="btn" href="https://toolversustool.com/pixverse-vs-hailuo-vs-kling/">Open the 3-way comparison</a>
-    <a class="tlink" href="https://toolversustool.com/about">How we check</a>
+    <a class="btn" href="/pixverse-vs-hailuo-vs-kling/">Open the 3-way comparison</a>
+    <a class="tlink" href="/about">How we check</a>
   </div>
 </div></div>
 </div>
@@ -198,11 +210,11 @@
 <footer class="foot closing"><div class="f">
   <span>Tool Versus Tool &mdash; independent comparisons, affiliate funded</span>
   <span>Some outbound links earn us a commission. <b>It never changes a verdict.</b></span>
-  <span><a href="https://toolversustool.com/about">About &amp; disclosure</a> &middot; <a href="https://toolversustool.com/rss.xml">RSS</a></span>
+  <span><a href="/about">About &amp; disclosure</a> &middot; <a href="/rss.xml">RSS</a></span>
 </div></footer>
 
 <script src="/assets/vendor/gsap.min.js?v=96c01b81f44a"></script>
 <script src="/assets/vendor/ScrollTrigger.min.js?v=308219390e5e"></script>
-<script src="/assets/site.js?v=d55f23ea68a9"></script>
+<script src="/assets/site.js?v=b2c6e8a5cea2"></script>
 </body>
 </html>
