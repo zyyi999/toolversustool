@@ -1,6 +1,6 @@
-【2026-12-17 11:19 联盟复查】Impact 需人工点验证，PixVerse、Colossyan、Hailuo、Kling 状态未知。
-IndexNow: 已提交 13 条 HTTP=200
-PartnerStack 跳回登录页，Murf、ElevenLabs 状态及回复未知；本轮未接线。
-GSC 7 天（12月9日至15日）较上轮报告：展示 -49，点击不变，平均排名提升 0.3 位。
-GSC 索引（上次更新日期：2026-12-14）：已编入 13 页，未编入 6 页，4 个原因。
-线上与本地 sitemap 一致：13 条，含 11 个内容页、首页和关于页。
+﻿【2026-12-18 11:26 联盟复查】Impact 首访 403+Cloudflare 真人验证、等待后弹回 login.user，PixVerse/Colossyan/Hailuo/Kling 状态未知，按规则跳过（需人工点验证）。
+IndexNow: hash 相同，跳过
+PartnerStack /home 弹回 handshake/login，Murf/ElevenLabs 状态与品牌回复未知；本轮未见新批准，未接线。
+GSC 7 天（12月10日至16日）较上轮报告：展示 -3（推算 17→14），点击持平 0，平均排名提升 8.3 位（推算 20.8→12.5，低展示区间波动大）。
+GSC 索引（上次更新日期：2026-12-14，滞后快照）：已编入 13 页、未编入 6 页、4 个原因，与上轮相同。
+线上与本地 sitemap 一致：13 条（11 内容页+首页+about）；已 fetch 对齐 CI 8aa4e9d（fast-forward，无 merge）。域名巡检仅每月 1 号执行，今日跳过。
