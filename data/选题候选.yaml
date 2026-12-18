@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-17, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-18, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -44,13 +44,10 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
+  - keyword: "ai video generator free unlimited"
+    intent: "free"
+    source: google-suggest
   - keyword: "ai video generator from text free"
-    intent: "free"
-    source: google-suggest
-  - keyword: "ai video generator free chatgpt"
-    intent: "free"
-    source: google-suggest
-  - keyword: "ai video generator from image free"
     intent: "free"
     source: google-suggest
   - keyword: "hailuo ai video generator free"
@@ -65,16 +62,19 @@ candidates:
   - keyword: "capcut ai video generator free"
     intent: "free"
     source: google-suggest
+  - keyword: "reelshorts for free"
+    intent: "free"
+    source: google-suggest
   - keyword: "ai video without watermark free"
     intent: "free"
     source: google-suggest
   - keyword: "short drama apps free"
     intent: "free"
     source: google-suggest
-  - keyword: "short drama apps that are actually free"
+  - keyword: "short drama apps free download"
     intent: "free"
     source: google-suggest
-  - keyword: "short drama apps free download"
+  - keyword: "short drama apps that are actually free"
     intent: "free"
     source: google-suggest
   - keyword: "short drama app free no ads"
@@ -82,6 +82,6 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Diffusers.js: local image, video and music generation in browser"
-  - "Show HN: Take over your agent's headless Chrome when it gets stuck"
-  - "Show HN: Tracy – draw and talk to brief an AI agent on your Mac"
+  - "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR"
+  - "Show HN: TypeRoof – Open-source parametric typography with variable fonts"
+  - "Show HN: Termpaper, a modern terminal emulator with browser content in the CLI"
