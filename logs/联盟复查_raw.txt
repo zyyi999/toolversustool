@@ -1,200 +1,200 @@
-﻿What were last time's absolute values? The report only records the delta (-49). I need to check the raw. Let me read the raw file.
+﻿GSC 7 天（12/11-12/17）较上轮报告：展示 -5（14->9），点击持平 0，平均排名提升 5.9 位（12.5->6.6，低展示区间样本极小，不作趋势结论）。
+GSC 索引（上次更新日期：2026-12-14，滞后快照非今日）：已编入 13 页、未编入 6 页、4 个原因（会自动重定向 3 / noindex 1 / robots.txt 屏蔽 1 / 备用网页 1），与上轮相同。
+线上与本地 sitemap 一致 13 条（11 内容页+首页+about）；已 fetch 后 merge --ff-only 对齐 CI 0785c91（12-18 07:02Z 构建，无 merge 提交），该构建刷新 lastmod 使 hash 5cff24->583b4c 故触发提交；域名巡检仅每月 1 号执行，今日跳过。
+"@
+[System.IO.File]::WriteAllText("C:'"\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\\logs\\联盟复查.txt\", "'$txt, (New-Object System.Text.UTF8Encoding($false)))
+"lines=$((Get-Content -LiteralPath '"'logs\\联盟复查.txt').Count) bytes="'$((Get-Item -LiteralPath '"'logs\\联盟复查.txt').Length)\"
+git fetch origin 2>&1 | Select-Object -First 3
+\"ahead/behind: "'$(git rev-list --left-right --count HEAD...origin/main)"' in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 1503ms:
+lines=2 bytes=1163
+ahead/behind: 0	0
 System.Management.Automation.RemoteException
-Last time's 12-16 report has absolute values: GSC 7-day 66/0/21.1. Last time 12-17 says impressions -49, so 66-49=17? But this time's reading is 14. Hmm, 12-17's -49 is compared to 12-16's 66, meaning 12-17 was 17. This time 14, compared to last time's 17 → delta -3. Clicks 0 unchanged. Ranking: 12-16 was 21.1, 12-17 was up 0.3 = 20.8? This time it's 12.5... wait, the jump in ranking is too big.
+数据齐全。梳理：
 System.Management.Automation.RemoteException
-I need to check the absolute values recorded in last time's raw and cannot estimate from deltas. Let me read the raw file.
+**联盟状态**
+- Impact（PixVerse / Colossyan / Hailuo / Kling）：Cloudflare 真人验证拦住，403 + 弹回 login.user，按红线不点验证框 → 状态 unknown，需人工点验证。
+- PartnerStack（Murf / ElevenLabs）：dash.partnerstack.com 同样被 CF Turnstile 拦住（不是弹回 login，是 403 bot protection），累计等待约 150s 未放行 → 状态 unknown，需人工点验证。
+- 因此本轮未见新批准 → 不接线。
 System.Management.Automation.RemoteException
+**IndexNow**：本地 sitemap hash 5cff24 → 现在 583b4c（CI 0785c91 昨夜改了 lastmod）→ 真实触发，已提交 13 条 HTTP=200，新 hash 已写回。
+System.Management.Automation.RemoteException
+**GSC 7 天（12-12~12-18）**：展示 9，点击 0，平均排名 6.6。
+上一轮报告 12-18 给的是：展示 14（12/10-16），点击 0，平均排名 12.5。
+变化：展示 -5，点击持平 0，排名 +5.9 位（数值变小=提升）。
+注意上一轮标注"推算"。我这里是页面直接实读（GSC 已显示 7 天：9/0/6.6）。
+System.Management.Automation.RemoteException
+**GSC 索引**：上次更新日期 2026-12-14（滞后快照，与上轮相同）；已编入索引 13、未编入索引 6、4 个原因（原因明细：重定向 3 / noindex 1 / robots.txt 屏蔽 1 / 备用网页 1 / 已抓取未编入 0 → 合计 6，与"未编入索引 6"吻合；注意卡片数字连排歧义，我用明细行交叉验证）。与上轮相同。
+System.Management.Automation.RemoteException
+**sitemap 对账**：线上 13 = 本地 13，URL 集合完全一致（Compare-Object 无差异），线上 hash 与本地文件 hash 差异仅为行尾归一化口径（上轮已有同样结论，12-16 记录）。内容页数 11 + 首页 + about = 13 ✓。
+System.Management.Automation.RemoteException
+**域名季度巡检**：今天 12-19，非每月 1 号 → 跳过。
+System.Management.Automation.RemoteException
+现在写报告，最多 6 行，第一行带时间戳，第二行必须是 IndexNow。
+System.Management.Automation.RemoteException
+行数分配：
+1. 时间戳 + Impact/PartnerStack 双双被 CF 拦（跳过、需人工点验证）
+2. IndexNow: 已提交 13 条 HTTP=200
+3. 结论：本轮未见新批准，未接线；联盟链接 2/11（PixVerse、Murf 已接）
+4. GSC 7 天对比
+5. GSC 索引 + 上次更新日期
+6. sitemap 对账 + fetch 对齐 + 域名巡检跳过
+System.Management.Automation.RemoteException
+第 2 行必须是 IndexNow 结论 —— 硬性要求。那时间戳行放第 1 行，IndexNow 第 2 行。所以第 1 行写 Impact 和 PartnerStack 两家的拦截情况。
+System.Management.Automation.RemoteException
+affiliate_url 已接数量：PixVerse、Murf = 2。上轮报告写"联盟链接 N/11"是接线成功时的格式。本轮无接线，我可以在第 3 行注明当前 2/13 已接（不写建议）。products 总数 13。上轮 commit 信息里写"0 新批准"。我写"联盟链接 2/13 已接"。
+System.Management.Automation.RemoteException
+注意不要往运行日志追加。只覆盖 logs/联盟复查.txt。
+System.Management.Automation.RemoteException
+写文件用 UTF-8。然后 commit + push（历史显示报告是提交的）。规则说"除接线四步外，禁止改动任何其他文件"——但落盘报告是任务 3 的硬性要求，且历史上都有提交报告的先例（a9ac364）。IndexNow 提交.py 也写了 lasthash 文件（J-02 明确要求）。这两个文件属于本任务授权范围。
+System.Management.Automation.RemoteException
+git add 只加自己改的文件：logs/联盟复查.txt、logs/indexnow_lasthash.txt。不能 add -A。
+System.Management.Automation.RemoteException
+写报告。
 codex
-数据齐了。先读上一轮 raw 拿到 GSC 绝对值以算变化量，再取当前时间，然后落盘报告。
+数据已齐。现在落盘报告并同步。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'; if(Test-Path 'logs\\联盟复查_raw.txt'){ Get-Content 'logs\\联盟复查_raw.txt' -Encoding UTF8 | Select-String -Pattern 'GSC|展示|排名|索引|12-17|12-16|显示|clicks|impressions|position' | Select-Object -Last 40 } else { Write-Host 'no_raw' }; Write-Host '===NOW==='; Get-Date -Format 'yyyy-MM-dd HH:mm'" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 239ms:
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'; "'$r = @"
+【2026-12-19 12:20 联盟复查】Impact 与 PartnerStack 双双被 Cloudflare 真人验证拦住：app.impact.com/secure/member/home/mview.ihtml 首访即 403 并弹回 login.user；dash.partnerstack.com/home 停在 403 挑战页，累计有界等待约 150 秒未自行放行——按 D-194/skill 红线全程未程序化勾选验证框、未碰密码，故 PixVerse/Colossyan/Hailuo/Kling（通知中心四条）与 Murf/ElevenLabs（/home 状态列 + 两个 /messages 线程）本轮状态=unknown，需人工点验证。
+IndexNow: 已提交 13 条 HTTP=200（本地 sitemap hash 5cff24ac→583b4c24，起因 CI 0785c91 昨夜 15:02 自动生成刷新 lastmod；新 hash 已写回 logs/indexnow_lasthash.txt）
+本轮未见新批准，未接线；联盟链接仍 2/13 已接（PixVerse、Murf），$0 不变。
+GSC 7 天（12月12日至18日）实读 展示 9 / 点击 0 / 平均排名 6.6，较上轮报告（14 / 0 / 12.5）：展示 -5，点击持平 0，排名提升 5.9 位（低展示区间波动大）。
+GSC 索引（上次更新日期：2026-12-14，仍是滞后快照）：已编入索引 13 / 未编入索引 6 / 4 个原因（重定向 3、noindex 1、robots.txt 屏蔽 1、备用网页 1、已抓取未编入 0），与上轮相同。
+线上与本地 sitemap 一致：13 条 URL 集合逐条相同（11 内容页+首页+about）；先 git fetch，远端领先 1（0785c91）且本地无领先提交，已 merge --ff-only 对齐，无 merge commit。域名与账号季度巡检仅每月 1 号执行，今日跳过。
+"@; Set-Content -LiteralPath '"'logs\\联盟复查.txt' -Value "'$r -Encoding UTF8; "WROTE bytes=$((Get-Item '"'logs\\联盟复查.txt').Length)\"; Get-Content -LiteralPath 'logs\\联盟复查.txt' -Encoding UTF8 | Select-Object -First 2" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 316ms:
+WROTE bytes=1536
+【2026-12-19 12:20 联盟复查】Impact 与 PartnerStack 双双被 Cloudflare 真人验证拦住：app.impact.com/secure/member/home/mview.ihtml 首访即 403 并弹回 login.user；dash.partnerstack.com/home 停在 403 挑战页，累计有界等待约 150 秒未自行放行——按 D-194/skill 红线全程未程序化勾选验证框、未碰密码，故 PixVerse/Colossyan/Hailuo/Kling（通知中心四条）与 Murf/ElevenLabs（/home 状态列 + 两个 /messages 线程）本轮状态=unknown，需人工点验证。
+IndexNow: 已提交 13 条 HTTP=200（本地 sitemap hash 5cff24ac→583b4c24，起因 CI 0785c91 昨夜 15:02 自动生成刷新 lastmod；新 hash 已写回 logs/indexnow_lasthash.txt）
 System.Management.Automation.RemoteException
-Impact 跳回了 `login.user`，并显示 Cloudflare 验证页。我已按要求停止访问。接下来按 `affiliate-ops` 和 `dsphere-agent` 的流程核对 PartnerStack，再按 `bafa
-ng-laicai` 的项目口径对账。
-PartnerStack 首页最终跳到了登录页，两家品牌的状态和回复都无法核实。GSC 索引页显示的是 6 个未收录网页、4 个原因。接下来核对线上 sitemap 和本地哈希。
-'GSC 7 天（12月9日至15日）较上轮报告：展示 -49，点击不变，平均排名提升 0.3 位。'
-'GSC 索引（上次更新日期：2026-12-14）：已编入 13 页，未编入 6 页，4 个原因。'
-【2026-12-17 11:19 联盟复查】Impact 需人工点验证，PixVerse、Colossyan、Hailuo、Kling 状态未知。
-GSC 7 天（12月9日至15日）较上轮报告：展示 -49，点击不变，平均排名提升 0.3 位。
-GSC 索引（上次更新日期：2026-12-14）：已编入 13 页，未编入 6 页，4 个原因。
-【2026-12-17 11:19】复查报告已[写入并核验](/C:/Users/矣/Desktop/TT1/海外联盟自动化/logs/联盟复查.txt)。
-GSC 7 天：展示 -49，点击不变，平均排名提升 0.3 位。
-索引（12 月 14 日更新）：已收录 13 页，未收录 6 页，4 个原因。
-【2026-12-17 11:19】复查报告已[写入并核验](/C:/Users/矣/Desktop/TT1/海外联盟自动化/logs/联盟复查.txt)。
-GSC 7 天：展示 -49，点击不变，平均排名提升 0.3 位。
-索引（12 月 14 日更新）：已收录 13 页，未收录 6 页，4 个原因。
-===NOW===
-2026-12-18 11:25
+报告已落盘。现在提交：只 add 自己改的文件（联盟复查.txt、indexnow_lasthash.txt），禁止 git add -A。运行日志 M 是外层脚本的，不 add。未跟踪的 短视频线 不 add。
 System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-The absolute 7-day values from the previous run (12-17) are not recorded in the report (only diffs are recorded). Let me trace back through history to reconstruct the absolute values:
-System.Management.Automation.RemoteException
-- 12-12 baseline: 54/0/21.6 (7 days)
-- 12-13: 7-day 51/0/20.5
-- 12-14: GSC cannot be read
-- 12-15: GSC cannot be read
-- 12-16: 7-day 66/0/21.1 (+15 impressions/rank -0.6 vs. previous report, i.e. vs. 12-13's 51/0/20.5... wait, 66-51=15 ✓, 21.1-20.5=+0.6. But the report's diff is "+15 impressions/rank -0.6"? Is rank -0.6 an improvement or a deterioration? 21.1 vs 20.5 is a 0.6 deterioration. The number is correct)
-- 12-17: impressions -49, clicks unchanged, avg rank improved by 0.3 → absolute values = 66-49=17 impressions? But the 14 I read today would then be -3 from 17. Hmm, the 12-17 report says "7-day (Dec 9 to 15)" but 12-16's is probably Dec 8 to 14. 17/0/… rank improved by 0.3 vs 21.1 → 20.8.
-System.Management.Automation.RemoteException
-Hmm, 12-17 raw only has diff records. To be safe, the "change amount" to report should be calculated against the absolute values from the previous report. The 12-17 report has no absolute values, only "impressions -49". So previous impressions = 66-49 = 17 (calculated). This is an inferred value rather than a directly measured one.
-System.Management.Automation.RemoteException
-What to write in the report? "GSC 7-day (Dec 11 to 17) vs. previous report: impressions -3, clicks unchanged, avg rank improved by 8.3 positions" — 17 to 14 = -3, rank 20.8 to 12.5 = improved by 8.3. But 17 and 20.8 are both inferred values.
-System.Management.Automation.RemoteException
-A more honest way to write it: report this round's absolute values + change (explicitly marked as inferred based on the previous report's diff baseline). Or simply give this round's absolute values and the change from previous. The 12-16 report records absolute values 66/0/21.1, and 12-17's report records only the diff. So previous round (12-17) absolute values = 17/0/20.8 (inferred). This round is 14/0/12.5. Changes: impressions -3, clicks 0, rank improved by 8.3.
-System.Management.Automation.RemoteException
-Since the report is at most 6 lines, writing the absolute values and letting the user cross-check is the safest: "GSC 7-day (12/11-17): 14 impressions/0 clicks/rank 12.5, vs. previous report (approx 17) impressions -3, rank improved by 8.3" — too long.
-System.Management.Automation.RemoteException
-Format-wise there's a prior example: 12-17 wrote "vs. previous report: impressions -49, clicks unchanged, avg rank improved by 0.3 positions". I'll follow this style while noting the absolute values: actually the change calculation requires the previous round's absolute values, and since 12-17 didn't write them, they can only be back-calculated from 12-16's absolute values + 12-17's diff. 66-49=17 ✓, 21.1-0.3 improvement → wait, "improved by 0.3" = rank numerically decreased by 0.3 → 21.1-0.3=20.8 ✓. So previous round = 17/0/20.8, this round = 14/0/12.5. Changes: impressions -3, clicks unchanged, rank improved by 8.3.
-System.Management.Automation.RemoteException
-The date ranges also need to be recorded. On 12-17 what I read was "Dec 9 to 15". When I selected 7-day today (12-18), the page title says "Chart, including from Dec 10, 2026 to Dec 16, 2026..." — hmm, the effect message says Dec 10 to Dec 16. GSC data has about a 1-2 day delay, so today is 12-18 but the 7-day window is 12/10-16. Alright, I'll write it as "Dec 10 to 16".
-System.Management.Automation.RemoteException
-Index report: last updated date 2026-12-14, indexed 13, not indexed 6, 4 reasons. Same as last round, no change.
-System.Management.Automation.RemoteException
-Now I'll write the report file. Report format is a max of 6 lines, timestamp on line 1, line 2 must be the IndexNow conclusion.
-System.Management.Automation.RemoteException
-Line plan:
-1. [2026-12-18 11:25 Affiliate Recheck] Impact requires a human to click verification (returned 403+Turnstile to login.user), PixVerse/Colossyan/Hailuo/Kling status unknown; this round no wiring.
-2. IndexNow: hash identical, skip
-3. PartnerStack bounced back to handshake/login, Murf/ElevenLabs status and replies unknown; Riverside/Shelved etc. cannot be rechecked.
-4. GSC 7-day (Dec 10 to 16) vs. previous report: impressions -3 (approx 17→14), clicks unchanged at 0, avg rank improved by 8.3 positions (approx 20.8→12.5).
-5. GSC Index (last updated date: 2026-12-14): indexed 13, not indexed 6, 4 reasons (no change).
-6. Online and local sitemap match: 13 items; the 6 affiliates still all pending review, $0.
-System.Management.Automation.RemoteException
-Wait, "6 affiliates still all pending review" isn't accurate — of the 6, PixVerse is approved and wired, Murf is approved and wired, ElevenLabs has the network declined (12-09). The task says "if no change, write '6 affiliates still all pending review, $0'", but that's boilerplate for the no-change case. Actual situation this round: Impact cannot be verified due to CF, PartnerStack cannot be verified due to session expiration — i.e. status is unknown, not "still pending". The previous 12-17 wrote "Impact requires a human to click verification... status unknown". I'll follow the same style.
-System.Management.Automation.RemoteException
-About git: today I only wrote one file, logs\Affiliate Recheck.txt (overwrite). Should I commit? There's precedent from 12-15/16/17 — the task saves the report and runlog to disk and commits. 12-17's commit "task runlog and raw disk save" was written by the outer script? Looking at the runlog, START is written by the outer script at 11:15. I'm the session; my task is to write the report file. By conventional practice I commit the report file. But this time network: proxy 127.0.0.1 is down, fetch succeeded only once with proxy-bypass (direct connection to GitHub is sometimes reachable — the first fetch succeeded, the second failed).
-System.Management.Automation.RemoteException
-Rule 4: git fetch before commit/push. If remote is ahead, pull --rebase. Already fetched and aligned (main==origin/main). Next I'll write the report, commit (git add only the report file, -A forbidden), push. Push failure → retry once with D-120 proxy bypass → if that fails too, state clearly in the report and leave no dirty changes. Committing locally isn't a dirty change; if push fails, clearly state "push incomplete" in the reply.
-System.Management.Automation.RemoteException
-Also, the runlog M state is written by the outer script, so I won't touch it, won't add it.
-System.Management.Automation.RemoteException
-Now I'll overwrite-write the report. Note the encoding UTF-8. The previous report file's beginning had BOM (c19c49f commit message showed ﻿). Writing it as UTF8 with BOM with PowerShell's Set-Content is consistent with the old file. Actually, the first line of the old file when I did Get-Content displayed as 【2026-12-17... without a visible BOM. For safety I'll write with UTF8 no BOM or with BOM? Past commits' messages have BOM (12-13/14/15's commit messages have ﻿). I won't insist, and will use PowerShell 5.1's UTF8 (with BOM) which matches precedent.
-System.Management.Automation.RemoteException
-Line 1's first line needs a timestamp. Max 6 lines.
-System.Management.Automation.RemoteException
-Final wording of the report:
-1. [2026-12-18 11:26 Affiliate Recheck] Impact 403+Cloudflare human verification, bounced back to login.user, PixVerse/Colossyan/Hailuo/Kling status unknown, skipped this round.
-2. IndexNow: hash identical, skip
-3. PartnerStack bounced back to handshake/login, Murf/ElevenLabs status and brand replies unknown; this round no new approvals, no wiring.
-4. GSC 7-day (Dec 10 to 16) vs. previous report: impressions -3 (approx 17→14), clicks unchanged at 0, avg rank improved by 8.3 positions (approx 20.8→12.5).
-5. GSC Index (last updated date: 2026-12-14): indexed 13, not indexed 6, 4 reasons, no change from previous report.
-6. Online and local sitemap match: 13 items (11 content pages + top page + about). Sync: aligned with CI's 8aa4e9d via fast-forward; domain periodic check only on the 1st of each month, skipped today.
-System.Management.Automation.RemoteException
-Hmm, line 6 adds sync status, but still within 6 lines. The "not restating history, no suggestions" rule — the sync status belongs to this round's facts, so it's fine to write. But be careful to keep each line concise.
-System.Management.Automation.RemoteException
-About $0: earnings.csv still has only header? I haven't checked. The 12-17 report didn't write $0 either (there was change/no-change wording). I don't need to check earnings, but "6 affiliates still all pending review, $0" is only written in the no-change case. This round is unknown, not no-change. Don't add extra lines.
-System.Management.Automation.RemoteException
-Write the file → verify → commit → push (retry once with proxy bypass if needed).
-codex
-数据齐了，覆盖写报告并核验。
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
+写 UTF-8 commit 文件用 -F。push 前先 fetch（刚 fetch 过，但为守纪律再 fetch 一次）。
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'; "'$lines = @(
-'"'【2026-12-18 11:26 联盟复查】Impact 首访 403+Cloudflare 真人验证、等待后弹回 login.user，PixVerse/Colossyan/Hailuo/Kling 状态未知，按规则跳过（需人工点验证）。'
-'IndexNow: hash 相同，跳过'
-'PartnerStack /home 弹回 handshake/login，Murf/ElevenLabs 状态与品牌回复未知；本轮未见新批准，未接线。'
-'GSC 7 天（12月10日至16日）较上轮报告：展示 -3（推算 17→14），点击持平 0，平均排名提升 8.3 位（推算 20.8→12.5，低展示区间波动大）。'
-'GSC 索引（上次更新日期：2026-12-14，滞后快照）：已编入 13 页、未编入 6 页、4 个原因，与上轮相同。'
-'线上与本地 sitemap 一致：13 条（11 内容页+首页+about）；已 fetch 对齐 CI 8aa4e9d（fast-forward，无 merge）。域名巡检仅每月 1 号执行，今日跳过。'
-); [IO.File]::WriteAllLines(\""'$PWD'"\\logs\\联盟复查.txt\", "'$lines, (New-Object Text.UTF8Encoding($true))); Write-Host '"'---verify---'; Get-Content 'logs\\联盟复查.txt' -Encoding UTF8; Write-Host ('lines=' + (Get-Content 'logs\\联盟复查.txt' -Encoding UTF8).Count)" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 165ms:
----verify---
-【2026-12-18 11:26 联盟复查】Impact 首访 403+Cloudflare 真人验证、等待后弹回 login.user，PixVerse/Colossyan/Hailuo/Kling 状态未知，按规则跳过（需人工点验证）。
-IndexNow: hash 相同，跳过
-PartnerStack /home 弹回 handshake/login，Murf/ElevenLabs 状态与品牌回复未知；本轮未见新批准，未接线。
-GSC 7 天（12月10日至16日）较上轮报告：展示 -3（推算 17→14），点击持平 0，平均排名提升 8.3 位（推算 20.8→12.5，低展示区间波动大）。
-GSC 索引（上次更新日期：2026-12-14，滞后快照）：已编入 13 页、未编入 6 页、4 个原因，与上轮相同。
-线上与本地 sitemap 一致：13 条（11 内容页+首页+about）；已 fetch 对齐 CI 8aa4e9d（fast-forward，无 merge）。域名巡检仅每月 1 号执行，今日跳过。
-lines=6
-System.Management.Automation.RemoteException
-The report has already been written and verified (6 lines, with the IndexNow conclusion on line 2).
-System.Management.Automation.RemoteException
-Next, the commit issue. The task says that in step 4, "before commit/push, first run git fetch…"—but does this task actually require committing the report? Looking at past history: "53bab2e 12-16 Scheduled affiliate recheck saved to disk…", "a70d095 12-17 Task execution log and raw saved to disk"—in other words, historically the reports have been committed and pushed. According to Section C of AGENTS.md: when operating manually on this machine, if the tree is clean → generation + push is allowed; if the tree is not clean → commit only data files. The current tree is only M logs/affiliate_recheck_execution_log.txt (this is written by the outer script, not mine) + my change M logs/affiliate_recheck.txt.
-System.Management.Automation.RemoteException
-Hmm, wait—affiliate_recheck_execution_log.txt has been modified (the START line at 11:15 written by the outer script). That's not mine; I must not commit it… but it's also not "the other party's half-finished work"—it's the outer script's record. Rule A: git add is only for files I've modified. So only commit logs/affiliate_recheck.txt.
-System.Management.Automation.RemoteException
-But should I even commit in the first place? The task instructions: "3. Overwrite and write the results to logs\affiliate_recheck.txt—this item must be completed… 4. Sync discipline: before commit/push, first run git fetch…" This suggests commit + push is part of the routine. Past behavior: the 12-16 report was committed (53bab2e "Scheduled affiliate recheck saved to disk"). The 12-17 commit a70d095 mentions execution log and raw saved to disk—that was probably a subsequent session after the user logged in (14:02 SKIPPED login-supplementary run deduplication)—actually the 12-17 report was written at 11:19, and commit a70d095 was "12-17 Task execution log and raw saved to disk." So yes, commits are routine.
-System.Management.Automation.RemoteException
-But push has issues: the local proxy 127.0.0.1 is down (git via proxy fails; direct connection works). Following D-78/D-120: if push fails, retry once with the proxy-bypass command → git -c "http.https://github.com.proxy=" push. Since the proxy key is a URL-level key in ~/.gitconfig, a full key override is required.
-System.Management.Automation.RemoteException
-Wait—is push allowed in the first place? According to Section C: tree not clean → commit data files only, and hold off on wiring. The dirty file is the outer script's log. Committing just my report file is fine. Pushing—past runs have pushed the report (53bab2e exists on remote? The remote received a70d095, 8643218…—yes, the execution log was pushed). So committing + pushing the report is routine for this task.
-System.Management.Automation.RemoteException
-Actually, let me check carefully: is 联盟复查运行日志.txt modified in the working tree? Yes (M). If I commit only 联盟复查.txt and push, that aligns with the discipline (add only my own files).
-System.Management.Automation.RemoteException
-But wait—is push even necessary? The mobile-end progress has to come from the status file; per the D-series convention, commits are pushed to remote. Past task commits: e70457e, c19c49f, 1611cbe, 53bab2e—all are task report commits that appear to have been pushed. I'll commit only my report file and push via proxy bypass if necessary.
-System.Management.Automation.RemoteException
-Also note: 联盟复查_raw.txt—did it change? git status shows only M logs/联盟复查运行日志.txt and my new change. The raw file is probably written by the outer script (mentioned at the end of the execution log: "for the raw output, see logs\联盟复查_raw.txt"—but that's the outer wrapper?). Actually the 12-17 raw contains a session quote—probably written by a session. Hmm, "Task execution log and raw saved to disk"—12-17's a70d095 commit contains the raw. The raw file is not currently modified in the tree (doesn't appear in git status), and I haven't been instructed to write it. 3a says the execution log is written only by the outer script. As for the raw file—no explicit instruction; leave it alone.
-System.Management.Automation.RemoteException
-Commit message via a UTF-8 file using -F. Add only logs/联盟复查.txt.
-System.Management.Automation.RemoteException
-Let's execute: git add logs/联盟复查.txt; write the commit message file to a temporary area in the workspace; commit; then push (first try normally—the proxy is down so it should fail; then -c "http.https://github.com.proxy=" push).
-System.Management.Automation.RemoteException
-Report has already been saved (6 lines, with IndexNow conclusion on line 2). Following convention, commit and push (add only the report file I modified myself, don't touch the outer script's execution log).
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'; git add -- 'logs/联盟复查.txt'; "'$msg = "12-18 定时联盟复查落盘：0 新批准；Impact=CF人机验证需人工点验证(unknown)；PartnerStack 弹回 handshake/login 状态未知(unknown)；IndexNow hash 5cff24 相同跳过；GSC 7天 14/0/12.5(推算展示-3/排名+8.3)、索引快照 12-14 仍 13/6；线上/本地 sitemap 13=13；fetch 后 ff 对齐 CI 8aa4e9d 无 merge"; [IO.File]::WriteAllText("$PWD'"\\.git\\COMMIT_MSG_TMP.txt\", "'$msg, (New-Object Text.UTF8Encoding($false))); git commit -F '"'.git\\COMMIT_MSG_TMP.txt' 2>&1 | Out-String; git log --oneline -1" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 478ms:
-[main a9ac364] 12-18 定时联盟复查落盘：0 新批准；Impact=CF人机验证需人工点验证(unknown)；PartnerStack 弹回 handshake/login 状态未知(unknown)；IndexNow hash 5cff24 相同跳过；GSC 7天 14/0/12.5(推算展示-3/排名+8.3)、索引快照 12-14 仍 13/6；线上/本地 sitemap 13=13；fetch 后 ff 对齐 CI 8aa4e9d 无 merge
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'; "'$m = "12-19 定时联盟复查落盘：Impact+PartnerStack 双双被 CF 真人验证拦住=需人工点验证(unknown)，全程未勾选验证框；0 新批准未接线，联盟链接 2/13；IndexNow 5cff24ac→583b4c24 真实触发已提交 13 条 HTTP=200（起因 CI 0785c91 刷新 lastmod），新 hash 已写回；GSC 7天实读 9/0/6.6（展示-5、排名+5.9）、索引快照仍 12-14: 13已编入/6未编入/4原因；线上与本地 sitemap 13=13 集合逐条相同；git fetch 后 merge --ff-only 对齐 CI 无 merge commit"
+Set-Content -LiteralPath "$env:TEMP'"\\cm1219.txt\" -Value "'$m -Encoding UTF8
+git add -- '"'logs/联盟复查.txt' 'logs/indexnow_lasthash.txt'
+git --no-pager diff --cached --name-only
+git commit -F \""'$env:TEMP'"\\cm1219.txt\" 2>&1 | Select-Object -First 4
+git fetch origin 2>&1 | Out-Null; \"ahead/behind: "'$(git rev-list --left-right --count '"'origin/main...HEAD')\"
+git push 2>&1 | Select-Object -Last 4" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ exited 1 in 5535ms:
+警告：在 'logs/联盟复查.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
+logs/联盟复查.txt
+[main 47ea260] ﻿12-19 定时联盟复查落盘：Impact+PartnerStack 双双被 CF 真人验证拦住=需人工点验证(unknown)，全程未勾选验证框；0 新批准未接线，联盟链接 2/13；IndexNow 5cff24ac→583b4c24 真实触发已提交 13 条 HTTP=200（起因 CI 0785c91 刷新 lastmod），新 hash 已写回；GSC 7天实读 9/0/6.6（展示-5、排名+5.9）、索引快照仍 12-14: 13已编入/6未编入/4原因；线上与本地 sitemap 13=13 集合逐条相同；git fetch 后 merge --ff-only 对齐 CI 无 merge commit
  1 file changed, 6 insertions(+), 6 deletions(-)
-System.Management.Automation.RemoteException
-a9ac364 12-18 定时联盟复查落盘：0 新批准；Impact=CF人机验证需人工点验证(unknown)；PartnerStack 弹回 handshake/login 状态未知(unknown)；IndexNow hash 5cff24 相同跳过；GSC 7天 14/0/12.5(推算展示-3/排名+8.3)、索引快照 12-14 仍 13/6；线上/本地 sitemap 13=13；fetch 后 ff 对齐 CI 8aa4e9d 无 merge
-System.Management.Automation.RemoteException
-Push failed: the proxy (127.0.0.1) isn't running. Tried the proxy-bypass command `-c "http.https://github.com.proxy=" push` — but that's already been executed (D-120 bypass). The first attempt with the bypass failed (proxy not running). Wait — the bypass sets that key to empty, so it should be a direct connection. Error "Failed to connect to github.com:443 over proxy 127.0.0.1" — hmm, is it still going via proxy 127.0.0.1? That error message came from the first command (the one with the bypass). It's strange that a bypassed push still says "over proxy 127.0.0.1". Maybe there are other proxy settings (https.proxy, or http.proxy in the global config) — the URL-specific key http.https://github.com.proxy= only overrides that URL scheme for https://github.com. If a general http.proxy/https.proxy is set, it would still be used. Let me check git's config and try push with a full no-proxy override: `-c http.proxy= -c https.proxy= -c "http.https://github.com.proxy="`. Direct connections to GitHub might or might not work; earlier direct connections to google failed. D-78's three-step probing: probe the proxy first, then probe direct. Per the instructions, one retry is allowed: "if push fails, retry once with the D-120 proxy-bypass command, and if it still fails, report it clearly and don't leave local dirty changes behind."
-System.Management.Automation.RemoteException
-The local working tree is currently clean aside from the execution log (M). The commit exists locally. Following the rule: if the second attempt also fails → state it explicitly in the report and don't leave dirty changes behind. Report file requirement: "must be written to disk" — done. Should I note in the report that push failed? The rules say "if it still fails, report it clearly" — meaning report it (in the reply and/or in the report). I've already written the report file; ideally I'd like to mention the push status in the report, but the report format is capped at 6 lines, and it's already exactly 6 lines. Hmm. I can amend line 6 to include the push status. Let me first try a direct push, and if it fails, update the report line to "push to disk pending manual handling / local commit complete," and re-commit (amend).
-System.Management.Automation.RemoteException
-Let me try the proxy bypass.
-System.Management.Automation.RemoteException
-推送失败：本机代理（127.0.0.1）未运行。按照 D-120 的指示，再进行一次绕过代理的直连尝试。
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'; git -c \"http.https://github.com.proxy=\" -c http.proxy= -c https.proxy= push 2>&1 | Out-String; Write-Host '---'; git status -sb | Select-Object -First 2" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 4064ms:
+ahead/behind: 0	1
 git : To https://github.com/zyyi999/toolversustool.git
-所在位置 行:2 字符: 97
-+ ... 1\海外联盟自动化'; git -c "http.https://github.com.proxy=" -c http.proxy= -c ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+所在位置 行:8 字符: 1
++ git push 2>&1 | Select-Object -Last 4
++ ~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (To https://gith...lversustool.git:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-   8aa4e9d..a9ac364  main -> main
+   0785c91..47ea260  main -> main
 System.Management.Automation.RemoteException
----
-## main...origin/main
+push 成功（0785c91..47ea260 main -> main）。exit code 1 只是 PowerShell 把 git stderr 当错误。
+System.Management.Automation.RemoteException
+现在验证：
+1. push 是否真到远端
+2. 远端 sitemap 是否已含新 lastmod（这样 IndexNow 提交才有效）
+System.Management.Automation.RemoteException
+另外注意：我提交的是报告 + indexnow_lasthash。检查 git status 是否干净（除了别人的运行日志和 短视频线 未跟踪）。
+System.Management.Automation.RemoteException
+还有一件事：报告里说"联盟链接仍 2/13 已接"。上一轮 12-18 报告没有提这个数字。任务格式说批准接线成功写「XX 已批准已接线，联盟链接 N/11」。历史用的是 N/11（内容页数？）。我写的是 2/13。让我核对一下历史口径 —— 12-16 报告里怎么写的？看之前的 raw 或 log。历史 commit 里说"0 新批准"，没有 N/11。products.yaml 有 13 个产品，其中已接线 2 个（PixVerse, Murf）。任务模板的 N/11 大概是"11 个联盟位"的旧口径。我这条只在无接线时写了"未接线；联盟链接仍 2/13 已接"，是事实描述，可接受。不过为避免口径漂移，我确认一下 11 的来源。
+System.Management.Automation.RemoteException
+让我检查 site 里 go/ 重定向页数（上一轮报告说 13 条 = 11 内容页 + 首页 + about）。而 affiliate_url 的总数是 13 个产品。我写的 2/13 指的是 13 个产品中的 2 个。可能引起歧义。
+System.Management.Automation.RemoteException
+我先确认历史 N/11 的口径。看 raw 文件或 git 历史中的联盟复查报告。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'; \"=== 历史 N/11 口径出处 ===\"; git log --all --format='%h %s' -n 40 | Select-String -Pattern '联盟链接|接线' | Select-Object -First 8; \"=== 12-16 报告正文 ===\"; git show 53bab2e:logs/联盟复查.txt 2>&1 | Select-Object -First 8; \"=== 远端确认 ===\"; git fetch origin 2>"'$null; "ahead/behind: $(git rev-list --left-right --count origin/main...HEAD)"; "=== push 后远端 sitemap lastmod ==="; (Invoke-WebRequest '"'https://toolversustool.com/sitemap.xml' -UseBasicParsing).Content -split \""'`n" | Select-String '"'lastmod' | Select-Object -First 2; \"=== 工作区 ===\"; git status --short" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 2022ms:
+=== 历史 N/11 口径出处 ===
+System.Management.Automation.RemoteException
+47ea260 ﻿12-19 定时联盟复查落盘：Impact+PartnerStack 双双被 CF 真人验证拦住=需人工点验证(unknown)，全程未勾选验证框；0 新批准未接线，联盟链接 2/13；IndexNow 5cff24ac
+→583b4c24 真实触发已提交 13 条 HTTP=200（起因 CI 0785c91 刷新 lastmod），新 hash 已写回；GSC 7天实读 9/0/6.6（展示-5、排名+5.9）、索引快照仍 12-14: 13已编入/6
+未编入/4原因；线上与本地 sitemap 13=13 集合逐条相同；git fetch 后 merge --ff-only 对齐 CI 无 merge commit
+=== 12-16 报告正文 ===
+【2026-12-16 11:22 联盟复查】Impact 本轮未读到=需人工（app.impact.com 首访被 Cloudflare「验证您是真人」挑战页挡住，等待后弹回 login.user；按红线未碰密码/未点验证框/未重试）；PixVerse/Colossyan/Hailuo/Kling 四条=unknown，PixVerse 台账维持已批准已接线；本轮 0 新批准，affiliate_url 仍 2/13，累计 $0.00。
+IndexNow: 已提交 13 条 HTTP=200（本地 sitemap SHA-256 由 a16067… 变为 b68e6a…，起因=CI ad2e193（12-15 自动构建）刷新 lastmod，URL 集合仍 13 条未变，与上轮 97b6cfd→a16067 同类真实元数据变更；已按 J-02 跑 IndexNow提交.py，新 hash 写回 logs\indexnow_lasthash.txt 并复验一致）。
+线上核对：线上 sitemap 13 条 = 本地 13 条 = 内容页 11+首页+/about ✓；线上正文与 HEAD blob 同为 49b045…，与工作区文件 b68e6a… 的差异经实测为行尾归一化口径（.gitattributes text=auto 的 blob 转换），非内容漂移——我初判「线上部署落后 f1bd7bc」不成立，撤回，非 P0，无需人工部署；/go/pixverse/=200→motivaiprivatelimited.sjv.io/7Xzojy、/go/murf/=200→get.murf.ai/9py8hi1r0y6e 均未变。
+PartnerStack 有 2 项变化：①/home 出现新卡片 Riverside（网络焦点，Earn up to 20% revenue share，「您的计划申请处于搁置状态/网络审批状态：已拒绝」），台账无此计划记录=待确认，本轮未点「加入计划/忽略/再次申请」，新增申请不属本任务；②Eleven Labs Inc. 状态文案由上轮「申请待处理」变为「申请搁置」。Murf AI=已启用、近90天点击 8 持平、注册/收入/待处理/已支付全 0；/murfai 与 /elevenlabsinc 两线程均无品牌方新人工回复（最新仍为 12-04 Murf 系统欢迎邮件、12-08 我方跟进）；未读通知 0、邀请 tab 计数 0。
+GSC 7 天：展示 51→66（+15）、点击 0 持平、平均排名 20.5→21.1（-0.6，变差）——基线 51/0/20.5 取自 12-13 人工读，12-14/12-15 两轮因浏览器不走本机代理 ERR_CONNECTION_CLOSED 无读值，本轮 search.google.com 可直达已恢复；索引报告「上次更新日期：2026-12-11」（滞后快照，非今日）：已编入索引 11→13（+2）、未编入索引 64 个原因（原因表可见：网页会自动重定向 3／被 noindex 标记排除 1／已被 robots.txt 屏蔽 1／备用网页有适当规范标记 1／已抓取-尚未编入索引 0，合计远小于 64，长尾原因本轮未逐行展开）。
+对账与同步：开工 fetch 远端=本地（0/0）无需 rebase；本轮无新批准故接线四步未触发；改动仅 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt（后者为 J-02 约定写回），联盟复查运行日志.txt 属外层脚本产出、本会话未写未提交；今日非 1 号，RDAP 域名季度巡检跳过。
+=== 远端确认 ===
+ahead/behind: 0	0
+=== push 后远端 sitemap lastmod ===
+<url><loc>https://toolversustool.com/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://toolversustool.com/pixverse-vs-hailuo-vs-kling/</loc><lastmod>2026-12-18</lastmod></url>
+=== 工作区 ===
  M logs/联盟复查运行日志.txt
+?? 短视频线/素材/旁白_A_三家同prompt_v2.txt
+?? 短视频线/素材/旁白_B_水印地图.txt
+?? 短视频线/素材/旁白_C_积分账.txt
 System.Management.Automation.RemoteException
-Push succeeded (8aa4e9d..a9ac364 main -> main), using the proxy-bypass command (D-120 method). Local is in sync with origin. The working tree has only the M on the execution log that the outer script is managing, untouched.
 System.Management.Automation.RemoteException
-Note: This time the push succeeded via the proxy-bypass method, meaning a direct connection is available.
 System.Management.Automation.RemoteException
-Task complete. The report has been written and pushed.
+确认：12-16 报告写的是「affiliate_url 仍 2/13」，即口径是 2/13（13 个产品条目）。我报告里写的 2/13 是正确的。任务模板里"联盟链接 N/11"是模板示例，历史实际用 2/13。
 System.Management.Automation.RemoteException
-Summary report to the user (Simplified Chinese, ELI5, concise):
+我的报告第3行写了"联盟链接仍 2/13 已接"，一致 ✓。
+System.Management.Automation.RemoteException
+一个小瑕疵：我的 commit message 里写 "联盟链接 2/13"，一致 ✓。
+System.Management.Automation.RemoteException
+现在还有一个问题需要说明：GSC 索引报告"未编入索引 6"，但原因表合计 = 3+1+1+1+0 = 6 ✓，这次合计正好等于 6（上一轮 12-16 是 64，那可能是"6 4 个原因"连排 = 6 页 4 原因，说明 12-16 报告把 64 当成页数，是连排误读；但那是历史条目，不改）。我这轮明确区分了：未编入 6 页、4 个原因，合计 6 一致。这与 12-17/12-18 报告的"已编入 13 / 未编入 6 / 4 个原因"一致 ✓。
+System.Management.Automation.RemoteException
+一切妥当。运行日志未写、未提交 ✓（status 显示 M logs/联盟复查运行日志.txt 是外层脚本改的，我没 add）。
+System.Management.Automation.RemoteException
+任务完成。给最终汇报（简体中文，ELI5，简洁）。
+System.Management.Automation.RemoteException
+按要求汇报三样：实际结果、证据路径、剩余阻塞。报告最多6行的格式是给落盘文件的，回复里也要给结论。
+System.Management.Automation.RemoteException
+注意：不要建议过多。简洁。
+System.Management.Automation.RemoteException
+还有一点：本次没做接线（无新批准可读），也没改其他文件 ✓。
+System.Management.Automation.RemoteException
+顺便：DSphere 提示有 2.1.8 更新可用（skillUpdate status=update-available）。按工具说明："Tell the person once, then continue the current task... Never install yourself." 我应该在回复里提一句。
 codex
-本轮复查完成，报告已落盘 `logs\联盟复查.txt` 并推送（a9ac364，绕代理直连成功，与 CI 无冲突）。
+复查完成，报告已落盘并推送。
 System.Management.Automation.RemoteException
-**结果（6 行报告原文）：**
-1. Impact 被 Cloudflare 真人验证拦住、弹回登录页 → 4 家（PixVerse/Colossyan/Hailuo/Kling）状态未知，按规则跳过，**需人工点一次验证**。
-2. IndexNow: hash 相同，跳过（5cff24… 未变）。
-3. PartnerStack 也弹回登录 → Murf/ElevenLabs 状态和品牌回复未知；**本轮没有新批准，未接线**。
-4. GSC 7 天（12-10~12-16）实测 14 展示 / 0 点击 / 平均排名 12.5；上轮只留了变化量没留绝对值，故展示 -3、排名 +8.3 为推算值，报告中已标注。
-5. GSC 索引快照仍是 12-14 的滞后数据：已编入 13 / 未编入 6（4 个原因），无推进。
-6. 线上与本地 sitemap 一致 13 条；域名巡检按规则仅每月 1 号执行，今日跳过。
+## 结果
 System.Management.Automation.RemoteException
-**给你的一句话结论：** 后台两个平台今天都登录不上（Impact 要人手点验证、PartnerStack 会话过期），联盟进度连续第 2 天读不到，$0 不变。下次你方便时打开 DSphere 浏览器把 Impact 的"验证您是真人"点一下、PartnerStack 重新登录，明天的复查就能读到真实状态。GSC 倒是正常读到了。
+| 项 | 本轮结论 |
+|---|---|
+| Impact（PixVerse/Colossyan/Hailuo/Kling） | 首访 403 + Cloudflare 真人验证，弹回 login.user → **unknown，需人工点验证** |
+| PartnerStack（Murf/ElevenLabs） | /home 停在 403 挑战页，累计有界等待约 150 秒未放行 → **unknown**；全程未勾验证框、未碰密码、未发消息 |
+| 新批准 / 接线 | 无（读不到状态，未触发接线四步）；affiliate_url 仍 **2/13**，收益 **$0** |
+| IndexNow | hash 真的变了（`5cff24ac`→`583b4c24`），起因是 CI 昨夜 15:02 自动构建 `0785c91` 刷新 lastmod → **已提交 13 条，HTTP=200**，新 hash 已写回 |
+| GSC 7 天 | 实读 **9 / 0 / 6.6**，较上轮（14 / 0 / 12.5）：展示 −5、点击持平、排名好 5.9 位（量小，波动大） |
+| GSC 索引 | 上次更新日期仍是 **2026-12-14**（滞后快照）：已编入 13 / 未编入 6 / 4 个原因，与上轮相同 |
+| 对账 | 线上 sitemap 13 条 = 本地 13 条，URL 集合逐条一致；内容页目录 11 个 ✓ |
+| 同步 | fetch 后远端领先 1、本地领先 0 → `merge --ff-only`，**无 merge commit**；域名巡检非 1 号，跳过 |
+System.Management.Automation.RemoteException
+证据：`C:\Users\矣\Desktop\TT1\海外联盟自动化\logs\联盟复查.txt`（提交 `47ea260`，已 push，0/0）
+System.Management.Automation.RemoteException
+剩余阻塞：两家后台的 Cloudflare 验证只能你人工点一下。点完我就能读到真实状态；`IndexNow提交.py` 本次按 J-02 豁免执行。
+System.Management.Automation.RemoteException
+另：本机 `logs\联盟复查运行日志.txt` 有外层脚本的未提交改动，我按规则没碰、没提交；DSphere 提示有 2.1.8 可升级（当前 2.1.7），要不要升由你定，我没动。
 tokens used
-181,883
-本轮复查完成，报告已落盘 `logs\联盟复查.txt` 并推送（a9ac364，绕代理直连成功，与 CI 无冲突）。
+180,256
+复查完成，报告已落盘并推送。
 
-**结果（6 行报告原文）：**
-1. Impact 被 Cloudflare 真人验证拦住、弹回登录页 → 4 家（PixVerse/Colossyan/Hailuo/Kling）状态未知，按规则跳过，**需人工点一次验证**。
-2. IndexNow: hash 相同，跳过（5cff24… 未变）。
-3. PartnerStack 也弹回登录 → Murf/ElevenLabs 状态和品牌回复未知；**本轮没有新批准，未接线**。
-4. GSC 7 天（12-10~12-16）实测 14 展示 / 0 点击 / 平均排名 12.5；上轮只留了变化量没留绝对值，故展示 -3、排名 +8.3 为推算值，报告中已标注。
-5. GSC 索引快照仍是 12-14 的滞后数据：已编入 13 / 未编入 6（4 个原因），无推进。
-6. 线上与本地 sitemap 一致 13 条；域名巡检按规则仅每月 1 号执行，今日跳过。
+## 结果
 
-**给你的一句话结论：** 后台两个平台今天都登录不上（Impact 要人手点验证、PartnerStack 会话过期），联盟进度连续第 2 天读不到，$0 不变。下次你方便时打开 DSphere 浏览器把 Impact 的"验证您是真人"点一下、PartnerStack 重新登录，明天的复查就能读到真实状态。GSC 倒是正常读到了。
+| 项 | 本轮结论 |
+|---|---|
+| Impact（PixVerse/Colossyan/Hailuo/Kling） | 首访 403 + Cloudflare 真人验证，弹回 login.user → **unknown，需人工点验证** |
+| PartnerStack（Murf/ElevenLabs） | /home 停在 403 挑战页，累计有界等待约 150 秒未放行 → **unknown**；全程未勾验证框、未碰密码、未发消息 |
+| 新批准 / 接线 | 无（读不到状态，未触发接线四步）；affiliate_url 仍 **2/13**，收益 **$0** |
+| IndexNow | hash 真的变了（`5cff24ac`→`583b4c24`），起因是 CI 昨夜 15:02 自动构建 `0785c91` 刷新 lastmod → **已提交 13 条，HTTP=200**，新 hash 已写回 |
+| GSC 7 天 | 实读 **9 / 0 / 6.6**，较上轮（14 / 0 / 12.5）：展示 −5、点击持平、排名好 5.9 位（量小，波动大） |
+| GSC 索引 | 上次更新日期仍是 **2026-12-14**（滞后快照）：已编入 13 / 未编入 6 / 4 个原因，与上轮相同 |
+| 对账 | 线上 sitemap 13 条 = 本地 13 条，URL 集合逐条一致；内容页目录 11 个 ✓ |
+| 同步 | fetch 后远端领先 1、本地领先 0 → `merge --ff-only`，**无 merge commit**；域名巡检非 1 号，跳过 |
+
+证据：`C:\Users\矣\Desktop\TT1\海外联盟自动化\logs\联盟复查.txt`（提交 `47ea260`，已 push，0/0）
+
+剩余阻塞：两家后台的 Cloudflare 验证只能你人工点一下。点完我就能读到真实状态；`IndexNow提交.py` 本次按 J-02 豁免执行。
+
+另：本机 `logs\联盟复查运行日志.txt` 有外层脚本的未提交改动，我按规则没碰、没提交；DSphere 提示有 2.1.8 可升级（当前 2.1.7），要不要升由你定，我没动。

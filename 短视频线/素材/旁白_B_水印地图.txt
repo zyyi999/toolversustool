@@ -1,0 +1,7 @@
+Every free AI video export we made carries a logo. Here is exactly where, checked frame by frame on 2026-12-01.
+Top is Hailuo: a MINIMAX Hailuo AI mark, bottom right, for the whole clip.
+Middle is PixVerse: a PixVerse.ai badge, top right, every frame.
+Bottom is Kling: a KlingAI 4.0 logo, also bottom right.
+Editing later adds no new mark: we cut a PixVerse export on CapCut's free plan and exported at 1080p, no CapCut logo, no promo tail, checked on the last frame. But the generator's own badge stays baked in.
+The cheapest clean route we found for PixVerse is its Standard plan: ten dollars a month, or eight billed yearly, read from the subscription page on 2026-12-12.
+The full watermark map, with the date each was checked, is on the site.
