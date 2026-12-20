@@ -117,6 +117,7 @@ def main():
     ap.add_argument("--voice", default="en-US-AriaNeural")
     ap.add_argument("--affiliate", action="store_true",
                     help="仅当 config.yaml 的 affiliate_tags 里这两个产品真有 tag 时才加；默认不声明联盟关系")
+    ap.add_argument("--bgm", default="", help="可选：免版税 BGM 文件路径，低音量垫在旁白下；原声仍然一律丢弃")
     ap.add_argument("--proxy", default="direct",
                     help="direct=直连(实测 speech.platform.bing.com 可达); 或填 http://127.0.0.1:7897")
     args = ap.parse_args()
@@ -196,8 +197,18 @@ def main():
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     for src, _ in clips:
         cmd += ["-stream_loop", "-1", "-i", src]
-    cmd += ["-stream_loop", "-1", "-i", str(narr),
-            "-filter_complex", fc, "-map", "[vt]", "-map", "%d:a" % n,
+    cmd += ["-stream_loop", "-1", "-i", str(narr)]
+    audio_map = "%d:a" % n
+    if args.bgm:
+        bgm_path = Path(args.bgm).resolve()
+        if not bgm_path.exists():
+            sys.exit("BGM 文件不存在: %s" % bgm_path)
+        cmd += ["-stream_loop", "-1", "-i", str(bgm_path)]
+        fc += (";[%d:a]volume=0.18,atrim=0:%.2f,afade=t=in:st=0:d=1.5,afade=t=out:st=%.2f:d=1.0[bg];"
+               "[%d:a]anull[na];[na][bg]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
+               % (n + 1, total, max(total - 1.0, 0.0), n))
+        audio_map = "[aout]"
+    cmd += ["-filter_complex", fc, "-map", "[vt]", "-map", audio_map,
             "-t", "%.2f" % total, "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", "-ac", "2", str(main_mp4)]
     # 原声一律丢弃: 素材常带版权 BGM, 未确认授权前不混入(合规红线 3)
