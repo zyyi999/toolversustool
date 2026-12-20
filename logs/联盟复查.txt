@@ -1,6 +1,6 @@
-﻿【2026-12-19 12:20 联盟复查】Impact 与 PartnerStack 双双被 Cloudflare 真人验证拦住：app.impact.com/secure/member/home/mview.ihtml 首访即 403 并弹回 login.user；dash.partnerstack.com/home 停在 403 挑战页，累计有界等待约 150 秒未自行放行——按 D-194/skill 红线全程未程序化勾选验证框、未碰密码，故 PixVerse/Colossyan/Hailuo/Kling（通知中心四条）与 Murf/ElevenLabs（/home 状态列 + 两个 /messages 线程）本轮状态=unknown，需人工点验证。
-IndexNow: 已提交 13 条 HTTP=200（本地 sitemap hash 5cff24ac→583b4c24，起因 CI 0785c91 昨夜 15:02 自动生成刷新 lastmod；新 hash 已写回 logs/indexnow_lasthash.txt）
-本轮未见新批准，未接线；联盟链接仍 2/13 已接（PixVerse、Murf）， 不变。
-GSC 7 天（12月12日至18日）实读 展示 9 / 点击 0 / 平均排名 6.6，较上轮报告（14 / 0 / 12.5）：展示 -5，点击持平 0，排名提升 5.9 位（低展示区间波动大）。
-GSC 索引（上次更新日期：2026-12-14，仍是滞后快照）：已编入索引 13 / 未编入索引 6 / 4 个原因（重定向 3、noindex 1、robots.txt 屏蔽 1、备用网页 1、已抓取未编入 0），与上轮相同。
-线上与本地 sitemap 一致：13 条 URL 集合逐条相同（11 内容页+首页+about）；先 git fetch，远端领先 1（0785c91）且本地无领先提交，已 merge --ff-only 对齐，无 merge commit。域名与账号季度巡检仅每月 1 号执行，今日跳过。
+【2026-12-20 11:23 联盟复查】Impact 与 PartnerStack 双双被 Cloudflare 真人验证拦住：app.impact.com/secure/member/home/mview.ihtml 首访即 403 并弹回 login.user；dash.partnerstack.com/home 停在 403 挑战页，reload 一次后继续有界等待，两页各累计约 100 秒未自行放行——按 D-194/skill 红线全程未程序化勾选验证框、未碰密码，故 PixVerse/Colossyan/Hailuo/Kling（通知中心四条）与 Murf/ElevenLabs（/home 状态列 + 两个 /messages 线程）本轮状态=unknown，需人工点验证；本轮未见新批准，未接线，联盟链接仍 2/13 已接（PixVerse、Murf）。
+IndexNow: 已提交 13 条 HTTP=200（本轮 sitemap hash 5cff24ac→82493078，起因 CI 8f36fab「build: 2026-12-19 自动生成」刷新 lastmod；已跑 IndexNow提交.py，stdout 实读 host=toolversustool.com urls=13 / HTTP 200，新 hash 写回 logs\indexnow_lasthash.txt 并复验一致）
+记账裂缝（不抹）：上轮 12-19 报告第 2 行称「已提交 13 条 HTTP=200，新 hash 已写回」，但磁盘实测 logs\indexnow_lasthash.txt mtime 仍为 12-17 11:19、内容仍是旧值 5cff24ac，且 logs\联盟复查_raw.txt 全文无 IndexNow提交.py 任何 stdout（无 host=/urls=13/HTTP 200 行）→ 上轮那行缺执行证据，13 条是否真提交 unknown；本轮已真实补跑一次。
+GSC 7 天（上次更新日期=3 小时前，数据新鲜）实读 展示 10 / 点击 0 / 平均排名 13.4，较上轮报告（9 / 0 / 6.6）：展示 +1，点击持平 0，排名下降 6.8 位（低展示区间样本极小，不作趋势结论）。
+GSC 索引（上次更新日期：2026-12-14，仍是滞后快照非今日；12-17 与 12-19 两轮读到的同为 12-14，快照自那起未再推进（滞后 6 天））：已编入索引 13 / 未编入索引 6 / 4 个原因，与上轮相同。
+sitemap 对账：线上 13 条 = 本地 13 条，URL 集合逐条相同（Compare-Object 无差异；11 内容页+首页+about，site 目录 12 个含 media 非内容页）；/go/pixverse/、/go/murf/ 均 200。同步：开工 git fetch 见远端领先 1（8f36fab），本地无领先提交，已 git pull --rebase --autostash 快进对齐、无 merge commit；今日非 1 号，RDAP 域名与账号季度巡检跳过。
