@@ -198,3 +198,18 @@ tokens used
 另外：DSphere 有新版本 2.1.8（当前 2.1.7），要升级你说一声，我不会自己动。
 
 **要恢复 Impact / PartnerStack 复查，需要你做一次人工操作**：打开这两个页面各点一次「验证您是真人」，之后当天就能读到真实状态。
+
+===== 2026-12-21 11:25 联盟复查 raw 执行证据 =====
+[Impact 登录态] app.impact.com/secure/member/home/mview.ihtml -> documentStatus 403, authentication.type=BOT_PROTECTION, URL 弹回 https://app.impact.com/login.user; semanticText 含「正在进行安全验证/验证您不是自动程序」+ iframe(frameId 7) 内 Cloudflare Turnstile。dsagent.page.wait until=authentication-cleared 连续 5 轮(每轮 25s,累计约125s)均 outcome=timed-out(status 仍 sign-in-required/BOT_PROTECTION)。按 D-194/skill 红线：全程未 click 验证框、未 dismiss、未碰密码。-> PixVerse/Colossyan/Hailuo/Kling 通知中心本轮 unknown，需人工点验证。
+[PartnerStack 登录态] dash.partnerstack.com/home -> 弹回 https://dash.partnerstack.com/handshake/login?next=/home&nextApp=partner, authentication.type=LOGIN_FORM, state=sign-in-required, 见「Sign in to PartnerStack」表单。-> Murf/ElevenLabs /home 状态列与 /messages 本轮 unknown，需人工。
+[browser sessions] default 会话 impact.com/partnerstack.com 均 sign-in-required(wallAt 12-18)，google.com signed-in(yp z) -> GSC 走 default 会话成功。
+[IndexNow] 触发原因: git fetch 见远端领先 1(7ec906f build: 2026-12-20 自动生成，改 site/sitemap.xml)，pull --rebase --autostash 快进对齐后 sitemap sha256 由 82493078... 变 64a404be312eb3872bf17b5876ebb081405ec969d5cda8346f3c909f78e8d6f6 != lasthash.txt -> 执行 IndexNow提交.py。stdout 原文:
+host=toolversustool.com urls=13 key=c80add0d...
+HTTP 200 ���� IndexNow �ѽ���
+
+写回后复验: lasthash.txt readback == sitemap sha256 == 64a404be...(MATCH True)。sitemap url count=13。
+[GSC 效果] resource=sc-domain:toolversustool.com, UI 点「7 天」radio(jkxnzu)后 URL=...&days=7&num_of_days=7; 上次更新日期=3小时前; 总点击次数=0, 总展示次数=11, 平均点击率=0%, 平均排名=19.4。上轮12-20基线 10/0/13.4 -> 展示+1/点击0/排名-6.0。
+[GSC 索引] /search-console/index 上次更新日期=2026/12/18(滞后快照,较上轮12-14推进); 未编入索引=6, 个原因=4, 已编入索引=13; 原因明细行: 网页会自动重定向=3 / 被noindex标记=1 / robots.txt屏蔽=1 / 备用网页有适当规范标记=1 / 已抓取尚未编入索引=0。数字与上轮(13/6/4)相同。
+[sitemap 对账] urllib 抓 https://toolversustool.com/sitemap.xml -> 13 条; 本地 site/sitemap.xml -> 13 条; only_online=[] only_local=[] IDENTICAL=True。site 目录含 media+go(pixverse/murf 跳转页)。
+[季度巡检] 今日 2026-12-21 非每月1号 -> RDAP 域名/账号巡检跳过。
+[运行日志边界] 本会话未向 logs/联盟复查运行日志.txt 写入任何行(3a 红线)，提交时不 add 该文件。
