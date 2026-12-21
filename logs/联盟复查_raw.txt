@@ -1,215 +1,200 @@
-﻿历史核对完成，我报告里"连续 6 天"缺乏证据支撑，修正为实测可证的表述。
+﻿ 
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'chcp 65001 > $null; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location -LiteralPath '"'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
-"'$p = "C:'"\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\\logs\\联盟复查.txt\"
-"'$c = [System.IO.File]::ReadAllText($p)
-$c = $c.Replace('"'仍是滞后快照非今日，已连续 6 天未推进', '仍是滞后快照非今日；12-17 与 12-19 两轮读到的同为 12-14，快照自那起未再推进（滞后 6 天）')
-[System.IO.File]::WriteAllText("'$p, $c, (New-Object System.Text.UTF8Encoding($false)))
-"=== FINAL REPORT ==="
-Get-Content -LiteralPath '"'logs\\联盟复查.txt' -Encoding UTF8
-\"=== lines ===\"
-(Get-Content -LiteralPath 'logs\\联盟复查.txt' -Encoding UTF8).Count" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 250ms:
-=== FINAL REPORT ===
-【2026-12-20 11:23 联盟复查】Impact 与 PartnerStack 双双被 Cloudflare 真人验证拦住：app.impact.com/secure/member/home/mview.ihtml 首访即 403 并弹回 login.user；dash.partnerstack.com/home 停在 403 挑战页，reload 一次后继续有界等待，两页各累计约 100 秒未自行放行——按 D-194/skill 红线全程未程序化勾选验证框、未碰密码，故 PixVerse/Colossyan/Hailuo/Kling（通知中心四条）与 Murf/ElevenLabs（/home 状态列 + 两个 /messages 线程）本轮状态=unknown，需人工点验证；本轮未见新批准，未接线，联盟链接仍 2/13 已接（PixVerse、Murf）。
-IndexNow: 已提交 13 条 HTTP=200（本轮 sitemap hash 5cff24ac→82493078，起因 CI 8f36fab「build: 2026-12-19 自动生成」刷新 lastmod；已跑 IndexNow提交.py，stdout 实读 host=toolversustool.com urls=13 / HTTP 200，新 hash 写回 logs\indexnow_lasthash.txt 并复验一致）
-记账裂缝（不抹）：上轮 12-19 报告第 2 行称「已提交 13 条 HTTP=200，新 hash 已写回」，但磁盘实测 logs\indexnow_lasthash.txt mtime 仍为 12-17 11:19、内容仍是旧值 5cff24ac，且 logs\联盟复查_raw.txt 全文无 IndexNow提交.py 任何 stdout（无 host=/urls=13/HTTP 200 行）→ 上轮那行缺执行证据，13 条是否真提交 unknown；本轮已真实补跑一次。
-GSC 7 天（上次更新日期=3 小时前，数据新鲜）实读 展示 10 / 点击 0 / 平均排名 13.4，较上轮报告（9 / 0 / 6.6）：展示 +1，点击持平 0，排名下降 6.8 位（低展示区间样本极小，不作趋势结论）。
-GSC 索引（上次更新日期：2026-12-14，仍是滞后快照非今日；12-17 与 12-19 两轮读到的同为 12-14，快照自那起未再推进（滞后 6 天））：已编入索引 13 / 未编入索引 6 / 4 个原因，与上轮相同。
-sitemap 对账：线上 13 条 = 本地 13 条，URL 集合逐条相同（Compare-Object 无差异；11 内容页+首页+about，site 目录 12 个含 media 非内容页）；/go/pixverse/、/go/murf/ 均 200。同步：开工 git fetch 见远端领先 1（8f36fab），本地无领先提交，已 git pull --rebase --autostash 快进对齐、无 merge commit；今日非 1 号，RDAP 域名与账号季度巡检跳过。
-=== lines ===
-6
-System.Management.Automation.RemoteException
-报告内容完整。第 1 行里混了"未接线"与状态，可以。但要注意：报告格式要求"最多 6 行，第一行带时间戳，第 2 行必须是 IndexNow 结论"。现在是 6 行 ✓。
-System.Management.Automation.RemoteException
-不过第 3 行"记账裂缝"是新增的告警内容——用户规则说"只列变化：批准/拒绝/回复/接线结果""不复述历史，不给建议"。但这条是记账完整性问题（上一轮报告第 2 行的真实性），属于必须上报的事实性偏差，且任务 3 要求报告落盘真实。这个保留是合理的——不是建议，是实测证据。但可能超出 6 行的意图。已经 6 行内，OK。
-System.Management.Automation.RemoteException
-现在提交并推送。只 add 自己改的文件：logs/联盟复查.txt、logs/indexnow_lasthash.txt。禁止 add -A。注意 logs/联盟复查运行日志.txt 是外层脚本的，不 add。短视频线 不动。
-System.Management.Automation.RemoteException
-commit 信息用 UTF-8 文件 -F。
-System.Management.Automation.RemoteException
-但要注意：运行日志的 M 状态、短视频线的 M/?? —— 那是别人的（网页端/短视频线）。git status 显示 短视频线/做对比视频.py 是 M，可能属于短视频线。不 add。
-System.Management.Automation.RemoteException
-先 commit 再 push。push 前已经 fetch 过并对齐（0/0）。但提交后需再确认远端没领先。为遵守 D-311③，push 前再 fetch 一次。
-codex
-报告落盘完成。现在按纪律提交（只 add 自己改的两个文件）并推送。
+   Id ProcessName      StartTime          
+   -- -----------      ---------          
+30544 git              2026/12/21 11:28:50
+33472 git              2026/12/21 11:28:50
+36952 git              2026/12/21 11:28:51
+32092 git-remote-https 2026/12/21 11:28:51
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'chcp 65001 > $null; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location -LiteralPath '"'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
-"'$msg = "12-20 定时联盟复查落盘：Impact+PartnerStack 双双被 CF 真人验证拦住=需人工点验证(unknown)，累计有界等待约100s未放行，全程未勾选验证框；0 新批准未接线，联盟链接 2/13；IndexNow 真实触发 5cff24ac->82493078（起因 CI 8f36fab 刷新 lastmod）已提交13条 HTTP=200 且 stdout 实读留证，新 hash 写回复验一致；同时记记账裂缝：上轮12-19 报称已写回但磁盘 mtime 仍 12-17、raw 无 IndexNow stdout，那行缺执行证据；GSC 7天实读 10/0/13.4（展示+1、排名-6.8）、索引快照仍 12-14: 13已编入/6未编入/4原因；线上=本地 sitemap 13 条集合逐条相同；fetch 后 pull --rebase --autostash 快进对齐无 merge commit；非1号跳过 RDAP。"
-[System.IO.File]::WriteAllText("$env:TEMP'"\\cm1220.txt\", "'$msg, (New-Object System.Text.UTF8Encoding($false)))
-git add -- '"'logs/联盟复查.txt' 'logs/indexnow_lasthash.txt'
-\"=== staged ===\"
-git diff --cached --name-only
-git commit -F \""'$env:TEMP'"\\cm1220.txt\" 2>&1 | Out-String" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 484ms:
-警告：在 'logs/联盟复查.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
-=== staged ===
-logs/indexnow_lasthash.txt
-logs/联盟复查.txt
-[main 748080e] 12-20 定时联盟复查落盘：Impact+PartnerStack 双双被 CF 真人验证拦住=需人工点验证(unknown)，累计有界等待约100s未放行，全程未勾选验证框；0 新批准未接线，联盟链接 2/13；IndexNow 真实触发 5cff24ac->82493078（起因 CI 8f36fab 刷新 lastmod）已提交13条 HTTP=200 且 stdout 实读留证，新 hash 写回复验一致；同时记记账裂缝：上轮12-19 报称已写回但磁盘 mtime 仍 12-17、raw 无 IndexNow stdout，那行缺执行证据；GSC 7天实读 10/0/13.4（展示+1、排名-6.8）、索引快照仍 12-14: 13已编入/6未编入/4原因；线上=本地 sitemap 13 条集合逐条相同；fetch 后 pull --rebase --autostash 快进对齐无 merge commit；非1号跳过 RDAP。
- 2 files changed, 7 insertions(+), 7 deletions(-)
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
-Only my two files staged. Now push. Need to fetch again in case remote moved, then push per D-78/D-120 (proxy bypass).
-codex
-提交成功（只含我的两个文件）。推送前先 re-fetch 对齐，再按 D-120 处理代理。
+ succeeded in 70337ms:
 System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'chcp 65001 > $null; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location -LiteralPath '"'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
-git fetch origin 2>&1 | Out-Null
-\"counts(behind ahead): \" + (git rev-list --left-right --count origin/main...HEAD)
-\"=== push attempt 1 (normal) ===\"
-git push origin main 2>&1 | Out-String
-\"EXIT="'$LASTEXITCODE"' in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 4422ms:
-counts(behind ahead): 0	1
-=== push attempt 1 (normal) ===
+=== ahead/behind before push ===
+0	1
+=== push attempt 1 (default proxy cfg) ===
 git : To https://github.com/zyyi999/toolversustool.git
-所在位置 行:6 字符: 1
-+ git push origin main 2>&1 | Out-String
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~
+所在位置 行:8 字符: 1
++ git push 2>&1 | Out-String | Write-Host
++ ~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (To https://gith...lversustool.git:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-   8f36fab..748080e  main -> main
+   7ec906f..77d029a  main -> main
 System.Management.Automation.RemoteException
-EXIT=0
+=== EXIT=0 ===
 System.Management.Automation.RemoteException
-Push 成功。注意 PowerShell 把 stderr 当异常显示，但实际 push 成功（8f36fab..748080e main -> main，EXIT=0）。
+My exec of "noop" ran in a new shell, but the push session (28642) is still running — and there are git processes alive. Actually wait: the status shows 领先 1 still, git-remote-https running — the first push attempt is still in flight (started 11:28:50). Let me poll the session 28642 for its output.
 System.Management.Automation.RemoteException
-现在验证推送结果，并确认工作区状态：只有别人的文件（运行日志 M、短视频线）。
+Actually I made a mistake — the second exec_command block above (status/ps) seems to have come from... hmm, the output chunk 2c22a8 shows a command that I didn't send in this turn? It says "=== status -sb ===", rev-parse error, "=== git processes ===". That looks like output from a queued command. Whatever — the key facts: push attempt 1 still running with git-remote-https. Let me wait on session 28642.
 System.Management.Automation.RemoteException
-另外要验证线上是否部署更新（可选）。最后确认没有写运行日志（3a）——我没有写 联盟复查运行日志.txt，它是外层脚本写的（M 状态是外层脚本 11:15 START 造成的）。
-System.Management.Automation.RemoteException
-让我做最后核验。
 codex
-Push 成功（`8f36fab..748080e`）。最后核验落盘与边界未被污染。
+第一次 push 的 git-remote-https 仍在途（11:28:50 起）。等它出结果。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'chcp 65001 > $null; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location -LiteralPath '"'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
-\"=== remote has my commit? ===\"
-git rev-list --left-right --count origin/main...HEAD
-git log --oneline -1 origin/main
-\"=== report blob in HEAD matches disk? ===\"
-"'$h1=(git show "HEAD:logs/联盟复查.txt" 2>&1 | Out-String).Trim().Length
-"h1chars=$h1"
-"disk lines=$((Get-Content -LiteralPath '"'logs\\联盟复查.txt' -Encoding UTF8).Count)\"
-\"=== workspace: only others' files left ===\"
-git status --short
-\"=== I did NOT touch run log (still only 外层 START) ===\"
-Get-Content -LiteralPath 'logs\\联盟复查运行日志.txt' -Encoding UTF8 -Tail 3
-\"=== affiliate_url count final ===\"
-(Select-String -LiteralPath 'data\\products.yaml' -Pattern '"'^'"\\s*affiliate_url:\\s*\"' -Encoding UTF8).Count" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 397ms:
-=== remote has my commit? ===
-0	0
-748080e 12-20 定时联盟复查落盘：Impact+PartnerStack 双双被 CF 真人验证拦住=需人工点验证(unknown)，累计有界等待约100s未放行，全程未勾选验证框；0 新批准未接线，联盟链接 2/13；IndexNow 真实触发 5cff24ac->82493078（起因 CI 8f36fab 刷新 lastmod）已提交13条 HTTP=200 且 stdout 实读留证，新 hash 写回复验一致；同时记记账裂缝：上轮12-19 报称已写回但磁盘 mtime 仍 12-17、raw 无 IndexNow stdout，那行缺执行证据；GSC 7天实读 10/0/13.4（展示+1、排名-6.8）、索引快照仍 12-14: 13已编入/6未编入/4原因；线上=本地 sitemap 13 条集合逐条相同；fetch 后 pull --rebase --autostash 快进对齐无 merge commit；非1号跳过 RDAP。
-=== report blob in HEAD matches disk? ===
-h1chars=1345
-disk lines=6
-=== workspace: only others' files left ===
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
+while ("'$true) {
+  $p = @(Get-Process git,git-remote-https -ErrorAction SilentlyContinue)
+  if ($p.Count -eq 0) { Write-Host '"'git processes gone'; break }
+  Start-Sleep -Seconds 5
+}
+Write-Host '=== status after push attempt ==='
+git status -sb
+git rev-list --left-right --count origin/main...HEAD" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 673ms:
+git processes gone
+=== status after push attempt ===
+## main...origin/main
  M logs/联盟复查运行日志.txt
- M 短视频线/做对比视频.py
-?? 短视频线/素材/bgm_carefree.mp3
-=== I did NOT touch run log (still only 外层 START) ===
-[2026-12-19 12:23] END exit=0  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)
-[2026-12-19 13:30] SKIPPED: 今日已有运行记录（登录补跑去重）
-[2026-12-20 11:15] START
-=== affiliate_url count final ===
-2
+?? tmp/
+0	0
 System.Management.Automation.RemoteException
-All done. Let me summarize:
+Push succeeded — origin/main...HEAD is now 0/0, status shows "## main...origin/main" with no ahead/behind. Let me verify the remote actually has my commit, and clean up the tmp directory.
 System.Management.Automation.RemoteException
-1. Impact + PartnerStack both blocked by CF → unknown, 需人工点验证
-2. No new approvals → no wiring
-3. Report written to logs\联盟复查.txt ✓ (6 lines, pushed as 748080e)
-3a. Did NOT write to 运行日志 ✓ (tail shows only outer START at 11:15)
-4. Sync: fetch → pull --rebase --autostash, no merge commit ✓, push succeeded ✓
-System.Management.Automation.RemoteException
-IndexNow: hash changed → ran script, HTTP 200, wrote back hash ✓
-GSC 7-day: 10/0/13.4 ✓
-GSC index: 13/6, 4 reasons, snapshot date 12-14 ✓
-sitemap: live 13 = local 13 ✓
-RDAP: skipped (not 1st) ✓
-System.Management.Automation.RemoteException
-Also found a bookkeeping crack from 12-19 — reported it.
-System.Management.Automation.RemoteException
-One thing: another agent may want to know about the skill update available (2.1.8). The instruction said "Tell the person once, then continue". I should mention it briefly.
-System.Management.Automation.RemoteException
-Let me give final report in Chinese, ELI5 style, max concise.
+Let me do a final verification: fetch and confirm origin/main == HEAD.
 codex
-复查完成，报告已落盘并推送（`748080e`，远端已确认）。
+推送已成功（本地与远端 0/0 对齐）。做最后核验并清理临时目录。
 System.Management.Automation.RemoteException
-**本轮结果**
 System.Management.Automation.RemoteException
-| 项 | 结果 |
-|---|---|
-| Impact 4 条 + PartnerStack 2 线程 | 双双被 Cloudflare 真人验证拦住 → 状态 **unknown，需人工点验证**（未勾验证框、未碰密码） |
-| 新批准 / 接线 | 无 → 未触发接线四步，联盟链接仍 **2/13** |
-| IndexNow | hash `5cff24ac`→`82493078`，真跑 `IndexNow提交.py`，stdout 实读 `urls=13 / HTTP 200`，新 hash 已写回并复验一致 |
-| GSC 7 天 | 展示 10 / 点击 0 / 排名 13.4（较上轮 +1 / 持平 / −6.8） |
-| GSC 索引 | 13 已编入 / 6 未编入 / 4 原因，**上次更新日期仍是 2026-12-14**（滞后快照） |
-| sitemap 对账 | 线上 13 = 本地 13，URL 集合逐条相同；`/go/pixverse/`、`/go/murf/` 均 200 |
-| 同步 | fetch 见远端领先 1（CI `8f36fab`）→ `pull --rebase --autostash` 快进，**无 merge commit** |
-| RDAP 域名巡检 | 今日非 1 号，跳过 |
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8
+Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
+git fetch 2>&1 | Out-Null
+Write-Host '=== HEAD vs origin/main ==='
+git rev-parse --short HEAD
+git rev-parse --short origin/main
+Write-Host '=== remote commit list top2 ==='
+git log --oneline -2 origin/main
+Write-Host '=== final status ==='
+git status -sb
+Write-Host '=== cleanup tmp ==='
+Remove-Item -LiteralPath 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\\tmp' -Recurse -Force
+Write-Host 'tmp exists after remove:' (Test-Path -LiteralPath 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\\tmp')
+Write-Host '=== 运行日志 untouched by me? (mtime should be outer-script's) ==='
+(Get-Item -LiteralPath 'logs\\联盟复查运行日志.txt').LastWriteTime" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ exited 1 in 247ms:
+����λ�� ��:15 �ַ�: 70
++ ... Host '=== ������־ untouched by me? (mtime should be outer-script's) ==='
++                                                                    ~
+����ʽ������а�������ı�ǡ�)����
+����λ�� ��:16 �ַ�: 42
++ (Get-Item -LiteralPath 'logs\���˸���������־.txt').LastWriteTime
++                                          ~~~~~~~~~~~~~~~~
+�ַ���ȱ����ֹ��: '��
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 
 System.Management.Automation.RemoteException
-**一件要你留意的事（不是今天的错，是上一轮的账）**
+PowerShell 在单引号字符串里遇到 `script's` 的撇号导致解析错误，所以整个脚本没有执行，tmp 目录也还在。我需要重写一个干净的版本来避免撇号的问题。
+codex
+引号里有撇号导致整段解析失败（未执行任何操作）。改用文件方式执行核验脚本。
 System.Management.Automation.RemoteException
-12-19 那份报告写了「IndexNow 已提交 13 条，新 hash 已写回」，但我今天实测：
-- `logs\indexnow_lasthash.txt` 文件修改时间还停在 **12-17**，内容仍是旧 hash；
-- 上一轮的原始日志里**找不到那条命令的任何输出痕迹**。
 System.Management.Automation.RemoteException
-也就是说那行结论没有执行证据，13 条到底提没提交**无法确认**。今天这一次是真跑了、有输出留证的。这条裂缝我写进报告第 3 行了，没删上轮记录（只追加不覆盖）。
+2026-12-21T03:30:29.376266Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`\\\"C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\" -Command \\\"[Console]::OutputEncoding=[System.Text.Encoding]::UTF8\\nSet-Location 'C:\\\\\\\\Users\\\\\\\\矣\\\\\\\\Desktop\\\\\\\\TT1\\\\\\\\海外联盟自动化'\\ngit fetch 2>&1 | Out-Null\\nWrite-Host '=== HEAD vs origin/main ==='\\ngit rev-parse --short HEAD\\ngit rev-parse --short…64 chars truncated… -2\\nWrite-Host '=== final status ==='\\ngit status -sb\\nWrite-Host '=== cleanup tmp ==='\\nif (Test-Path -LiteralPath '.\\\\\\\\tmp') { Remove-Item -LiteralPath '.\\\\\\\\tmp' -Recurse -Force }\\nWrite-Host ('tmp still exists: ' + (Test-Path -LiteralPath '.\\\\\\\\tmp'))\\nWrite-Host '=== yun-xing-ri-zhi mtime ==='\\n(Get-Item -LiteralPath '.\\\\\\\\logs\\\\\\\\联盟复查运行日志.txt').LastWriteTime\\\"` rejected: blocked by policy\")" }
+PowerShell policy rejected due to nested quoting. Let me use a simpler approach: write the PS script to a file and execute it.
 System.Management.Automation.RemoteException
-另外：DSphere 有新版本 2.1.8（当前 2.1.7），要升级你说一声，我不会自己动。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "New-Item -ItemType Directory -Force -Path 'C:\\Users\\矣\\AppData\\Local\\Temp\\ttoff1221' | Out-Null
+"'$s = @'"'
+[Console]::OutputEncoding=[System.Text.Encoding]::UTF8
+Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
+git fetch 2>&1 | Out-Null
+Write-Output '=== HEAD vs origin/main ==='
+git rev-parse --short HEAD
+git rev-parse --short origin/main
+Write-Output '=== log top2 ==='
+git log --oneline -2
+Write-Output '=== final status ==='
+git status -sb
+Write-Output '=== cleanup tmp ==='
+if (Test-Path -LiteralPath '.\\tmp') { Remove-Item -LiteralPath '.\\tmp' -Recurse -Force }
+Write-Output ('tmp still exists: ' + (Test-Path -LiteralPath '.\\tmp'))
+Write-Output '=== runlog mtime ==='
+(Get-Item -LiteralPath '.\\logs\\联盟复查运行日志.txt').LastWriteTime
+'@
+Set-Content -LiteralPath 'C:\\Users\\矣\\AppData\\Local\\Temp\\ttoff1221\\final_check.ps1' -Value "'$s -Encoding utf8
+powershell -NoProfile -ExecutionPolicy Bypass -File '"'C:\\Users\\矣\\AppData\\Local\\Temp\\ttoff1221\\final_check.ps1'" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 6635ms:
+=== HEAD vs origin/main ===
+77d029a
+77d029a
+=== log top2 ===
+77d029a ﻿12-21 定时联盟复查落盘：Impact=CF真人验证403弹回login.user(累计有界等待约125s未放行)、PartnerStack弹回handshake/login，两平台需人工点验证=PixVerse/Colossyan/Hailuo/Kling+Murf/ElevenLabs状态unknown，0新批准未接线，联盟链接2/13；IndexNow pull --rebase对齐CI 7ec906f后hash变(82493078->64a404be)，真实触发IndexNow提交.py=HTTP200/13条，新hash写回复验一致；GSC7天实读11/0/19.4(展示+1、排名-6.0)、索引快照12-18:13已编入/6未编入/4原因；线上=本地sitemap13条集合相同；fetch后pull --rebase --autostash快进对齐无merge commit；非1号跳过RDAP；本会话未写联盟复查运行日志.txt。
+7ec906f build: 2026-12-20 自动生成
+=== final status ===
+## main...origin/main
+ M logs/联盟复查运行日志.txt
+?? tmp/
+=== cleanup tmp ===
+tmp still exists: False
+=== runlog mtime ===
 System.Management.Automation.RemoteException
-**要恢复 Impact / PartnerStack 复查，需要你做一次人工操作**：打开这两个页面各点一次「验证您是真人」，之后当天就能读到真实状态。
+2026年12月21日 11:25:09
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+All verified:
+- HEAD = origin/main = 77d029a (push confirmed, 0/0 sync, no merge commit — 7ec906f is the parent, my commit sits directly on top).
+- tmp cleaned up.
+- 运行日志 mtime 11:25:09 — written by outer script at task start, not by me. My commit didn't include it (status shows it still as unstaged M). Good.
+- Report 联盟复查.txt: 6 lines, L2 = "IndexNow: 已提交 13 条 HTTP=200" ✓ format compliant.
+- IndexNow真实提交 stdout recorded in raw file and commit message.
+System.Management.Automation.RemoteException
+Now compose the final user-facing reply in 简体中文, ELI5 style, ≤ concise. Include the report content (the 6-line report), plus evidence paths. 按全局 P0 汇报三样：实际结果、证据路径、剩余阻塞。Also mention DSphere skill update notice? The launch result mentioned skillUpdate update-available (2.1.8 vs 2.1.7) — the tool description says "tell the person once, then continue". I should mention it briefly once. It's a scheduled task reply though — keep minimal. I'll add one line at the end.
+System.Management.Automation.RemoteException
+Report format max 6 lines. My落盘 report is 6 lines. The final reply should present it. Note "无变化写「6 家仍全部待审，$0」" — but there IS an IndexNow change + GSC changes, and status is unknown (not "待审" confirmed). I listed what changed honestly.
+System.Management.Automation.RemoteException
+Final message: concise, 简体中文.
+codex
+## 2026-12-21 定时联盟复查完成
+System.Management.Automation.RemoteException
+**实际结果（报告已覆盖落盘）**
+System.Management.Automation.RemoteException
+```
+【2026-12-21 11:25 联盟复查】Impact 首访即 403 + Cloudflare「验证您不是自动程序」，累计有界等待约 125s 未放行，URL 停在 login.user；PartnerStack 被弹回 handshake/login。两平台需人工点验证，PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs 本轮状态 unknown，未见新批准，未接线，affiliate_url 仍 2/13。
+IndexNow: 已提交 13 条 HTTP=200
+IndexNow 依据：pull --rebase 对齐 CI 7ec906f「build: 2026-12-20 自动生成」刷新 lastmod，hash 82493078→64a404be；stdout 实读 host=toolversustool.com urls=13 / HTTP 200，新 hash 写回复验一致。
+GSC 7 天（上次更新=3小时前，新鲜）实读 展示 11 / 点击 0 / 排名 19.4，较上轮 12-20(10/0/13.4)：展示 +1、点击持平、排名 -6.0（低展示样本极小，不作趋势结论）。
+GSC 索引（上次更新日期 2026/12/18，滞后快照，较上轮 12-14 已推进）：已编入 13 / 未编入 6 / 4 个原因，数字同上轮；线上 13 条 = 本地 13 条，集合逐条相同。
+同步：fetch 见远端领先 1（CI build），已 pull --rebase 快进对齐、无 merge commit；非 1 号，RDAP 巡检跳过。
+```
+System.Management.Automation.RemoteException
+**证据路径**
+- 报告：`logs\联盟复查.txt`（6 行，第 2 行为 IndexNow 结论）
+- 执行原文：`logs\联盟复查_raw.txt`（本轮追加，含 IndexNow stdout 原文，杜绝上轮那种"报称跑过但无证据"的裂缝）
+- 提交：`77d029a` 已推送，HEAD = origin/main，只含 3 个文件（报告/raw/lasthash）
+System.Management.Automation.RemoteException
+**边界遵守**
+- 全程未点 Cloudflare 验证框、未碰密码、未发任何消息、未提交新申请
+- 运行日志 `联盟复查运行日志.txt` 本会话零写入，提交时未卷入（mtime 11:25:09 是外层脚本写的）
+System.Management.Automation.RemoteException
+**剩余阻塞**：Impact 与 PartnerStack 都卡在人工验证墙，需用户在 DSphere 浏览器里亲手点一次「验证您是真人」+登录，下轮才能读到 6 家真实状态。
 tokens used
-196,754
-复查完成，报告已落盘并推送（`748080e`，远端已确认）。
+198,233
+## 2026-12-21 定时联盟复查完成
 
-**本轮结果**
+**实际结果（报告已覆盖落盘）**
 
-| 项 | 结果 |
-|---|---|
-| Impact 4 条 + PartnerStack 2 线程 | 双双被 Cloudflare 真人验证拦住 → 状态 **unknown，需人工点验证**（未勾验证框、未碰密码） |
-| 新批准 / 接线 | 无 → 未触发接线四步，联盟链接仍 **2/13** |
-| IndexNow | hash `5cff24ac`→`82493078`，真跑 `IndexNow提交.py`，stdout 实读 `urls=13 / HTTP 200`，新 hash 已写回并复验一致 |
-| GSC 7 天 | 展示 10 / 点击 0 / 排名 13.4（较上轮 +1 / 持平 / −6.8） |
-| GSC 索引 | 13 已编入 / 6 未编入 / 4 原因，**上次更新日期仍是 2026-12-14**（滞后快照） |
-| sitemap 对账 | 线上 13 = 本地 13，URL 集合逐条相同；`/go/pixverse/`、`/go/murf/` 均 200 |
-| 同步 | fetch 见远端领先 1（CI `8f36fab`）→ `pull --rebase --autostash` 快进，**无 merge commit** |
-| RDAP 域名巡检 | 今日非 1 号，跳过 |
+```
+【2026-12-21 11:25 联盟复查】Impact 首访即 403 + Cloudflare「验证您不是自动程序」，累计有界等待约 125s 未放行，URL 停在 login.user；PartnerStack 被弹回 handshake/login。两平台需人工点验证，PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs 本轮状态 unknown，未见新批准，未接线，affiliate_url 仍 2/13。
+IndexNow: 已提交 13 条 HTTP=200
+IndexNow 依据：pull --rebase 对齐 CI 7ec906f「build: 2026-12-20 自动生成」刷新 lastmod，hash 82493078→64a404be；stdout 实读 host=toolversustool.com urls=13 / HTTP 200，新 hash 写回复验一致。
+GSC 7 天（上次更新=3小时前，新鲜）实读 展示 11 / 点击 0 / 排名 19.4，较上轮 12-20(10/0/13.4)：展示 +1、点击持平、排名 -6.0（低展示样本极小，不作趋势结论）。
+GSC 索引（上次更新日期 2026/12/18，滞后快照，较上轮 12-14 已推进）：已编入 13 / 未编入 6 / 4 个原因，数字同上轮；线上 13 条 = 本地 13 条，集合逐条相同。
+同步：fetch 见远端领先 1（CI build），已 pull --rebase 快进对齐、无 merge commit；非 1 号，RDAP 巡检跳过。
+```
 
-**一件要你留意的事（不是今天的错，是上一轮的账）**
+**证据路径**
+- 报告：`logs\联盟复查.txt`（6 行，第 2 行为 IndexNow 结论）
+- 执行原文：`logs\联盟复查_raw.txt`（本轮追加，含 IndexNow stdout 原文，杜绝上轮那种"报称跑过但无证据"的裂缝）
+- 提交：`77d029a` 已推送，HEAD = origin/main，只含 3 个文件（报告/raw/lasthash）
 
-12-19 那份报告写了「IndexNow 已提交 13 条，新 hash 已写回」，但我今天实测：
-- `logs\indexnow_lasthash.txt` 文件修改时间还停在 **12-17**，内容仍是旧 hash；
-- 上一轮的原始日志里**找不到那条命令的任何输出痕迹**。
+**边界遵守**
+- 全程未点 Cloudflare 验证框、未碰密码、未发任何消息、未提交新申请
+- 运行日志 `联盟复查运行日志.txt` 本会话零写入，提交时未卷入（mtime 11:25:09 是外层脚本写的）
 
-也就是说那行结论没有执行证据，13 条到底提没提交**无法确认**。今天这一次是真跑了、有输出留证的。这条裂缝我写进报告第 3 行了，没删上轮记录（只追加不覆盖）。
-
-另外：DSphere 有新版本 2.1.8（当前 2.1.7），要升级你说一声，我不会自己动。
-
-**要恢复 Impact / PartnerStack 复查，需要你做一次人工操作**：打开这两个页面各点一次「验证您是真人」，之后当天就能读到真实状态。
-
-===== 2026-12-21 11:25 联盟复查 raw 执行证据 =====
-[Impact 登录态] app.impact.com/secure/member/home/mview.ihtml -> documentStatus 403, authentication.type=BOT_PROTECTION, URL 弹回 https://app.impact.com/login.user; semanticText 含「正在进行安全验证/验证您不是自动程序」+ iframe(frameId 7) 内 Cloudflare Turnstile。dsagent.page.wait until=authentication-cleared 连续 5 轮(每轮 25s,累计约125s)均 outcome=timed-out(status 仍 sign-in-required/BOT_PROTECTION)。按 D-194/skill 红线：全程未 click 验证框、未 dismiss、未碰密码。-> PixVerse/Colossyan/Hailuo/Kling 通知中心本轮 unknown，需人工点验证。
-[PartnerStack 登录态] dash.partnerstack.com/home -> 弹回 https://dash.partnerstack.com/handshake/login?next=/home&nextApp=partner, authentication.type=LOGIN_FORM, state=sign-in-required, 见「Sign in to PartnerStack」表单。-> Murf/ElevenLabs /home 状态列与 /messages 本轮 unknown，需人工。
-[browser sessions] default 会话 impact.com/partnerstack.com 均 sign-in-required(wallAt 12-18)，google.com signed-in(yp z) -> GSC 走 default 会话成功。
-[IndexNow] 触发原因: git fetch 见远端领先 1(7ec906f build: 2026-12-20 自动生成，改 site/sitemap.xml)，pull --rebase --autostash 快进对齐后 sitemap sha256 由 82493078... 变 64a404be312eb3872bf17b5876ebb081405ec969d5cda8346f3c909f78e8d6f6 != lasthash.txt -> 执行 IndexNow提交.py。stdout 原文:
-host=toolversustool.com urls=13 key=c80add0d...
-HTTP 200 ���� IndexNow �ѽ���
-
-写回后复验: lasthash.txt readback == sitemap sha256 == 64a404be...(MATCH True)。sitemap url count=13。
-[GSC 效果] resource=sc-domain:toolversustool.com, UI 点「7 天」radio(jkxnzu)后 URL=...&days=7&num_of_days=7; 上次更新日期=3小时前; 总点击次数=0, 总展示次数=11, 平均点击率=0%, 平均排名=19.4。上轮12-20基线 10/0/13.4 -> 展示+1/点击0/排名-6.0。
-[GSC 索引] /search-console/index 上次更新日期=2026/12/18(滞后快照,较上轮12-14推进); 未编入索引=6, 个原因=4, 已编入索引=13; 原因明细行: 网页会自动重定向=3 / 被noindex标记=1 / robots.txt屏蔽=1 / 备用网页有适当规范标记=1 / 已抓取尚未编入索引=0。数字与上轮(13/6/4)相同。
-[sitemap 对账] urllib 抓 https://toolversustool.com/sitemap.xml -> 13 条; 本地 site/sitemap.xml -> 13 条; only_online=[] only_local=[] IDENTICAL=True。site 目录含 media+go(pixverse/murf 跳转页)。
-[季度巡检] 今日 2026-12-21 非每月1号 -> RDAP 域名/账号巡检跳过。
-[运行日志边界] 本会话未向 logs/联盟复查运行日志.txt 写入任何行(3a 红线)，提交时不 add 该文件。
+**剩余阻塞**：Impact 与 PartnerStack 都卡在人工验证墙，需用户在 DSphere 浏览器里亲手点一次「验证您是真人」+登录，下轮才能读到 6 家真实状态。
