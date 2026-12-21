@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-20, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-21, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -6,6 +6,9 @@ candidates:
     intent: "no watermark,free"
     source: google-suggest
   - keyword: "ai video generator no watermark free"
+    intent: "no watermark,free"
+    source: google-suggest
+  - keyword: "ai video editor no watermark free"
     intent: "no watermark,free"
     source: google-suggest
   - keyword: "ai video no watermark"
@@ -26,9 +29,6 @@ candidates:
   - keyword: "ai video upscaler no watermark"
     intent: "no watermark"
     source: google-suggest
-  - keyword: "sora ai video no watermark"
-    intent: "no watermark"
-    source: google-suggest
   - keyword: "kling ai pricing"
     intent: "pricing"
     source: google-suggest
@@ -41,22 +41,28 @@ candidates:
   - keyword: "ai video generator free"
     intent: "free"
     source: google-suggest
+  - keyword: "ai video generator free online"
+    intent: "free"
+    source: google-suggest
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free chatgpt"
+  - keyword: "ai video generator from image free"
     intent: "free"
     source: google-suggest
   - keyword: "hailuo ai video generator free"
     intent: "free"
     source: google-suggest
-  - keyword: "kling ai 4.5 free"
-    intent: "free"
-    source: google-suggest
   - keyword: "kling ai free"
     intent: "free"
     source: google-suggest
+  - keyword: "kling ai 4.5 free"
+    intent: "free"
+    source: google-suggest
   - keyword: "capcut ai video generator free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "reelshorts for free"
     intent: "free"
     source: google-suggest
   - keyword: "ai video without watermark free"
@@ -76,6 +82,6 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Show HN: Linjal – A vector drawing and animation editor in the browser"
-  - "Show HN: GS-Base – high-performance data management tool with minimal footprint"
-  - "Show HN: GS-Base – high-performance data management tool with minimal footprint"
+  - "Show HN: A low-cost Frame.io replacement, pay-by-use (and the Future of SaaS)"
+  - "Undocumented credits Easter egg in Windows NT 4.0's AVI driver (mciavi32.dll)"
+  - "Show HN: Astra's virtual pet fun experience"
