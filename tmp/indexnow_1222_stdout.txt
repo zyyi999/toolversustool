@@ -1,0 +1,4 @@
+$ C:\Anaconda3\python.exe -X utf8 IndexNow提交.py   (2026-12-22 11:2x)
+host=toolversustool.com urls=13 key=c80add0d...
+HTTP 200 —— IndexNow 已接收
+exit=0

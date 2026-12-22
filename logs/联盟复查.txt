@@ -1,6 +1,6 @@
-【2026-12-21 11:25 联盟复查】Impact app.impact.com/secure/member/home/mview.ihtml 首访即 403 + Cloudflare Turnstile「验证您不是自动程序」，累计有界等待约 125s 未自行放行，URL 停在 login.user，按 D-194/skill 红线全程未勾选验证框、未碰密码；PartnerStack dash.partnerstack.com/home 被弹回 handshake/login(LOGIN_FORM)，两平台需人工点验证。故 PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs 本轮状态 unknown，未见新批准，未接线，affiliate_url 仍 2/13。
+【2026-12-22 11:2x 联盟复查】Impact app.impact.com/secure/member/home/mview.ihtml 首访即 403 + Cloudflare Turnstile「验证您不是自动程序」，累计有界等待约 100s 未自行放行，URL 停在 login.user，按 D-194/skill 红线全程未勾选验证框、未碰密码；PartnerStack dash.partnerstack.com/home 同样 403 + CF 验证页未放行——两平台需人工点验证。故 PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs 本轮状态 unknown（不是「待审」结论），未见新批准，未接线，affiliate_url 仍 2/13。
 IndexNow: 已提交 13 条 HTTP=200
-IndexNow 依据：pull --rebase 对齐 CI 7ec906f「build: 2026-12-20 自动生成」刷新 sitemap lastmod，hash 82493078→64a404be；已跑 IndexNow提交.py，stdout 实读 host=toolversustool.com urls=13 / HTTP 200，新 hash 写回 logs\indexnow_lasthash.txt 并复验一致。
-GSC 7 天(上次更新日期=3小时前,数据新鲜)实读 展示 11 / 点击 0 / 平均排名 19.4，较上轮 12-20(10/0/13.4)：展示 +1，点击持平 0，排名下降 6.0 位(低展示区间样本极小，不作趋势结论)。
-GSC 索引(上次更新日期 2026/12/18，仍是滞后快照非今日，较上轮 12-14 已推进)：已编入索引 13 / 未编入索引 6 / 4 个原因，数字与上轮相同；sitemap 对账：线上 13 条 = 本地 13 条，URL 集合逐条相同。
-同步：git fetch 见远端领先 1(7ec906f CI build)，本地无领先提交，已 git pull --rebase --autostash 快进对齐、无 merge commit；今日非 1 号，RDAP 域名与账号季度巡检跳过。
+IndexNow 依据：本地 site/sitemap.xml lastmod 已刷新为 2026-12-21，SHA-256 由 64a404be→7b8bb716（真实变更，非无变化重复提交）；跑 IndexNow提交.py stdout 实读 host=toolversustool.com urls=13 / HTTP 200，新 hash 写回 logs\indexnow_lasthash.txt 并复验一致；证据 tmp\indexnow_1222_stdout.txt。
+GSC 7 天（上次更新日期=3.5 小时前，数据新鲜）实读 展示 11 / 点击 0 / 平均排名 19.5，较上轮 12-21(11/0/19.4)：展示持平，点击持平 0，排名改善 0.1（低展示区间样本极小，不作趋势结论）。
+GSC 索引（上次更新日期 2026-12-18，仍是滞后快照非今日，与上轮同为 12-18 未推进）：已编入索引 13 / 未编入索引 6 / 4 个原因，数字与上轮相同；sitemap 对账：线上 13 条 = 本地 13 条，URL 集合逐条相同。
+同步：git fetch 后 HEAD 与 origin/main 0/0（远端无领先，无需 rebase），无 merge commit；工作树仅外层 logs\联盟复查运行日志.txt 被改动（非本会话所写、不提交），本会话只 add 自己改动的文件；今日非 1 号，RDAP 域名与账号季度巡检跳过。
