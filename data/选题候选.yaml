@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-21, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-22, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -47,16 +47,13 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator from image free"
+  - keyword: "ai video generator from text free"
     intent: "free"
     source: google-suggest
   - keyword: "hailuo ai video generator free"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
-    intent: "free"
-    source: google-suggest
-  - keyword: "kling ai 4.5 free"
     intent: "free"
     source: google-suggest
   - keyword: "capcut ai video generator free"
@@ -82,6 +79,3 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Show HN: A low-cost Frame.io replacement, pay-by-use (and the Future of SaaS)"
-  - "Undocumented credits Easter egg in Windows NT 4.0's AVI driver (mciavi32.dll)"
-  - "Show HN: Astra's virtual pet fun experience"
