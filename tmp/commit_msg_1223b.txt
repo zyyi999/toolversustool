@@ -1,0 +1,1 @@
+12-23 复查报告补充 push 结果：首次 push schannel 握手失败、绕直连 github.com:443 超时（代理端口在听但 CONNECT 即断，瞬时抖动），第三次经 configured proxy 重试成功，远端 main=46ba29e 本地与 origin 0/0；其余内容不变。
