@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-22, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-23, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -47,7 +47,7 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator from text free"
+  - keyword: "ai video generator free chatgpt"
     intent: "free"
     source: google-suggest
   - keyword: "hailuo ai video generator free"
@@ -71,11 +71,12 @@ candidates:
   - keyword: "short drama apps free download"
     intent: "free"
     source: google-suggest
-  - keyword: "short drama apps that are actually free"
+  - keyword: "short drama app free no ads"
     intent: "free"
     source: google-suggest
-  - keyword: "short drama app free no ads"
+  - keyword: "short drama apps that are actually free"
     intent: "free"
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
+  - "Generate App Product Video"
