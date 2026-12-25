@@ -1,0 +1,1 @@
+12-25 联盟复查落盘：Impact 与 PartnerStack 首访均被 Cloudflare 真人验证拦截(403)，6 家状态 unknown(非待审结论)，0 新批准未接线，affiliate_url 复核 2/13，收益 ；GSC 7天实读 11/0/43.1(较上轮 12/0/22.8)，索引快照日仍 2026-12-21，13 已编入/6 未编入/4 原因；rebase 对齐 CI 两个自动构建提交(c16ddd9/e1b6396)后 sitemap hash cd573bdf→176db3ad，IndexNow 提交 13 条 HTTP=200 并写回；只提交 logs 联盟复查.txt 与 indexnow_lasthash.txt，未碰外层运行日志/raw/tmp。

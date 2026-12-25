@@ -858,3 +858,9 @@ System.Management.Automation.RemoteException
 [2026-12-23 11:15] START
 [2026-12-23 11:25] END exit=0  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)
 [2026-12-23 13:30] SKIPPED: 今日已有运行记录（登录补跑去重）
+[2026-12-24 11:15] START
+[2026-12-24 11:23] WARN 本轮无头会话未更新 logs\联盟复查.txt（文件仍为上一日），本轮结果只在 logs\联盟复查_raw.txt，需人工补查
+[2026-12-24 11:23] END exit=0  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)
+[2026-12-24 13:30] SKIPPED: 今日已有运行记录（登录补跑去重）
+[2026-12-25 16:53] START
+[2026-12-25 16:59] END exit=0  (报告正文见 logs\联盟复查.txt，原始输出见 logs\联盟复查_raw.txt)

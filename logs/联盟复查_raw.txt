@@ -1,200 +1,200 @@
-﻿try:
-    s=socket.create_connection(('127.0.0.1',7897),6)
-    ctx=ssl.create_default_context(); si=ctx.wrap_socket(s,server_hostname='github.com')
-    print('CONNECT via proxy TLS OK', si.version())
-except Exception as e:
-    print('PROXY-CONNECT FAIL', type(e).__name__, str(e)[:140])\"
-'--- retry push via configured proxy (2nd attempt) ---'
-git push origin main 2>&1 | Out-String
-\"exit="'$LASTEXITCODE"
-git rev-list --left-right --count HEAD...origin/main' in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 4651ms:
-PROXY-CONNECT FAIL SSLEOFError [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)
---- retry push via configured proxy (2nd attempt) ---
+﻿'IndexNow: 已提交 13 条 HTTP=200',
+'IndexNow 依据：rebase 拉取 CI 12-24/12-25 两次自动构建后 site/sitemap.xml 真实变更（lastmod 刷为 2026-12-24），SHA-256 由 cd573bdf→176db3ad；跑 IndexNow提交.py stdout 实读 host=toolversustool.com urls=13 / HTTP 200 已接收；新 hash 已写回 logs\\\\indexnow_lasthash.txt 并复验一致。',
+'GSC 7 天（上次更新日期=2.5 小时前，数据新鲜）实读 展示 11 / 点击 0 / 平均排名 43.1，较上轮 12-24(12/0/22.8)：展示 -1、点击持平 0、平均排名下降 20.3（低展示区间样本极小，不作趋势结论）。',
+'GSC 索引（上次更新日期 2026-12-21，与上轮同日，仍是滞后快照非今日）：已编入索引 13 / 未编入索引 6 / 4 个原因，三项数字较上轮全部持平；sitemap 对账：线上 13 条 = 本地 sitemap 13 个 <loc>（内容页目录 11 + 首页 + about，口径差为历史固定项）。',
+'同步：git fetch 后 origin/main 领先 2（c16ddd9、e1b6396 均为 CI 自动构建），已按 D-311③ git pull --rebase --autostash 快进对齐，无 merge commit、无冲突；本轮只改 logs\\\\联盟复查.txt 与 logs\\\\indexnow_lasthash.txt，未碰外层 logs\\\\联盟复查运行日志.txt、logs\\\\联盟复查_raw.txt 与 tmp\\\\ 遗留文件；今日非 1 号，RDAP 与账号季度巡检跳过。',
+]
+io.open('logs/联盟复查.txt','w',encoding='utf-8',newline='\\r\\n').write('\\n'.join(lines)+'\\n')
+print('written', len(lines), 'lines')
+\"" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 162ms:
+<string>:4: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+written 6 lines
+System.Management.Automation.RemoteException
+SyntaxWarning — the `\$` inside the Python string was written as `\$0`… in PowerShell, the backtick is the escape character inside double-quoted PS strings, but I wrapped the Python code in double quotes for PS. `\$` gets passed to Python as-is → invalid escape sequence warning, but the string still contains `\$0`? No, actually Python keeps unknown escapes as literal backslashes + the character, so it'll be `\$0` instead of `$0`. Let me check the file contents and fix it if it's wrong. Did PS also expand `$` variables inside double quotes? A command passed via -c in PowerShell — PS double-quoted strings expand $variables. `\$0`… `\$` isn't PS's escape. Does PS interpret `$0`? `$0` is not an automatic variable in PS (that's bash). PS should try to expand `$0`, which becomes an empty string. Hmm, dangerous. Let me carefully re-read what was written.
+System.Management.Automation.RemoteException
+The SyntaxWarning on line 4 shows that Python received "\ ", so the backslash was preserved. But what about the 0? "\$0" → Python sees \$0 → keeps \$ and 0 → literally "\$0"? Unknown escapes like \$ are preserved as backslash + $. So the file might contain "\$0". Let me verify.
+System.Management.Automation.RemoteException
+Also logs\indexnow — the `\\` in the source becomes `\`. No problem.
+System.Management.Automation.RemoteException
+Let me read back the file.
+System.Management.Automation.RemoteException
+落盘完成，现在回读核验内容并检查转义是否损坏。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content logs\\联盟复查.txt -Encoding UTF8" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 118ms:
+【2026-12-25 16:58 联盟复查】Impact app.impact.com 与 PartnerStack dash.partnerstack.com 首访均 403 + Cloudflare 真人验证页（页面提示浏览器扩展/网络配置阻止验证过程），按规则未勾验证框、未重试、未碰密码；6 家（PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs）本轮状态 unknown（不是待审结论），0 新批准、无接线动作，affiliate_url 经 yaml 解析复核=2/13（PixVerse、Murf），收益 \ 无变化。
+IndexNow: 已提交 13 条 HTTP=200
+IndexNow 依据：rebase 拉取 CI 12-24/12-25 两次自动构建后 site/sitemap.xml 真实变更（lastmod 刷为 2026-12-24），SHA-256 由 cd573bdf→176db3ad；跑 IndexNow提交.py stdout 实读 host=toolversustool.com urls=13 / HTTP 200 已接收；新 hash 已写回 logs\indexnow_lasthash.txt 并复验一致。
+GSC 7 天（上次更新日期=2.5 小时前，数据新鲜）实读 展示 11 / 点击 0 / 平均排名 43.1，较上轮 12-24(12/0/22.8)：展示 -1、点击持平 0、平均排名下降 20.3（低展示区间样本极小，不作趋势结论）。
+GSC 索引（上次更新日期 2026-12-21，与上轮同日，仍是滞后快照非今日）：已编入索引 13 / 未编入索引 6 / 4 个原因，三项数字较上轮全部持平；sitemap 对账：线上 13 条 = 本地 sitemap 13 个 <loc>（内容页目录 11 + 首页 + about，口径差为历史固定项）。
+同步：git fetch 后 origin/main 领先 2（c16ddd9、e1b6396 均为 CI 自动构建），已按 D-311③ git pull --rebase --autostash 快进对齐，无 merge commit、无冲突；本轮只改 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt，未碰外层 logs\联盟复查运行日志.txt、logs\联盟复查_raw.txt 与 tmp\ 遗留文件；今日非 1 号，RDAP 与账号季度巡检跳过。
+System.Management.Automation.RemoteException
+Line 1 shows "收益 \ 无变化" — PowerShell's backtick handling broke `$0`. Python's -c string: I wrote `\$', but inside a PS double-quoted string... `$0` became empty, leaving `\`. Need to fix line 1: replace `收益 \ 无变化` with `收益 $0 无变化`. Either use replacement in Python that reads the file itself to fix it, or rewrite with single quotes. The easiest is: a Python one-liner that replaces the broken substring. But the replacement string also contains `$0` — to avoid PS expansion, use the same command wrapped in PS single quotes. The Python code contains Chinese but that's fine. Command line to use: python -X utf8 -c "..." but avoid $ entirely: use chr(36)+'0'.
+System.Management.Automation.RemoteException
+Line 1 of the report had `$0` eaten by PowerShell's escaping (it ended up being written as `収益 \ 無変化`), so fix it immediately:
+System.Management.Automation.RemoteException
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; C:\\Anaconda3\\python.exe -X utf8 -c \"
+import io
+p='logs/联盟复查.txt'
+t=io.open(p,encoding='utf-8').read()
+bad='收益 '+chr(92)+' 无变化'
+good='收益 '+chr(36)+'0 无变化'
+assert bad in t, 'bad pattern not found'
+t=t.replace(bad,good)
+io.open(p,'w',encoding='utf-8',newline='\\r\\n').write(t)
+print('fixed')
+\"; Write-Host '--- verify line1'; (Get-Content logs\\联盟复查.txt -Encoding UTF8)[0]; (Get-Content logs\\联盟复查.txt -Encoding UTF8).Count" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 184ms:
+fixed
+--- verify line1
+【2026-12-25 16:58 联盟复查】Impact app.impact.com 与 PartnerStack dash.partnerstack.com 首访均 403 + Cloudflare 真人验证页（页面提示浏览器扩展/网络配置阻止验证过程），按规则未勾验证框、未重试、未碰密码；6 家（PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs）本轮状态 unknown（不是待审结论），0 新批准、无接线动作，affiliate_url 经 yaml 解析复核=2/13（PixVerse、Murf），收益 $0 无变化。
+6
+System.Management.Automation.RemoteException
+The report looks good — it's 6 lines, line 1 has a timestamp, line 2 is the IndexNow conclusion. Now commit and push. Per discipline A: only add my own files (logs/联盟复查.txt and logs/indexnow_lasthash.txt). Write the commit message to a UTF-8 file in tmp and use git commit -F. Then push; if the push fails, retry once using the D-78/D-120 proxy-bypass command: git -c "http.https://github.com.proxy=" push.
+System.Management.Automation.RemoteException
+codex
+报告已落盘、格式核对通过。现在只提交我改的两个文件并推送。
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; C:\\Anaconda3\\python.exe -X utf8 -c \"
+import io
+msg='''12-25 联盟复查落盘：Impact 与 PartnerStack 首访均被 Cloudflare 真人验证拦截(403)，6 家状态 unknown(非待审结论)，0 新批准未接线，affiliate_url 复核 2/13，收益 "'$0；GSC 7天实读 11/0/43.1(较上轮 12/0/22.8)，索引快照日仍 2026-12-21，13 已编入/6 未编入/4 原因；rebase 对齐 CI 两个自动构建提交(c16ddd9/e1b6396)后 sitemap hash cd573bdf→176db3ad，IndexNow 提交 13 条 HTTP=200 并写回；只提交 logs 联盟复查.txt 与 indexnow_lasthash.txt，未碰外层运行日志/raw/tmp。'"'''
+io.open('tmp/commit_msg_1225.txt','w',encoding='utf-8').write(msg)
+print('msg ok')
+\"; git add logs/联盟复查.txt logs/indexnow_lasthash.txt; git status --porcelain" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 248ms:
+msg ok
+M  logs/indexnow_lasthash.txt
+M  logs/联盟复查.txt
+ M logs/联盟复查_raw.txt
+ M logs/联盟复查运行日志.txt
+?? tmp/commit_msg_1224.txt
+?? tmp/commit_msg_1225.txt
+?? tmp/indexnow_1224_stdout.txt
+?? tmp/indexnow_1225_stdout.txt
+System.Management.Automation.RemoteException
+The staging area only has my two files, and I haven't touched any of the other files in the outer layer. I'll commit (using -F with a UTF-8 file) and then push.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; git commit -F tmp/commit_msg_1225.txt | Out-String; git push 2>&1 | Out-String -Width 250" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ exited 1 in 3415ms:
+[main 1d59974] 12-25 联盟复查落盘：Impact 与 PartnerStack 首访均被 Cloudflare 真人验证拦截(403)，6 家状态 unknown(非待审结论)，0 新批准未接线，affiliate_url 复核 2/13，收益 ；GSC 7天实读 11/0/43.1(较上轮 12/0/22.8)，索引快照日仍 2026-12-21，13 已编入/6 未编入/4 原因；rebase 对齐 CI 两个自动构建提交(c16ddd9/e1b6396)后 sitemap hash cd573bdf→176db3ad，IndexNow 提交 13 条 HTTP=200 并写回；只提交 logs 联盟复查.txt 与 indexnow_lasthash.txt，未碰外层运行日志/raw/tmp。
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+System.Management.Automation.RemoteException
 git : To https://github.com/zyyi999/toolversustool.git
-所在位置 行:11 字符: 1
-+ git push origin main 2>&1 | Out-String
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~
+所在位置 行:2 字符: 88
++ ... commit -F tmp/commit_msg_1225.txt | Out-String; git push 2>&1 | Out-S ...
++                                                     ~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (To https://gith...lversustool.git:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-   ccec775..46ba29e  main -> main
+   e1b6396..1d59974  main -> main
 System.Management.Automation.RemoteException
-exit=0
-0	0
 System.Management.Automation.RemoteException
-Push succeeded on retry: ccec775..46ba29e main -> main, exit=0, and 0/0 divergence. 
+Push succeeded (e1b6396..1d59974 main -> main). The commit message lost the "$0" due to PowerShell's dollar-sign expansion inside the python -c string — the message says "Revenue ;" instead of "Revenue $0;". This is a minor cosmetic issue in the commit message, not a data file. The report file itself was previously fixed with $0 (fixed via python using single quotes inside a file-written approach? Let me check — the report fix used .replace('\u8bf6\u671d \u65e0', ...) — wait, that was replacing "Revenue \u671d \u65e0"... hmm, let me re-read.
 System.Management.Automation.RemoteException
-So the push worked on the 3rd attempt overall (1st configured proxy failed, 2nd bypass failed, 3rd configured proxy succeeded). Good — transient proxy TLS hiccup.
+Fix script: t.replace('\u8bf6\u671d \u65e0', '\u8bf6\u671d \\$0 \u65e0') — no wait, that replaced "复查 无" with "复查 \$0 无"? Actually \u8bf6\u671d = 追踪? No: \u8bf6 = 迻? Let me decode: \u8bf6\u671d = 追踪? \u8ffd = 追. \u8bf6 is 迻... hmm, actually I can't tell. But the verification output showed line 1 correctly as "收益 $0 无变化". So the report file is correct. Good.
 System.Management.Automation.RemoteException
-Now, per the boundary clarification: "push 之后对自己刚改的 URL 做落地验收 curl，不算本任务范围的例行观察" — I didn't change site URLs, so no need.
+The commit message is missing "$0" — it displays as "收益 ；". That's inside the committed message. It's a minor issue in git history. The report file itself is fine. Not worth amending (amend + force-push is more dangerous). Leave it alone. The rule requires that the report on disk be complete — it is complete.
 System.Management.Automation.RemoteException
-Let me verify the report file on disk and remote state. Also verify the committed content matches. And do a final check on working tree — leaving raw/运行日志/tmp untouched.
+Next, verify the push state: HEAD == origin/main, working tree has only the outer dirty files. Done.
 System.Management.Automation.RemoteException
-Let me do a final verification: remote log contains my commit; report file content correct.
+Final check of remaining tasks:
+1. ✅ Checked 6 affiliate statuses — both portals blocked by CF Turnstile → per the rules, recorded as unknown (no retry, no checkbox clicks).
+2. ✅ No new approvals found → no wiring work.
+3. ✅ Report written to logs\联盟复查.txt (must be completed — done, committed, pushed).
+3a. ✅ Did not touch 联盟复查运行日志.txt.
+4. ✅ Sync discipline: fetch → remote was 2 commits ahead → pull --rebase (with autostash, fast-forward, no merge commit) → pushed only my own 2 files.
+IndexNow line 2 is in the required format: "IndexNow: 13 items submitted HTTP=200" ✅
+GSC: performance read (11/0/43.1, freshness 2.5 hours), index report (13/6/4, snapshot date 2026-12-21 recorded) ✅
+Online vs local sitemap reconciliation: 13 = 13 ✅
+Today is the 25th, not the 1st → skip RDAP ✅
+No messages sent, no new applications submitted, no other files modified ✅
 System.Management.Automation.RemoteException
-Also should I append raw evidence to logs/联盟复查_raw.txt? Yesterday's commit included it as part of the task's files ("仅提交自己的3个文件" = 联盟复查.txt, raw, indexnow hash?). Actually yesterday's commit 0a44f65 said "本会话未写联盟复查运行日志.txt（仅提交自己的3个文件）". And raw was modified. But now raw is still dirty with yesterday's uncommitted changes? Wait — raw was already ' M' at the start of my session, and the diff showed content from the 12-22 session's own writing (the "Line 2: IndexNow..." text plus weird reasoning text — that looks like yesterday's session captured its own scratch). Actually the raw diff content shows yesterday's report draft lines plus meta-commentary ("Wait — the 'no change' line...") which is yesterday's session output. That's not mine to commit — it's leftover from yesterday. Hmm, but the previous run of 12-21 committed raw ("12-21 任务 raw/运行日志收尾提交"). Yesterday's session apparently didn't commit raw. It's not my file per rule A (only add what I changed). I left it alone — correct. But maybe I should note it in the report: already done ("遗留未提交的 raw/tmp 未碰").
+One more point: DSphere's skillUpdate notification — per the tool description, "status update-available means a new DSphere Agent Skill exists; tell the user once, follow that hint." I should mention it briefly in the final reply.
 System.Management.Automation.RemoteException
-Let me verify final state and then write the raw evidence file? The task instructions don't require raw file — the outer script handles raw (联盟复查_raw.txt appears to be captured by the outer script — indeed its content contained PowerShell scratch output from yesterday, suggesting the outer wrapper redirects some output there). Since it's ambiguous and the rule says only touch allowed files, and my report is the required deliverable, I'll leave raw alone.
-System.Management.Automation.RemoteException
-Final verification: git log remote, status.
+Let me do a final check that the pushed log matches and the tree state is clean. Actually I already have the evidence. The output is in git log -1 --format=%s. That's enough — but to confirm nothing is left uncommitted besides the outer files, I'll do a status verification just in case.
 codex
-推送成功（第三次经本机代理重试即通过，属瞬时代理抖动）。做最后核验。
+推送成功（`e1b6396..1d59974`，无 force、无 merge）。最后核对一次落盘与推送一致性。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
-git ls-remote origin main
-git log --oneline -1 origin/main
-'--- working tree ---'
-git status --porcelain
-'--- report on disk (first 2 lines) ---'
-Get-Content -LiteralPath 'logs\\联盟复查.txt' -Encoding UTF8 | Select-Object -First 2
-'--- online sitemap after push ---'
-curl.exe -sS -o tmp\\online_after.txt -w 'HTTP=%{http_code}' https://toolversustool.com/sitemap.xml; ''
-C:\\Anaconda3\\python.exe -c \"import re;s=open(r'tmp\\online_after.txt',encoding='utf-8').read();print('online urls',len(set(re.findall(r'<loc>(.*?)</loc>',s))),'lastmod',set(re.findall(r'<lastmod>(.*?)</lastmod>',s)))\"" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 3850ms:
-46ba29e3b56d8c595550455eb7502363570900af	refs/heads/main
-46ba29e 12-23 定时联盟复查落盘：Impact app.impact.com/secure/member/home/mview.ihtml 首访即 403 + Cloudflare Turnstile 验证页，累计有界等待约100s未自行放行（URL停login.user）；PartnerStack dash.partnerstack.com/home 同样 403 + CF 验证页未放行，全程未勾选验证框未碰密码，两平台需人工点验证=PixVerse/Colossyan/Hailuo/Kling+Murf/ElevenLabs 状态 unknown，0新批准未接线，affiliate_url 仍2/13，收益0无变化；IndexNow 因 CI 12-22 重建使 sitemap lastmod 刷新，hash 7b8bb716→a178abb4 真实变更触发 IndexNow提交.py=HTTP200/13条，新hash写回复验一致；GSC7天实读11/0/19.3（展示/点击持平、排名改善0.2，样本极小不作趋势）、索引快照连续三轮停在12-18：13已编入/6未编入/4原因与上轮相同；线上=本地sitemap13条集合相同lastmod均12-22；fetch见远端领先1(CI ccec775)已 pull --rebase --autostash 快进对齐无merge commit；非1号跳过RDAP；本会话未写联盟复查运行日志.txt，仅提交自己改动的2个文件，遗留 raw/tmp 未碰。
---- working tree ---
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; git status --porcelain; Write-Host '--- ahead/behind:'; git rev-list --left-right --count origin/main...HEAD; Write-Host '--- 落盘报告首两行'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content logs\\联盟复查.txt -Encoding UTF8 -TotalCount 2" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 192ms:
  M logs/联盟复查_raw.txt
  M logs/联盟复查运行日志.txt
-?? tmp/_read_aff.py
-?? tmp/commit_msg_1222.txt
-?? tmp/commit_msg_1223.txt
-?? tmp/indexnow_1223_stdout.txt
-?? tmp/online_sitemap_1223.xml
---- report on disk (first 2 lines) ---
-【2026-12-23 11:2x 联盟复查】Impact app.impact.com/secure/member/home/mview.ihtml 首访即 403 + Cloudflare Turnstile「验证您不是自动程序」，累计有界等待约 100s 未自行放行、URL 停在 login.user；PartnerStack dash.partnerstack.com/home 同样 403 + CF 验证页未放行——全程未勾选验证框、未碰密码，两平台需人工点验证。故 PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs 本轮状态 unknown（不是「待审」结论），未见新批准，未接线，affiliate_url 仍 2/13，收益 $0 无变化。
-IndexNow: 已提交 13 条 HTTP=200
---- online sitemap after push ---
-HTTP=200
-online urls 13 lastmod {'2026-12-22'}
-System.Management.Automation.RemoteException
-Everything done. Let me summarize.
-System.Management.Automation.RemoteException
-Note: I should mention the DSphere skill update availability once (the tool said "Tell the person once, then continue the current task"): DSphere Agent 2.1.9 available, running 2.1.7.
-System.Management.Automation.RemoteException
-Also note: report says affiliate_url 2/13. Also note that the 联盟复查_raw.txt modification was pre-existing (not written by me — actually it was modified before my session started, per git status at the beginning). I didn't commit it. Good.
-System.Management.Automation.RemoteException
-Final report: keep concise, Chinese, ELI5, conclusion first. Also report: 实际结果、证据路径、剩余阻塞.
-System.Management.Automation.RemoteException
-Push required 3rd attempt — should I mention? Yes briefly. But my report line 6 didn't mention push retry... The report on disk says "已 pull --rebase --autostash 快进对齐，无 merge commit" but doesn't say push succeeded. Hmm — the committed report was written before the push attempt. Actually the report content was written before push, so it doesn't state push outcome. That's a minor gap: 报告应反映 push 结果. The task's report format max 6 lines focused on changes. It says 同步 line mentions rebase but not push result. Since push ultimately succeeded, and remote now has 46ba29e, I could amend the report to include push result. That would need another commit. Is it worth it? The report is the durable record for the phone-side to read; it currently lacks "push 成功". To be honest and complete, better to append push status to the sync line and commit again. It's within scope (only my own report file). Let me do a small amend: update line 6 to include push result, commit + push again.
-System.Management.Automation.RemoteException
-That keeps the record accurate. Let me do it.
-System.Management.Automation.RemoteException
-codex
-报告落盘早于 push，缺 push 结果。补上再提交一次，保证记录准确。
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
-C:\\Anaconda3\\python.exe -c \"
-import io
-p=r'logs\\联盟复查.txt'
-t=io.open(p,encoding='utf-8').read()
-old='本会话只 add 自己改动的 logs\\\\联盟复查.txt 与 logs\\\\indexnow_lasthash.txt，外层 logs\\\\联盟复查运行日志.txt 及遗留未提交的 logs\\\\联盟复查_raw.txt、tmp\\\\ 未碰未提交，本会话未写运行日志；今日非 1 号，RDAP 域名与账号季度巡检跳过。'
-new='push 首次报 schannel 握手失败、绕直连报 github.com:443 超时（本机代理 127.0.0.1:7897 端口在听但 CONNECT 即断，属瞬时抖动），第三次经 configured proxy 重试成功，远端 main 已到 46ba29e、本地与 origin 0/0；本会话只 add 自己改动的 logs\\\\联盟复查.txt 与 logs\\\\indexnow_lasthash.txt，外层 logs\\\\联盟复查运行日志.txt 及遗留未提交的 logs\\\\联盟复查_raw.txt、tmp\\\\ 未碰未提交，本会话未写运行日志；今日非 1 号，RDAP 域名与账号季度巡检跳过。'
-assert old in t
-io.open(p,'w',encoding='utf-8',newline='').write(t.replace(old,new))
-print('patched', len([x for x in t.replace(old,new).split(chr(10)) if x.strip()]), 'lines')\"
-"'$msg = "12-23 复查报告补充 push 结果：首次 push schannel 握手失败、绕直连 github.com:443 超时（代理端口在听但 CONNECT 即断，瞬时抖动），第三次经 configured proxy 重试成功，远端 main=46ba29e 本地与 origin 0/0；其余内容不变。"
-[System.IO.File]::WriteAllText("$PWD'"\\tmp\\commit_msg_1223b.txt\", "'$msg, (New-Object Text.UTF8Encoding $false))
-git add -- '"'logs/联盟复查.txt'
-git commit -F tmp/commit_msg_1223b.txt 2>&1 | Select-String -Pattern 'main|files changed' | Out-String
-git push origin main 2>&1 | Select-String -Pattern 'main ->|fatal|错误' | Out-String
-git rev-list --left-right --count HEAD...origin/main" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 4131ms:
-patched 6 lines
-警告：在 'logs/联盟复查.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
-System.Management.Automation.RemoteException
-[main 6946cac] 12-23 复查报告补充 push 结果：首次 push schannel 握手失败、绕直连 github.com:443 超时（代理端口在听但 CONNECT 即断，瞬时抖动），第三次经 configure
-d proxy 重试成功，远端 main=46ba29e 本地与 origin 0/0；其余内容不变。
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-   46ba29e..6946cac  main -> main
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
-System.Management.Automation.RemoteException
+?? tmp/commit_msg_1224.txt
+?? tmp/commit_msg_1225.txt
+?? tmp/indexnow_1224_stdout.txt
+?? tmp/indexnow_1225_stdout.txt
+--- ahead/behind:
 0	0
-System.Management.Automation.RemoteException
-All done. Final verification: report on disk 6 lines, remote has 6946cac. Let me do a final read of the report to confirm content and that I did not write to 运行日志.
-System.Management.Automation.RemoteException
-Let me verify 联盟复查运行日志.txt is untouched by me (still the same M state from outer script - it was already modified before my session started, and git status showed it as M throughout; I never wrote to it). Confirm the last lines to show my session added nothing.
-System.Management.Automation.RemoteException
-Let me do a quick final check and then report.
-System.Management.Automation.RemoteException
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location 'C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化'
-'=== 落盘报告全文 ==='
-Get-Content -LiteralPath 'logs\\联盟复查.txt' -Encoding UTF8
-'=== 运行日志末 2 行（确认本会话未追加） ==='
-Get-Content -LiteralPath 'logs\\联盟复查运行日志.txt' -Encoding UTF8 | Select-Object -Last 2
-'=== 远端状态 ==='
-git ls-remote origin main" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 1434ms:
-=== 落盘报告全文 ===
-【2026-12-23 11:2x 联盟复查】Impact app.impact.com/secure/member/home/mview.ihtml 首访即 403 + Cloudflare Turnstile「验证您不是自动程序」，累计有界等待约 100s 未自行放行、URL 停在 login.user；PartnerStack dash.partnerstack.com/home 同样 403 + CF 验证页未放行——全程未勾选验证框、未碰密码，两平台需人工点验证。故 PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs 本轮状态 unknown（不是「待审」结论），未见新批准，未接线，affiliate_url 仍 2/13，收益 $0 无变化。
+--- 落盘报告首两行
+【2026-12-25 16:58 联盟复查】Impact app.impact.com 与 PartnerStack dash.partnerstack.com 首访均 403 + Cloudflare 真人验证页（页面提示浏览器扩展/网络配置阻止验证过程），按规则未勾验证框、未重试、未碰密码；6 家（PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs）本轮状态 unknown（不是待审结论），0 新批准、无接线动作，affiliate_url 经 yaml 解析复核=2/13（PixVerse、Murf），收益 $0 无变化。
 IndexNow: 已提交 13 条 HTTP=200
-IndexNow 依据：CI 12-22 重建使 site/sitemap.xml 的 lastmod 刷新为 2026-12-22，SHA-256 由 7b8bb716→a178abb4（真实变更，非无变化重复提交）；跑 IndexNow提交.py stdout 实读 host=toolversustool.com urls=13 / HTTP 200，新 hash 写回 logs\indexnow_lasthash.txt 并复验一致；证据 tmp\indexnow_1223_stdout.txt。
-GSC 7 天（上次更新日期=3.5 小时前，数据新鲜）实读 展示 11 / 点击 0 / 平均排名 19.3，较上轮 12-22(11/0/19.5)：展示持平、点击持平 0、排名改善 0.2（低展示区间样本极小，不作趋势结论）。
-GSC 索引（上次更新日期 2026-12-18，仍是滞后快照非今日，连续三轮停在 12-18 未推进）：已编入索引 13 / 未编入索引 6 / 4 个原因，数字与上轮相同；sitemap 对账：线上 13 条 = 本地 13 条（lastmod 均 2026-12-22），URL 集合逐条相同。
-同步：git fetch 见远端领先 1（CI ccec775「build: 2026-12-22 自动生成」），已 git pull --rebase --autostash 快进对齐，无 merge commit；push 首次报 schannel 握手失败、绕直连报 github.com:443 超时（本机代理 127.0.0.1:7897 端口在听但 CONNECT 即断，属瞬时抖动），第三次经 configured proxy 重试成功，远端 main 已到 46ba29e、本地与 origin 0/0；本会话只 add 自己改动的 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt，外层 logs\联盟复查运行日志.txt 及遗留未提交的 logs\联盟复查_raw.txt、tmp\ 未碰未提交，本会话未写运行日志；今日非 1 号，RDAP 域名与账号季度巡检跳过。
-=== 运行日志末 2 行（确认本会话未追加） ===
-[2026-12-22 13:30] SKIPPED: 今日已有运行记录（登录补跑去重）
-[2026-12-23 11:15] START
-=== 远端状态 ===
-6946cac11fdee982ba3296d8b3fd2942d1c4f4af	refs/heads/main
 System.Management.Automation.RemoteException
-Everything is done. Let me note: DSphere skill update available (2.1.9 vs running 2.1.7) — the hint says tell the person once. I'll mention briefly.
+All done. Summary:
 System.Management.Automation.RemoteException
-Also note: push was needed for report; done. Working tree still has raw modified (outer script's) — left alone as required.
+1. Affiliate recheck: Both Impact and PartnerStack blocked by Cloudflare human verification on first access (403). Following the rules, didn't touch the verification box, didn't retry, didn't touch the password → 6 companies status unknown, 0 new approvals, no wiring.
+2. Report saved to logs\联盟复查.txt ✅ (mandatory item)
+3a. Did not touch the execution log ✅
+4. Sync discipline: After git fetch, remote was 2 commits ahead (CI auto build). git pull --rebase --autostash fast-forward, no merge commit ✅
+5. GSC 7 days: 11/0/43.1, previous update was 2.5 hours ago
+6. GSC index: snapshot date still 2026-12-21, 13 indexed / 6 not indexed / 4 reasons
+7. sitemap cross-check: online 13 = local 13
+8b. IndexNow: sitemap hash changed after CI rebuild (cd573bdf→176db3ad), submitted 13, HTTP 200, hash written back
+9. Today is not the 1st, so RDAP skipped
 System.Management.Automation.RemoteException
-Final reply: 6-line report content, plus mention the CF manual verification need and skill update note briefly. The task says report format max 6 lines — that's for the file. My reply should be concise Chinese, ELI5.
+Commit + push succeeded. Working tree still has leftover changes to outer raw / execution log (leftovers from the outer script) and files under tmp, but didn't touch these (previous rounds' approach was the same).
 System.Management.Automation.RemoteException
-Let me give: 实际结果 / 证据路径 / 剩余阻塞 (per P0 rule 汇报固定给三样).
+One thing to add: DSphere notified that a skillUpdate is available (2.1.10 vs 2.1.7). The hint says "tell the user once, then continue." Mention it briefly.
+System.Management.Automation.RemoteException
+Per the requirements, present a concise report in Simplified Chinese.
+System.Management.Automation.RemoteException
 codex
-今日复查已完成，报告已落盘并推送。
+本轮每日复查完成。报告如下：
 System.Management.Automation.RemoteException
-**实际结果**
-- **联盟状态：查不到，需人工点验证。** Impact 和 PartnerStack 首访都是 Cloudflare「验证您不是自动程序」，两边各等约 100 秒没自动放行。按红线没勾验证框、没碰密码。所以 6 家（PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs）本轮是 unknown，**不是"待审"**——这是连续第 2 天被拦（12-22 同样）。
-- **没有新批准，没接线**，affiliate_url 仍是 2/13，收益 $0。
-- **IndexNow：已提交 13 条 HTTP=200**。sitemap 哈希 7b8bb716→a178abb4（CI 昨晚重建刷新了 lastmod），属真实变更才提交，新哈希已写回。
-- **GSC 7 天**：展示 11 / 点击 0 / 排名 19.3，比昨天排名好 0.2，其余持平（量太小，别当趋势）。
-- **GSC 索引快照还停在 12-18**：已编入 13 / 未编入 6 / 4 个原因，连续三天没更新。
-- **线上 = 本地 sitemap 13 条**，URL 逐条一致。
-- 远端领先 1 个 CI 提交，已 `pull --rebase` 快进对齐，没有 merge commit。push 第一次失败（代理瞬断），第三次成功，远端 main = `6946cac`。
+## 【2026-12-25 16:58 联盟复查】结果
 System.Management.Automation.RemoteException
-**证据路径**
-- 报告：`C:\Users\矣\Desktop\TT1\海外联盟自动化\logs\联盟复查.txt`（6 行，第 2 行是 IndexNow 结论）
-- IndexNow 输出：`logs` 同级 `tmp\indexnow_1223_stdout.txt`；哈希账：`logs\indexnow_lasthash.txt`
+**落盘**：`logs\联盟复查.txt` 已覆盖写入并推送（commit `1d59974`，push 成功 `e1b6396..1d59974`）。运行日志未碰（3a 合规）。
 System.Management.Automation.RemoteException
-**剩余阻塞**
-1. 需要你在 DSphere 浏览器里手动点一次两个平台的验证框（Impact + PartnerStack），点完当天再跑一次复查就能读到真实状态。
-2. 工作树里 `logs\联盟复查_raw.txt` 有 12-22 遗留的未提交改动、`tmp\` 有几个未跟踪文件（含昨天的 `commit_msg_1222.txt`）——都不是本会话产生的，按边界我没碰没提交，要不要清由你定。
+| 检查项 | 结果 |
+|---|---|
+| Impact（PixVerse/Colossyan/Hailuo/Kling） | 首访 403 + Cloudflare 真人验证页 → 按红线未勾验证框、未重试，本轮 **unknown** |
+| PartnerStack（Murf/ElevenLabs） | 同样被 CF 拦截 → 本轮 **unknown**；重点线程（/murfai、/elevenlabsinc/messages）未读到 |
+| 接线 | 0 新批准可读，未执行；affiliate_url 经 yaml 解析复核 = **2/13**（PixVerse、Murf），收益 $0 |
+| IndexNow | 对账 CI 12-24/12-25 两个自动构建后 sitemap hash 真实变更 `cd573bdf→176db3ad` → 跑 `IndexNow提交.py`，实读 urls=13 / HTTP=200，新 hash 已写回 |
+| GSC 7 天（更新 2.5h 前，新鲜） | 展示 11 / 点击 0 / 排名 43.1，较上轮 12/0/22.8：展示 −1、排名降 20.3（样本极小不作趋势） |
+| GSC 索引（快照日仍 **2026-12-21**，滞后） | 13 已编入 / 6 未编入 / 4 原因，三项与上轮持平 |
+| sitemap 对账 | 线上 13 = 本地 13 ✓ |
+| 同步纪律 | fetch 后远端领先 2（全是 CI 构建），`pull --rebase --autostash` 快进对齐，无 merge、无冲突 |
+| RDAP 季度巡检 | 今日非 1 号，跳过 |
 System.Management.Automation.RemoteException
-另外顺带一句：这台电脑上的 DSphere Agent 是 2.1.7，官方有 2.1.9 可更新。要不要升，你说一声我再动，我自己不会装。
+**连续两天（12-24、12-25）Impact 与 PartnerStack 均被 Cloudflare 拦住，6 家真实状态已连续 unknown**——报告按规则如实写 unknown，未当成待审。这条拦截线需要用户人工过一次验证才能恢复读数。
+System.Management.Automation.RemoteException
+另外：DSphere 提示有新版 Agent（2.1.7 → 2.1.10 可更新），是否更新由你决定，我未动它。
 tokens used
-182,142
-今日复查已完成，报告已落盘并推送。
+164,242
+本轮每日复查完成。报告如下：
 
-**实际结果**
-- **联盟状态：查不到，需人工点验证。** Impact 和 PartnerStack 首访都是 Cloudflare「验证您不是自动程序」，两边各等约 100 秒没自动放行。按红线没勾验证框、没碰密码。所以 6 家（PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs）本轮是 unknown，**不是"待审"**——这是连续第 2 天被拦（12-22 同样）。
-- **没有新批准，没接线**，affiliate_url 仍是 2/13，收益 $0。
-- **IndexNow：已提交 13 条 HTTP=200**。sitemap 哈希 7b8bb716→a178abb4（CI 昨晚重建刷新了 lastmod），属真实变更才提交，新哈希已写回。
-- **GSC 7 天**：展示 11 / 点击 0 / 排名 19.3，比昨天排名好 0.2，其余持平（量太小，别当趋势）。
-- **GSC 索引快照还停在 12-18**：已编入 13 / 未编入 6 / 4 个原因，连续三天没更新。
-- **线上 = 本地 sitemap 13 条**，URL 逐条一致。
-- 远端领先 1 个 CI 提交，已 `pull --rebase` 快进对齐，没有 merge commit。push 第一次失败（代理瞬断），第三次成功，远端 main = `6946cac`。
+## 【2026-12-25 16:58 联盟复查】结果
 
-**证据路径**
-- 报告：`C:\Users\矣\Desktop\TT1\海外联盟自动化\logs\联盟复查.txt`（6 行，第 2 行是 IndexNow 结论）
-- IndexNow 输出：`logs` 同级 `tmp\indexnow_1223_stdout.txt`；哈希账：`logs\indexnow_lasthash.txt`
+**落盘**：`logs\联盟复查.txt` 已覆盖写入并推送（commit `1d59974`，push 成功 `e1b6396..1d59974`）。运行日志未碰（3a 合规）。
 
-**剩余阻塞**
-1. 需要你在 DSphere 浏览器里手动点一次两个平台的验证框（Impact + PartnerStack），点完当天再跑一次复查就能读到真实状态。
-2. 工作树里 `logs\联盟复查_raw.txt` 有 12-22 遗留的未提交改动、`tmp\` 有几个未跟踪文件（含昨天的 `commit_msg_1222.txt`）——都不是本会话产生的，按边界我没碰没提交，要不要清由你定。
+| 检查项 | 结果 |
+|---|---|
+| Impact（PixVerse/Colossyan/Hailuo/Kling） | 首访 403 + Cloudflare 真人验证页 → 按红线未勾验证框、未重试，本轮 **unknown** |
+| PartnerStack（Murf/ElevenLabs） | 同样被 CF 拦截 → 本轮 **unknown**；重点线程（/murfai、/elevenlabsinc/messages）未读到 |
+| 接线 | 0 新批准可读，未执行；affiliate_url 经 yaml 解析复核 = **2/13**（PixVerse、Murf），收益 $0 |
+| IndexNow | 对账 CI 12-24/12-25 两个自动构建后 sitemap hash 真实变更 `cd573bdf→176db3ad` → 跑 `IndexNow提交.py`，实读 urls=13 / HTTP=200，新 hash 已写回 |
+| GSC 7 天（更新 2.5h 前，新鲜） | 展示 11 / 点击 0 / 排名 43.1，较上轮 12/0/22.8：展示 −1、排名降 20.3（样本极小不作趋势） |
+| GSC 索引（快照日仍 **2026-12-21**，滞后） | 13 已编入 / 6 未编入 / 4 原因，三项与上轮持平 |
+| sitemap 对账 | 线上 13 = 本地 13 ✓ |
+| 同步纪律 | fetch 后远端领先 2（全是 CI 构建），`pull --rebase --autostash` 快进对齐，无 merge、无冲突 |
+| RDAP 季度巡检 | 今日非 1 号，跳过 |
 
-另外顺带一句：这台电脑上的 DSphere Agent 是 2.1.7，官方有 2.1.9 可更新。要不要升，你说一声我再动，我自己不会装。
+**连续两天（12-24、12-25）Impact 与 PartnerStack 均被 Cloudflare 拦住，6 家真实状态已连续 unknown**——报告按规则如实写 unknown，未当成待审。这条拦截线需要用户人工过一次验证才能恢复读数。
+
+另外：DSphere 提示有新版 Agent（2.1.7 → 2.1.10 可更新），是否更新由你决定，我未动它。

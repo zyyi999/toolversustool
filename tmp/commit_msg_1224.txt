@@ -1,0 +1,1 @@
+12-24 联盟复查补跑落盘：GSC 7天实读 12/0/22.8（较上轮 11/0/19.3）；索引快照日 2026-12-21，13 已编入 / 6 未编入 / 4 原因；IndexNow 检测到 sitemap lastmod 12-23 变更，hash a178abb4→cd573bdf，提交 13 条 HTTP=200 并写回；Impact 与 PartnerStack 首访均被 Cloudflare 真人验证拦截，6 家状态 unknown（不是待审结论），0 新批准未接线，收益 $0；只提交 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt，未碰外层运行日志/raw/tmp。
