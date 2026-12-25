@@ -1,6 +1,6 @@
 【2026-12-25 16:58 联盟复查】Impact app.impact.com 与 PartnerStack dash.partnerstack.com 首访均 403 + Cloudflare 真人验证页（页面提示浏览器扩展/网络配置阻止验证过程），按规则未勾验证框、未重试、未碰密码；6 家（PixVerse/Colossyan/Hailuo/Kling + Murf/ElevenLabs）本轮状态 unknown（不是待审结论），0 新批准、无接线动作，affiliate_url 经 yaml 解析复核=2/13（PixVerse、Murf），收益 $0 无变化。
 IndexNow: 已提交 13 条 HTTP=200
-IndexNow 依据：rebase 拉取 CI 12-24/12-25 两次自动构建后 site/sitemap.xml 真实变更（lastmod 刷为 2026-12-24），SHA-256 由 cd573bdf→176db3ad；跑 IndexNow提交.py stdout 实读 host=toolversustool.com urls=13 / HTTP 200 已接收；新 hash 已写回 logs\indexnow_lasthash.txt 并复验一致。
+IndexNow 依据：rebase 拉取 CI 12-24/12-25 两次自动构建后 site/sitemap.xml 真实变更（lastmod 刷为 2026-12-25；c16ddd9=12-24、e1b6396=12-25），SHA-256 由 cd573bdf→176db3ad；跑 IndexNow提交.py stdout 实读 host=toolversustool.com urls=13 / HTTP 200 已接收；新 hash 已写回 logs\indexnow_lasthash.txt 并复验一致。
 GSC 7 天（上次更新日期=2.5 小时前，数据新鲜）实读 展示 11 / 点击 0 / 平均排名 43.1，较上轮 12-24(12/0/22.8)：展示 -1、点击持平 0、平均排名下降 20.3（低展示区间样本极小，不作趋势结论）。
 GSC 索引（上次更新日期 2026-12-21，与上轮同日，仍是滞后快照非今日）：已编入索引 13 / 未编入索引 6 / 4 个原因，三项数字较上轮全部持平；sitemap 对账：线上 13 条 = 本地 sitemap 13 个 <loc>（内容页目录 11 + 首页 + about，口径差为历史固定项）。
 同步：git fetch 后 origin/main 领先 2（c16ddd9、e1b6396 均为 CI 自动构建），已按 D-311③ git pull --rebase --autostash 快进对齐，无 merge commit、无冲突；本轮只改 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt，未碰外层 logs\联盟复查运行日志.txt、logs\联盟复查_raw.txt 与 tmp\ 遗留文件；今日非 1 号，RDAP 与账号季度巡检跳过。
