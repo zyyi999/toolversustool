@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-24, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-25, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -50,7 +50,7 @@ candidates:
   - keyword: "ai video generator from text free"
     intent: "free"
     source: google-suggest
-  - keyword: "hailuo ai video generator free"
+  - keyword: "ai video generator free image to video"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
@@ -79,5 +79,7 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Show HN: LocalLeaf an In-browser PDF, resume, image, and video tools"
+  - "Show HN: Transcript Generator – Zero-storage audio/video and URL to text"
+  - "Show HN: I made a vintage camera simulator because holding them was the point"
   - "Show HN: Open-source video dubbing and lip-sync"
+  - "Show HN: Transcript Generator – Zero-storage audio/video and URL to text"
