@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-25, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-26, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -50,16 +50,16 @@ candidates:
   - keyword: "ai video generator from text free"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free image to video"
+  - keyword: "ai video generator free unlimited"
+    intent: "free"
+    source: google-suggest
+  - keyword: "hailuo ai video generator free"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
     intent: "free"
     source: google-suggest
   - keyword: "capcut ai video generator free"
-    intent: "free"
-    source: google-suggest
-  - keyword: "reelshorts for free"
     intent: "free"
     source: google-suggest
   - keyword: "ai video without watermark free"
@@ -79,7 +79,7 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Show HN: Transcript Generator – Zero-storage audio/video and URL to text"
-  - "Show HN: I made a vintage camera simulator because holding them was the point"
-  - "Show HN: Open-source video dubbing and lip-sync"
-  - "Show HN: Transcript Generator – Zero-storage audio/video and URL to text"
+  - "Ask HN: Non-AI YouTube creators focused on engineering, science, history, etc."
+  - "Show HN: The story of Christmas, rendered with Three.js in your browser (2 MB)"
+  - "Askx – All your LLM subscription in a single Customizable AI Harness"
+  - "King Video: Free AI Video Generator Online"
