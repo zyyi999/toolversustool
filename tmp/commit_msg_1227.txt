@@ -1,0 +1,1 @@
+12-27 联盟复查补写：11:15 定时轮 exit=1073807364 半途中断（IndexNow 已提交 13 条 HTTP=200，hash 176db3ad→b6ece4f6，GSC 读数完成但报告未落盘），14:2x 人工复核补齐六行；GSC 7天 21/0/48.3（较上轮 14/0/36.8，区间 12-19~12-25），索引快照仍 2026-12-21（13 已编入/6 未编入/4 原因）；Impact 与 PartnerStack 直连复测 403 → 6 家 unknown（连续第 3 轮），affiliate_url 2/13，收益 $0；线上=本地 sitemap 13 条（lastmod 2026-12-26）；只提交 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt，未碰外层运行日志。

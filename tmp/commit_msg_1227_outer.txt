@@ -1,0 +1,1 @@
+12-27 任务外层证据文件收尾提交（用户批准）：logs/联盟复查_raw.txt、logs/联盟复查运行日志.txt（11:15 定时轮 exit=1073807364 半途中断的 raw 与 START/WARN/END 运行日志）、tmp/commit_msg_1227.txt、tmp/commit_msg_1227_outer.txt 入库；报告正文与 hash 已先行提交 7db1c7f。
