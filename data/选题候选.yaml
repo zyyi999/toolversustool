@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-26, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-27, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -47,10 +47,10 @@ candidates:
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator from text free"
+  - keyword: "ai video generator free unlimited"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free unlimited"
+  - keyword: "ai video generator from text free"
     intent: "free"
     source: google-suggest
   - keyword: "hailuo ai video generator free"
@@ -79,7 +79,9 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Ask HN: Non-AI YouTube creators focused on engineering, science, history, etc."
-  - "Show HN: The story of Christmas, rendered with Three.js in your browser (2 MB)"
-  - "Askx – All your LLM subscription in a single Customizable AI Harness"
-  - "King Video: Free AI Video Generator Online"
+  - "Show HN: Pixel-perfect pixel art games using OpenAI and Claude Code – AMA"
+  - "WorldFlow – Large-scale Text-to-Video Generation in Representation Space"
+  - "Ask HN: What skills do you want to develop or improve in 2027?"
+  - "Show HN: Pixel-perfect pixel art games using OpenAI and Claude Code – AMA"
+  - "WorldFlow – Large-scale Text-to-Video Generation in Representation Space"
+  - "Show HN: PolymerVCS – A from-the-ground-up VCS designed for game dev"
