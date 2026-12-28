@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-27, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-28, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -41,13 +41,7 @@ candidates:
   - keyword: "ai video generator free"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free online"
-    intent: "free"
-    source: google-suggest
   - keyword: "ai video generator free no sign up"
-    intent: "free"
-    source: google-suggest
-  - keyword: "ai video generator free unlimited"
     intent: "free"
     source: google-suggest
   - keyword: "ai video generator from text free"
@@ -79,9 +73,4 @@ candidates:
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Show HN: Pixel-perfect pixel art games using OpenAI and Claude Code – AMA"
-  - "WorldFlow – Large-scale Text-to-Video Generation in Representation Space"
-  - "Ask HN: What skills do you want to develop or improve in 2027?"
-  - "Show HN: Pixel-perfect pixel art games using OpenAI and Claude Code – AMA"
-  - "WorldFlow – Large-scale Text-to-Video Generation in Representation Space"
-  - "Show HN: PolymerVCS – A from-the-ground-up VCS designed for game dev"
+  - "Show HN: Yeufonic – Local AI music studio with an editable score (YuE2)"
