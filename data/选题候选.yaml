@@ -1,4 +1,4 @@
-# 选题候选 (自动生成于 2026-12-30, 不要手工编辑此文件)
+# 选题候选 (自动生成于 2026-12-31, 不要手工编辑此文件)
 # 人工/AI 审核后才写进 data\topics.yaml
 
 candidates:
@@ -32,6 +32,9 @@ candidates:
   - keyword: "kling ai pricing"
     intent: "pricing"
     source: google-suggest
+  - keyword: "kling ai 4.5 preview"
+    intent: "review"
+    source: google-suggest
   - keyword: "reelshort reviews"
     intent: "review"
     source: google-suggest
@@ -41,13 +44,13 @@ candidates:
   - keyword: "ai video generator free"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator free online"
-    intent: "free"
-    source: google-suggest
   - keyword: "ai video generator free no sign up"
     intent: "free"
     source: google-suggest
-  - keyword: "ai video generator from text free"
+  - keyword: "ai video generator from image free"
+    intent: "free"
+    source: google-suggest
+  - keyword: "hailuo ai video generator free"
     intent: "free"
     source: google-suggest
   - keyword: "kling ai free"
@@ -65,12 +68,11 @@ candidates:
   - keyword: "short drama apps free download"
     intent: "free"
     source: google-suggest
-  - keyword: "short drama app free no ads"
+  - keyword: "short drama apps that are actually free"
     intent: "free"
     source: google-suggest
-  - keyword: "short drama apps that are actually free"
+  - keyword: "short drama app free no ads"
     intent: "free"
     source: google-suggest
 
 recent_signals:  # Hacker News 近 30 天, 新工具=竞争少的窗口
-  - "Show HN: V-NOC, a graph-based coding environment inspired by Smalltalk"
