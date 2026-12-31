@@ -1,0 +1,5 @@
+﻿12-28 联盟复查：Impact 与 PartnerStack 均被 Cloudflare 403 真人验证拦住（DSphere 首访即挑战页 URL 跳 login.user / PS /home 与两家 /messages 直连 403，按红线未勾验证框、未重试、未碰密码）→ 6 家本轮 unknown（连续第 4 轮读不到，非待审结论），0 新批准、无接线；affiliate_url 2/13（PixVerse、Murf），earnings.csv 末行仍 12-09，收益 $0。
+IndexNow: 已提交 13 条 HTTP=200（rebase 取到 CI 构建 e7158aa 后 site/sitemap.xml SHA-256 由 b6ece4f6 变 93997a07，与 lasthash 不同才跑，实读 HTTP 200，新 hash 已写回）。
+GSC 7 天 19/0/52（上轮 21/0/48.3：展示 -2、点击持平 0、排名恶化 11.7，低样本不作趋势）；索引快照上次更新日期由 12-21 前进到 12-25，已编入 13 / 未编入 6 / 4 个原因三项持平。
+线上 sitemap=13 条 lastmod 12-27，去 CRLF 后 SHA-256 与本地仓库 blob 一致（差异仅 git autocrlf 换行）；本地 14 个 index.html=首页+13 内容页，/go/ 跳转页不进 sitemap。
+同步：fetch 后 origin 领先 1（CI e7158aa）已 pull --rebase --autostash fast-forward，无 merge commit；本轮只改 logs/联盟复查.txt 与 logs/indexnow_lasthash.txt，未碰外层 logs/联盟复查运行日志.txt。今日非 1 号，RDAP 与账号季度巡检跳过。

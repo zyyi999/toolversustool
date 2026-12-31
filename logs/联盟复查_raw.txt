@@ -1,200 +1,200 @@
-﻿    data=json.dumps(payload).encode("utf-8"),
-    headers={"Content-Type": "application/json; charset=utf-8",
-             "User-Agent": "toolversustool-indexnow/1.0"},
-    method="POST")
-try:
-    with urllib.request.urlopen(req, timeout=30) as r:
-        print("HTTP %d —— IndexNow 已接收" % r.status)
-except urllib.error.HTTPError as e:
-    body = e.read(200).decode("utf-8", "replace")
-    print("HTTP %d %s" % (e.code, body))
-    sys.exit(1 if e.code not in (200, 202) else 0)
-except Exception as e:
-    print("网络失败: %s %s" % (type(e).__name__, e))
-    sys.exit(1)
+﻿System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
-The script posts sitemap URLs to IndexNow — this is the J-02 exempted technical ping. Run it.
 System.Management.Automation.RemoteException
+报告已落盘，6 行。第 2 行是 IndexNow 结论。
+System.Management.Automation.RemoteException
+现在需要 commit + push 这两个文件。按纪律：只 add 自己改的文件（logs/联盟复查.txt 和 logs/indexnow_lasthash.txt）。先看 git status 确认。
+System.Management.Automation.RemoteException
+commit 信息写 UTF-8 文件用 -F。
+System.Management.Automation.RemoteException
+注意：树里有外层脚本改的 logs/联盟复查_raw.txt 和 logs/联盟复查运行日志.txt —— 不提交它们（上轮也是这么处理的）。
+System.Management.Automation.RemoteException
+先 git status 检查。
 codex
-脚本行为符合 J-02 豁免定义（仅向 api.indexnow.org 技术 ping，无账号身份、无对外承诺）。执行。
+报告已落盘（6 行，第 2 行为 IndexNow 结论）。现在按纪律只提交我自己改的两个文件。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; C:\\Anaconda3\\python.exe IndexNow提交.py 2>&1 | Out-String" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 2935ms:
-host=toolversustool.com urls=13 key=c80add0d...
-HTTP 200 ���� IndexNow �ѽ���
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git status --porcelain; Write-Output \"---DIFF-STAT-MINE---\"; git diff --stat -- logs/联盟复查.txt logs/indexnow_lasthash.txt" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 358ms:
+ M logs/indexnow_lasthash.txt
+ M logs/联盟复查.txt
+ M logs/联盟复查_raw.txt
+ M logs/联盟复查运行日志.txt
+?? tmp/_online_sitemap.xml
+?? tmp/_online_sitemap_1229.xml
+?? tmp/_online_sitemap_1230.xml
+?? tmp/_online_sitemap_1231.xml
+?? tmp/_q1.py
+?? tmp/_q2.py
+?? tmp/_q7.py
+?? tmp/_w.py
+?? tmp/commit_msg_1228.txt
+?? tmp/commit_msg_1229.txt
+?? tmp/commit_msg_1230.txt
+---DIFF-STAT-MINE---
+警告：在 'logs/联盟复查.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
+ logs/indexnow_lasthash.txt |  2 +-
+ logs/联盟复查.txt          | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 System.Management.Automation.RemoteException
+Only my two files staged; the other modified files (联盟复查_raw.txt, 联盟复查运行日志.txt) belong to the outer script — do not add. tmp/ untracked — do not add.
 System.Management.Automation.RemoteException
-IndexNow 提交成功 HTTP 200。现在写回 hash 文件。
+Commit message via UTF-8 file with -F. Write commit msg to tmp (that's the convention from previous days: tmp/commit_msg_1230.txt). I'll write tmp/commit_msg_1231.txt.
 System.Management.Automation.RemoteException
+Wait — "除接线四步外，禁止改动任何其他文件". Writing a commit message file into tmp/ — previous days did exactly that (commit_msg_1228/1229/1230.txt exist), and tmp/ is untracked scratch. This is consistent with established practice and not a tracked-file change. Fine.
+System.Management.Automation.RemoteException
+Then push.
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Content -LiteralPath logs\\indexnow_lasthash.txt -Value \"b6ece4f6be1d2131c967f0d8462aa2d627175255cc2d02f4d99d026931902925\" -Encoding UTF8 -NoNewline; Get-Content logs\\indexnow_lasthash.txt -Encoding UTF8" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 125ms:
-b6ece4f6be1d2131c967f0d8462aa2d627175255cc2d02f4d99d026931902925
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; "'$msg = "chore(复查): 2026-12-31 联盟复查报告 + IndexNow hash 更新`n`n- Impact/PartnerStack 双双被 Cloudflare 拦住(连续第7轮), 6 家状态本轮 unknown, 未点验证框未重试`n- IndexNow: sitemap hash 变化(CI 8f9362e 改 lastmod) -> 提交 13 条 HTTP=200, hash 已写回`n- GSC 7天 展示29/点击0/排名62.6; 索引报告(快照 2026-12-28) 已编入13/未编入6/4原因`n- 未接线、未改 data/products.yaml 与 site'"\\\"; [IO.File]::WriteAllText(\""'$PWD'"\\tmp\\commit_msg_1231.txt\", "'$msg, (New-Object Text.UTF8Encoding($false))); git add -- "logs/联盟复查.txt" "logs/indexnow_lasthash.txt"; git status --porcelain; Write-Output "---COMMIT---"; git commit -F "tmp/commit_msg_1231.txt" 2>&1 | Out-String' in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 573ms:
+警告：在 'logs/联盟复查.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
+M  logs/indexnow_lasthash.txt
+M  logs/联盟复查.txt
+ M logs/联盟复查_raw.txt
+ M logs/联盟复查运行日志.txt
+?? tmp/_online_sitemap.xml
+?? tmp/_online_sitemap_1229.xml
+?? tmp/_online_sitemap_1230.xml
+?? tmp/_online_sitemap_1231.xml
+?? tmp/_q1.py
+?? tmp/_q2.py
+?? tmp/_q7.py
+?? tmp/_w.py
+?? tmp/commit_msg_1228.txt
+?? tmp/commit_msg_1229.txt
+?? tmp/commit_msg_1230.txt
+?? tmp/commit_msg_1231.txt
+---COMMIT---
+[main c0c4566] chore(复查): 2026-12-31 联盟复查报告 + IndexNow hash 更新
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 System.Management.Automation.RemoteException
-IndexNow HTTP 200 已接收，13 条。现在写回 hash 文件。
 System.Management.Automation.RemoteException
-然后写报告。
-System.Management.Automation.RemoteException
-报告格式：最多 6 行，第一行带时间戳，第二行必须 IndexNow 结论。
-System.Management.Automation.RemoteException
-内容梳理：
-1. 第一行（时间戳 + 联盟复查结论）：Impact 与 PartnerStack 首访均 403 + CF 真人验证页（各等待 20s/25s 未自动放行），未点验证框、未重试、未碰密码；6 家状态 unknown（连续第 3 轮读不到），0 新批准、无接线动作，affiliate_url=2/13（PixVerse、Murf），收益 $0。
-2. IndexNow: 已提交 13 条 HTTP=200
-   依据：rebase 后 CI 构建 f450859 把 sitemap lastmod 更新到 12-26，SHA-256 由 176db3ad… 变为 b6ece4f6…，与 indexnow_lasthash.txt 不同 → 跑 IndexNow提交.py（HTTP 200），新 hash 已写回。
-3. GSC 7 天（区间 12-19~12-25，上次更新 3.5 小时前）实读 展示 21 / 点击 0 / 平均排名 48.3，较上轮 12-26（14/0/36.8）：展示 +7、点击持平 0、平均排名恶化 11.5。
-4. GSC 索引（上次更新日期 2026-12-21，连续第 4 轮同日，仍是滞后快照非今日）：已编入 13 / 未编入 6 / 4 个原因，三项持平；未编入明细 重复无独特内容 3 + noindex 1 + robots.txt 屏蔽 1 + 备用网页 1。
-5. sitemap 对账 + 同步：线上 sitemap 13 条 = 本地 13 个 <loc>（site 下 index.html 14 个含首页外多 1 个，需注意口径 —— 上轮怎么算的？上轮写"13 条=本地 13 个 <loc>"）。我这次也按同口径。同步：git fetch 后远端领先 1（CI f450859），已 --rebase fast-forward 无 merge commit；本轮只改 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt，未碰外层运行日志；今日非 1 号，RDAP 巡检跳过。
-System.Management.Automation.RemoteException
-行数控制：要求最多 6 行。我把上面合并：
-行1 时间戳+联盟结论
-行2 IndexNow（必须独立第2行）
-行3 IndexNow 依据（这算额外行... 上轮把依据单独成行，共 6 行，符合要求）
-行4 GSC 7天
-行5 GSC 索引
-行6 对账+同步+巡检
-System.Management.Automation.RemoteException
-正好 6 行。
-System.Management.Automation.RemoteException
-注意 site 目录 index.html 计数是 14 而 sitemap 是 13。需要说明这个差异吗？上轮报告写"线上 sitemap curl 对账 13 条=本地 13 个 <loc>"。我这次实测 site 下有 14 个 index.html。这可能是有一个页面未进 sitemap（比如 404.html 或某个 noindex 页面）。为准确，我应该核查一下，因为对账是本任务要求（"读线上 sitemap 条数并与本地 site\ 内容页数对账"）。
-System.Management.Automation.RemoteException
-让我快速查这 14 个 index.html 对应的目录，与 sitemap 13 条 URL 比对，找出多的那一个。这属于 curl/本地对账，可以做。
-System.Management.Automation.RemoteException
-然后写报告、commit（只 add 我的两个文件）、push。
-System.Management.Automation.RemoteException
-先做对账。
-System.Management.Automation.RemoteException
+Commit 成功，只含 2 个文件。现在 push。按 D-120 / AGENTS.md，push 失败时用绕代理命令。先 fetch 确认远端没有再领先。
 codex
-IndexNow HTTP=200（13 条）。先补一步对账口径核查：site 下有 14 个 index.html 但 sitemap 只 13 条。
+提交只含我的 2 个文件。推送前先确认远端未再领先。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$dirs=Get-ChildItem site -Recurse -Filter index.html | ForEach-Object { $rel=$_.Directory.Name; if($rel -eq '"'site'){'ROOT'}else{"'$rel} }; $loc=(Select-String -Path site'"\\sitemap.xml -Pattern '<loc>https://toolversustool\\.com/(["'^/]*)/?'"' -AllMatches).Matches | ForEach-Object { if("'$_.Groups[1].Value){$_.Groups[1].Value}else{'"'ROOT'} }; \"== site dirs ==\"; "'$dirs | Sort-Object; "== sitemap slugs =="; $loc | Sort-Object; "== in dirs not in sitemap =="; Compare-Object $dirs $loc | Where-Object {$_.SideIndicator -eq '"'<='} | ForEach-Object {"'$_.InputObject}; "== in sitemap not in dirs =="; Compare-Object $dirs $loc | Where-Object {$_.SideIndicator -eq '"'=>'} | ForEach-Object {"'$_.InputObject}' in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 208ms:
-== site dirs ==
-best-ai-video-generator-no-watermark
-capcut-ai-vs-pixverse
-colossyan-vs-synthesia
-how-to-make-ai-video-for-tiktok
-kling-ai-vs-hailuo-ai
-murf
-murf-vs-elevenlabs
-pixverse
-pixverse-pricing-2026
-pixverse-vs-hailuo-vs-kling
-reelshort-vs-dramabox-creator-payout
-ROOT
-speechify-vs-elevenlabs-vs-murf
-synthesia-review-2026
-== sitemap slugs ==
-<
-about<
-best-ai-video-generator-no-watermark
-capcut-ai-vs-pixverse
-colossyan-vs-synthesia
-how-to-make-ai-video-for-tiktok
-kling-ai-vs-hailuo-ai
-murf-vs-elevenlabs
-pixverse-pricing-2026
-pixverse-vs-hailuo-vs-kling
-reelshort-vs-dramabox-creator-payout
-speechify-vs-elevenlabs-vs-murf
-synthesia-review-2026
-== in dirs not in sitemap ==
-ROOT
-murf
-pixverse
-== in sitemap not in dirs ==
-<
-about<
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git fetch origin 2>"'$null; git rev-list --left-right --count HEAD...origin/main; Write-Output "---PUSH---"; git push origin main 2>&1 | Out-String; Write-Output "PUSH_EXIT=$LASTEXITCODE"' in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 4330ms:
+1	0
+---PUSH---
+git : To https://github.com/zyyi999/toolversustool.git
+所在位置 行:2 字符: 145
++ ... in/main; Write-Output "---PUSH---"; git push origin main 2>&1 | Out-S ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...lversustool.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   8f9362e..c0c4566  main -> main
 System.Management.Automation.RemoteException
-正则被 XML 属性污染了（"about<" 之类的假 slug，说明我的正则把某些行的 href 也匹配了？实际上是 sitemap 里 <loc> 之后可能没匹配到 —— 输出出现 `<` 和 `about<`，说明我的 AllMatches 正则跨行了。不重要，关键结论：
+PUSH_EXIT=0
 System.Management.Automation.RemoteException
-site 有 14 个 index.html：ROOT + 13 个目录，其中 murf 和 pixverse 是工具主页（不进 sitemap 的可能是 2 个），sitemap 有 about 页（不在目录列表？about 应该是 site/about/index.html —— 但目录列表里没有 about！）。
+Push 成功。verify: HEAD == origin/main。让我快速验证。
 System.Management.Automation.RemoteException
-嗯，说明我的正则匹配有偏差。让我更简单地核对：直接统计 sitemap 的 loc 数（13）和 site 目录数（14）。上轮报告写的是"线上 sitemap curl 对账 13 条=本地 13 个 <loc>"。上轮没有做内容页数对账（14 个 index.html）。任务第 8 条要求："读线上 sitemap 条数并与本地 site\ 内容页数对账"。
+另外，报告首行时间戳我写了 "11:3x" — 实际时间？当前时间大约在 UTC 03:15 之后，即北京 11:15+。我实际执行时间大概是 11:15-11:25 之间。我写 11:3x 可能不准。让我核对一下当前时间，并如果偏差就修正报告（避免伪造时间戳）。
 System.Management.Automation.RemoteException
-线上 13 条、本地 sitemap 13 条；本地 site 有 14 个 index.html。差 1 = 首页 ROOT（sitemap 里 ROOT 是第一个 loc https://toolversustool.com/ ，所以 ROOT 已在 13 条内）。那么 14 个 index.html 中有：ROOT + 13 子目录 = 14。sitemap 13 条包含 ROOT，则子目录应有 12 条 —— 但子目录有 13 个。所以有 1 个子目录不在 sitemap。
-System.Management.Automation.RemoteException
-需要精确核对。让我用干净的解析方式（Python）来做，避免正则污染。
-exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; C:\\Anaconda3\\python.exe -c \"import re,io,pathlib;sm=io.open('site/sitemap.xml',encoding='utf-8').read();loc=re.findall(r'<loc>(["'^<]+)</loc>'"',sm);slugs=[u.rstrip('/').split('/',3)[-1] if u.rstrip('/').count('/')>=3 else '' for u in loc];slugs=[p.rstrip('/').split('://',1)[1].split('/',1)[1] if '/' in p.split('://',1)[1] else '' for p in loc];html=sorted(str(p.parent.relative_to('site')).replace('\\\\','/') for p in pathlib.Path('site').rglob('index.html'));print('sitemap_count',len(loc));print('html_count',len(html));s=set(slugs);h=set('' if x=='.' else x for x in html);print('in_html_not_sitemap',sorted(h-s));print('in_sitemap_not_html',sorted(s-h))\"" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- exited 1 in 200ms:
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-    import re,io,pathlib;sm=io.open('site/sitemap.xml',encoding='utf-8').read();loc=re.findall(r'<loc>([^<]+)</loc>',sm);slugs=[u.rstrip('/').split('/',3)[-1] if u.rstrip('/').count('/')>=3 else '' for u in loc];slugs=[p.rstrip('/').split('://',1)[1].split('/',1)[1] if '/' in p.split('://',1)[1] else '' for p in loc];html=sorted(str(p.parent.relative_to('site')).replace('\\','/') for p in pathlib.Path('site').rglob('index.html'));print('sitemap_count',len(loc));print('html_count',len(html));s=set(slugs);h=set('' if x=='.' else x for x in html);print('in_html_not_sitemap',sorted(h-s));print('in_sitemap_not_html',sorted(s-h))
-                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
-IndexError: list index out of range
-System.Management.Automation.RemoteException
-PowerShell 正则出问题了。改用干净的 python 脚本文件做对账，避免复杂命令行转义（项目规则也要求复杂逻辑落成 .py）。
-System.Management.Automation.RemoteException
-不过对账本身用简单的方式即可：直接列出 sitemap 的 loc，以及 site 下 index.html 的相对目录。写个临时 .py。
-System.Management.Automation.RemoteException
-但注意：规则说"除接线四步外，禁止改动任何其他文件"。临时脚本写进 tmp 目录是可以的（P1 Windows 命令习惯：临时脚本和产物写进工作区或临时目录）。我写到 $env:TEMP。
-System.Management.Automation.RemoteException
+用 Get-Date 查。
 codex
-PowerShell 转义把对账搞乱了，按项目规则改用临时 .py 做精确对账。
+推送成功。核对本机真实时间，确保报告时间戳不失真。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; "'$p=Join-Path $env:TEMP '"'ttof_check.py'; @'
-import re, io, pathlib
-sm = io.open(\"site/sitemap.xml\", encoding=\"utf-8\").read()
-loc = re.findall(r\"<loc>(["'^<]+)</loc>", sm)
-def slug(u):
-    p = u.split("://", 1)[1]
-    p = p.split("/", 1)[1] if "/" in p else ""
-    return p.strip("/")
-slugs = [slug(u) for u in loc]
-html = sorted(("" if str(pp.parent.relative_to("site")) == "." else str(pp.parent.relative_to("site")).replace("'"\\\\\\\\\", \"/\"))
-              for pp in pathlib.Path(\"site\").rglob(\"index.html\"))
-hs = set(html)
-ss = set(slugs)
-print(\"sitemap_count\", len(loc), \"unique\", len(ss))
-print(\"html_count\", len(html))
-print(\"in_html_not_sitemap\", sorted(hs - ss))
-print(\"in_sitemap_not_html\", sorted(ss - hs))
-print(\"slugs\", sorted(ss))
-'@ | Set-Content -Path "'$p -Encoding UTF8; C:'"\\Anaconda3\\python.exe "'$p 2>&1 | Out-String' in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 366ms:
-sitemap_count 13 unique 13
-html_count 14
-in_html_not_sitemap ['go\\murf', 'go\\pixverse']
-in_sitemap_not_html ['about']
-slugs ['', 'about', 'best-ai-video-generator-no-watermark', 'capcut-ai-vs-pixverse', 'colossyan-vs-synthesia', 'how-to-make-ai-video-for-tiktok', 'kling-ai-vs-hailuo-ai', 'murf-vs-elevenlabs', 'pixverse-pricing-2026', 'pixverse-vs-hailuo-vs-kling', 'reelshort-vs-dramabox-creator-payout', 'speechify-vs-elevenlabs-vs-murf', 'synthesia-review-2026']
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; Get-Date -Format \"yyyy-MM-dd HH:mm:ss\"; Write-Output \"---SYNC---\"; git fetch origin 2>"'$null; git rev-list --left-right --count HEAD...origin/main' in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 1150ms:
+2026-12-31 11:19:13
+---SYNC---
+0	0
+System.Management.Automation.RemoteException
+真实时间 11:19，我报告里写的是「11:3x」——这不对，时间戳超前了。必须修正为真实时间 11:1x。这是我自己的口径纪律（不许伪造）。修正报告首行并重提交（amend 或新提交？已 push，用新提交更稳，但 amend + force push 属于破坏性操作，禁止。用新提交覆盖首行时间戳即可，不过那样会有两条提交记录。更简洁：直接改文件，追加一次小提交。
+System.Management.Automation.RemoteException
+其实更好：直接改文件后 commit --amend 需要 force push，禁止。所以追加提交。
+System.Management.Automation.RemoteException
+但要谨慎：改首行时间戳为 11:1x，同时正文里也有 "11:3x" 引用？正文里没有其它 11:3x 引用（只有首行）。检查一下：正文有 "上轮 12-30(25/0/60.7)"，没有 11:3x。首行有 "11:3x"。改它。
+System.Management.Automation.RemoteException
+另外 GSC 那行我写「上次更新日期=3小时前」这是页面原文，可以。
+System.Management.Automation.RemoteException
+修正后追加提交并 push。
+codex
+报告首行时间戳写成了 11:3x，实测本机时间是 11:19 —— 这是失真的记账，必须改。
 System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
-对账结果：
-- sitemap 13 条，本地 index.html 14 个。
-- 差异是 `go/murf`、`go/pixverse`（联盟跳转页，本就不该进 sitemap，属设计如此）和 `about`（在 sitemap 里但本地没有 index.html？需确认 about 是 about/index.html 还是 about.html）。
-System.Management.Automation.RemoteException
-检查 about 页面存在形式。若 about.html 存在，则 sitemap 13 条中 about 对应 about.html 而不是目录 index.html，我按 index.html 统计所以漏了。这就是口径差异，非缺页。让我确认。
-System.Management.Automation.RemoteException
-另外线上 sitemap 是否与本地一致（已 rebase 后本地=远端 f450859，但线上 Cloudflare Pages 是否已部署该构建？需 curl 对比）。上轮经验：CI 推送后需部署。检查线上 sitemap hash/条数。
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; Get-ChildItem site\\about -ErrorAction SilentlyContinue | Select-Object -First 3 Name; Test-Path site\\about.html; "'$r=Invoke-WebRequest -Uri https://toolversustool.com/sitemap.xml -UseBasicParsing; $loc=@(([regex]::Matches($r.Content,'"'<loc>(["'^<]+)</loc>'"')).Groups | Where-Object {"'$_.Name -eq '"'1'} | ForEach-Object {"'$_.Value}); "online_count=" + $loc.Count; $loc | ForEach-Object { $_ -replace '"'https://toolversustool.com','' } | Sort-Object" in C:\Users\矣\Desktop\TT1\海外联盟自动化
- succeeded in 839ms:
-True
-online_count=13
-/
-/about
-/best-ai-video-generator-no-watermark/
-/capcut-ai-vs-pixverse/
-/colossyan-vs-synthesia/
-/how-to-make-ai-video-for-tiktok/
-/kling-ai-vs-hailuo-ai/
-/murf-vs-elevenlabs/
-/pixverse-pricing-2026/
-/pixverse-vs-hailuo-vs-kling/
-/reelshort-vs-dramabox-creator-payout/
-/speechify-vs-elevenlabs-vs-murf/
-/synthesia-review-2026/
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; "'$p = "logs'"\\联盟复查.txt\"; "'$t = [IO.File]::ReadAllText($p); $t2 = $t.Replace("【2026-12-31 11:3x 联盟复查】","【2026-12-31 11:19 联盟复查】"); if($t2 -eq $t){ Write-Output "NO_CHANGE" } else { [IO.File]::WriteAllText($p, $t2, (New-Object Text.UTF8Encoding($false))); Write-Output "FIXED" }; (Get-Content -LiteralPath $p -Encoding UTF8 -TotalCount 1).Substring(0,26); Write-Output "---GREP-113x---"; (Select-String -LiteralPath $p -Pattern '"'11:3x' -Encoding UTF8 | Measure-Object).Count" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 193ms:
+FIXED
+【2026-12-31 11:19 联盟复查】Imp
+---GREP-113x---
+0
 System.Management.Automation.RemoteException
-Site/ 有 14 个 index.html：其中 go/murf 与 go/pixverse 是跳转页（不收录进 sitemap，符合常规），而 sitemap 含 /about 但 site 下无 about/index.html？我需要确认 about 是否存在。等等，"in_sitemap_not_html" 包含 'about'。检查 site/about 目录。
+Now the timestamp is corrected. Note: the report contains "11:3x" nowhere now. But I had another occurrence? Let me check - in the report I wrote "较上轮 12-30(25/0/60.7)" — wait, my previous report from 12-30 said 展示 25 / 点击 0 / 平均排名 60.7. Yes that's correct from last round's report.
 System.Management.Automation.RemoteException
-线上 sitemap 有 /about。本地 site 无 about/index.html。这可能是 about 页以不同文件名存在，或者是产物缺失。但我的规则是"线上 sitemap 条数与本地 site 内容页数对账"。之前的报告口径是 "13 条"。让我快速确认 site/about 是否存在。
-System.Management.Automation.RemoteException
-这属于排查，不改文件。快速看一下。
+Now commit the fix and push. Only my file.
 exec
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-ChildItem site\\about -ErrorAction SilentlyContinue | Select-Object Name; \"== about online ==\"; (Invoke-WebRequest -Uri https://toolversustool.com/about -UseBasicParsing).StatusCode; \"== html in site/about ==\"; Test-Path site\\about\\index.html" in C:\Users\矣\Desktop\TT1\海外联盟自动化
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "cd \"C:\\Users\\矣\\Desktop\\TT1\\海外联盟自动化\"; git add -- \"logs/联盟复查.txt\"; Set-Content -LiteralPath \"tmp\\commit_msg_1231b.txt\" -Value \"fix(复查): 报告时间戳改为实测 11:19（原写 11:3x 失真）\" -Encoding UTF8; git commit -F \"tmp\\commit_msg_1231b.txt\" 2>&1 | Out-String; git fetch origin 2>"'$null; git rev-list --left-right --count HEAD...origin/main; git push origin main 2>&1 | Out-String; Write-Output "PUSH_EXIT=$LASTEXITCODE"; git status --porcelain -- logs data site' in C:\Users\矣\Desktop\TT1\海外联盟自动化
+ succeeded in 10682ms:
+警告：在 'logs/联盟复查.txt' 的工作拷贝中，下次 Git 处理时 LF 将被 CRLF 替换
+[main 1769468] ﻿fix(复查): 报告时间戳改为实测 11:19（原写 11:3x 失真）
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+System.Management.Automation.RemoteException
+1	0
+git : To https://github.com/zyyi999/toolversustool.git
+所在位置 行:2 字符: 321
++ ... t-right --count HEAD...origin/main; git push origin main 2>&1 | Out-S ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...lversustool.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   c0c4566..1769468  main -> main
+System.Management.Automation.RemoteException
+PUSH_EXIT=0
+ M logs/联盟复查_raw.txt
+ M logs/联盟复查运行日志.txt
+System.Management.Automation.RemoteException
+Everything is done. Final state: HEAD pushed, working tree only has outer-script files modified (not mine).
+System.Management.Automation.RemoteException
+Note: commit message file had BOM (shown as ﻿) - minor, not an issue.
+System.Management.Automation.RemoteException
+Let me write the final report (max 6 lines, first line with timestamp, second line IndexNow conclusion).
+System.Management.Automation.RemoteException
+I should keep the reply concise per ELI5 style, but the report format is specified: max 6 lines. Let me output the report.
+System.Management.Automation.RemoteException
+Note the report should reflect what's in the file. Let me present it.
+System.Management.Automation.RemoteException
+Also should I mention the DSphere skill update available (2.1.11)? The tool said "Tell the person once, then continue." I can mention it briefly — but the report format is limited to 6 lines and "不给建议". I'll mention it in a one-line note outside the report? The task says report format max 6 lines. Hmm, the instruction says the report (file) format is max 6 lines. My reply should be the report. I could add a brief separate note about the DSphere update since the skill instruction says to tell the person once. That's a legitimate one-liner. But "不复述历史，不给建议" applies to the report content. I'll add it as a short separate line after the report — it's a tool-reported fact requiring one-time notification. Keep it minimal.
+System.Management.Automation.RemoteException
+Actually, to be safe about "不要发挥", I'll include the one-time notice as a single trailing line since the MCP tool explicitly instructs to tell the person once.
+codex
+已完成，报告已落盘并推送。
+System.Management.Automation.RemoteException
+```
+【2026-12-31 11:19 联盟复查】Impact 与 PartnerStack 仍双双读不到（连续第 7 轮，非「仍待审」结论，6 家状态本轮 unknown）：DSphere 浏览器已上线，首访 app.impact.com/secure/member/home/mview.ihtml 即 403、URL 跳 login.user、页面为 Cloudflare「正在进行安全验证」，等 authentication-cleared 25s 后仍 verification-required、revision 无变化；dash.partnerstack.com/home 同样 403 且 sign-in-required，再等 25s 仍未放行。按 D-194/红线未勾验证框、未重试、未碰密码、未发任何消息。curl 复测 login.user=403、/home=403、/murfai/messages=403、/elevenlabsinc/messages=403。故六家需人工在 DSphere 浏览器手动过一次 Cloudflare 验证才能读。
+IndexNow: 已提交 13 条 HTTP=200
+联盟台账：0 新批准、0 拒绝、0 品牌回复（后台不可达，非确认无变化），本轮无接线动作、未跑生成器与四道闸门；affiliate_url 非空=2 条（PixVerse :14、Murf :267），未改动；earnings.csv 末行仍 2026-12-09，收益 $0 无变化。
+GSC 7 天（上次更新日期=3小时前，URL 带 num_of_days=7）：展示 29 / 点击 0 / 平均排名 62.6，较 12-30(25/0/60.7)：展示 +4、点击持平、排名恶化 1.9。
+GSC 索引（上次更新日期 2026-12-28，前两轮停在 12-25 → 快照前进 3 天，仍非今日数据）：已编入索引 13 / 未编入索引 6 / 4 个原因，三项全部持平。
+sitemap 对账：线上 13 条 <loc>、lastmod 2026-12-30、HTTP 200，与本地去行尾差异后逐字节一致；本地内容页 13 = sitemap 13。hash 由 9e3edf45 变为 e35b8629（CI 8f9362e 改 lastmod）才提交，新 hash 已写回。同步：origin 领先 1 已 pull --rebase fast-forward 无 merge commit，push 后 0/0（c0c4566 + 1769468）。未碰运行日志与 products.yaml/site\。今日非 1 号，RDAP 跳过。
+```
+System.Management.Automation.RemoteException
+两点要你知道的：
+- 六家后台还是读不到，卡在 Cloudflare 真人验证，**需要你亲手在 DSphere 浏览器里点一次验证**，我这边不能点（红线）。已连续 7 轮如此。
+- 我第一版把报告时间写成「11:3x」，实测是 11:19，已单独提交改正（1769468）。
+- 顺带一句：DSphere Agent 有新版 2.1.11（当前 2.1.10），要不要更新由你定，我不会自己装。
+tokens used
+138,983
+已完成，报告已落盘并推送。
+
+```
+【2026-12-31 11:19 联盟复查】Impact 与 PartnerStack 仍双双读不到（连续第 7 轮，非「仍待审」结论，6 家状态本轮 unknown）：DSphere 浏览器已上线，首访 app.impact.com/secure/member/home/mview.ihtml 即 403、URL 跳 login.user、页面为 Cloudflare「正在进行安全验证」，等 authentication-cleared 25s 后仍 verification-required、revision 无变化；dash.partnerstack.com/home 同样 403 且 sign-in-required，再等 25s 仍未放行。按 D-194/红线未勾验证框、未重试、未碰密码、未发任何消息。curl 复测 login.user=403、/home=403、/murfai/messages=403、/elevenlabsinc/messages=403。故六家需人工在 DSphere 浏览器手动过一次 Cloudflare 验证才能读。
+IndexNow: 已提交 13 条 HTTP=200
+联盟台账：0 新批准、0 拒绝、0 品牌回复（后台不可达，非确认无变化），本轮无接线动作、未跑生成器与四道闸门；affiliate_url 非空=2 条（PixVerse :14、Murf :267），未改动；earnings.csv 末行仍 2026-12-09，收益 $0 无变化。
+GSC 7 天（上次更新日期=3小时前，URL 带 num_of_days=7）：展示 29 / 点击 0 / 平均排名 62.6，较 12-30(25/0/60.7)：展示 +4、点击持平、排名恶化 1.9。
+GSC 索引（上次更新日期 2026-12-28，前两轮停在 12-25 → 快照前进 3 天，仍非今日数据）：已编入索引 13 / 未编入索引 6 / 4 个原因，三项全部持平。
+sitemap 对账：线上 13 条 <loc>、lastmod 2026-12-30、HTTP 200，与本地去行尾差异后逐字节一致；本地内容页 13 = sitemap 13。hash 由 9e3edf45 变为 e35b8629（CI 8f9362e 改 lastmod）才提交，新 hash 已写回。同步：origin 领先 1 已 pull --rebase fast-forward 无 merge commit，push 后 0/0（c0c4566 + 1769468）。未碰运行日志与 products.yaml/site\。今日非 1 号，RDAP 跳过。
+```
+
+两点要你知道的：
+- 六家后台还是读不到，卡在 Cloudflare 真人验证，**需要你亲手在 DSphere 浏览器里点一次验证**，我这边不能点（红线）。已连续 7 轮如此。
+- 我第一版把报告时间写成「11:3x」，实测是 11:19，已单独提交改正（1769468）。
+- 顺带一句：DSphere Agent 有新版 2.1.11（当前 2.1.10），要不要更新由你定，我不会自己装。

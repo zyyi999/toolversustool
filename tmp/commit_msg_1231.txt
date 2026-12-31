@@ -1,0 +1,6 @@
+chore(复查): 2026-12-31 联盟复查报告 + IndexNow hash 更新
+
+- Impact/PartnerStack 双双被 Cloudflare 拦住(连续第7轮), 6 家状态本轮 unknown, 未点验证框未重试
+- IndexNow: sitemap hash 变化(CI 8f9362e 改 lastmod) -> 提交 13 条 HTTP=200, hash 已写回
+- GSC 7天 展示29/点击0/排名62.6; 索引报告(快照 2026-12-28) 已编入13/未编入6/4原因
+- 未接线、未改 data/products.yaml 与 site\
