@@ -1,6 +1,6 @@
-【2027-01-01 11:18 联盟复查】6 家状态本轮 unknown（Impact 需人工点验证；PartnerStack /home 被 Cloudflare 验证拦住，故未读 /murfai/messages 与 /elevenlabsinc/messages），非「仍待审」；0 新批准/拒绝/回复，无接线，$0。
+【2027-01-02 11:17 联盟复查】6 家状态本轮 unknown（Impact 需人工点验证；PartnerStack /home 被 Cloudflare 验证拦住，故未读 /murfai/messages 与 /elevenlabsinc/messages），非「仍待审」；0 新批准/拒绝/回复，无接线，$0。
 IndexNow: 已提交 13 条 HTTP=200
-GSC 7 天：较上轮展示 -2、点击持平 0、平均排名改善 1.4（12-24~12-30，上次更新 3 小时前）。
+GSC 7 天：较上轮展示 -2、点击持平 0、平均排名变差 6.4（12-25~12-31，上次更新 3.5 小时前）。
 GSC 索引：上次更新 2026-12-28；已编入索引 13 / 未编入索引 6 / 4 个原因，较上轮均持平。
-sitemap：线上 HTTP 200、13 个 <loc>、lastmod=2026-12-31；本地 13 个 <loc> 且 URL 集合一致；RDAP 巡检 toolversustool.com status=active、到期 2027-11-30、注册商 Alibaba Cloud/HiChina，无 P0。
-同步：git fetch 后 origin 领先 1（CI 07cdeff），已 git pull --rebase --autostash，无 merge commit；本轮只改 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt，未碰运行日志、products.yaml 与 site\。
+sitemap：线上 HTTP 200、13 个 <loc>、lastmod=2027-01-01；本地 13 个内容页且 URL 集合一致；RDAP 非 1 日跳过。
+同步：git fetch 后 origin 领先 1（CI 7ee0367），已 git pull --rebase --autostash，无 merge commit；IndexNow 新哈希已写回；本轮只改 logs\联盟复查.txt 与 logs\indexnow_lasthash.txt，未碰运行日志、products.yaml 与 site\。
